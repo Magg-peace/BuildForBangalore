@@ -98,6 +98,7 @@ function App() {
             </code>
           </div>
           <p className="text-gray-600 mb-6">Please create a <span className="font-bold">.env</span> file in the frontend directory with your Google OAuth Client ID.</p>
+          <a href="https://console.cloud.google.com" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">Go to Google Cloud Console</a>
           <button
             onClick={() => window.location.reload()}
             className="px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-lg font-bold hover:shadow-lg transition-all"

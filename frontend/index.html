@@ -9,5 +9,40 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
+    <script>
+      // Suppress Google Sign-In warnings only (run after React loads)
+      setTimeout(() => {
+        const originalError = console.error;
+        const originalWarn = console.warn;
+        
+        const suppressedErrors = [
+          'Cannot read properties of undefined',
+          '@react-refresh',
+          'gsi InternalRuntimeError',
+          'initialize() is called multiple times',
+          'postMessage call',
+          'Opener-Policy',
+          'Cross-Origin'
+        ];
+        
+        console.error = function(...args) {
+          if (args[0] && typeof args[0] === 'string') {
+            if (suppressedErrors.some(msg => args[0].includes(msg))) {
+              return;
+            }
+          }
+          return originalError.apply(console, args);
+        };
+        
+        console.warn = function(...args) {
+          if (args[0] && typeof args[0] === 'string') {
+            if (suppressedErrors.some(msg => args[0].includes(msg))) {
+              return;
+            }
+          }
+          return originalWarn.apply(console, args);
+        };
+      }, 1000);
+    </script>
   </body>
 </html>

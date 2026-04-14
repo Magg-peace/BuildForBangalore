@@ -1,14 +1,37 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useState, useEffect } from 'react';
 import { GoogleLogin } from '@react-oauth/google';
 
 export default function GoogleLoginButton({ onSuccess, onError }) {
-  const [showError, setShowError] = useState(false);
+  const [googleAvailable, setGoogleAvailable] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    // Check if Google library is available
+    const checkGoogleAvailable = () => {
+      try {
+        if (window.google && window.google.accounts && window.google.accounts.id) {
+          setGoogleAvailable(true);
+          setIsLoading(false);
+        } else {
+          // Wait a bit for Google to load
+          setTimeout(() => {
+            setGoogleAvailable(false);
+            setIsLoading(false);
+          }, 1000);
+        }
+      } catch (err) {
+        setGoogleAvailable(false);
+        setIsLoading(false);
+      }
+    };
+
+    checkGoogleAvailable();
+  }, []);
 
   const handleSuccess = useCallback((credentialResponse) => {
     try {
       if (credentialResponse && credentialResponse.credential) {
         console.log('✅ Google login successful');
-        setShowError(false);
         if (onSuccess) {
           onSuccess(credentialResponse);
         }
@@ -28,15 +51,24 @@ export default function GoogleLoginButton({ onSuccess, onError }) {
 
   const handleError = useCallback((error) => {
     console.error('❌ Google login error:', error);
-    setShowError(true);
     if (onError) {
       onError(error);
     }
   }, [onError]);
 
-  // Note: Google OAuth might show CORS errors on localhost
-  // This is normal during development. For production, configure
-  // your domain in Google Cloud Console -> OAuth 2.0 Credentials
+  if (isLoading) {
+    return null;
+  }
+
+  if (!googleAvailable) {
+    return (
+      <div className="p-4 bg-yellow-50 border border-yellow-200 rounded text-center text-sm text-yellow-800">
+        <p className="font-semibold mb-1">⚠️ Google Login Not Available</p>
+        <p className="text-xs">Google OAuth is not configured for localhost. Please check console for details.</p>
+      </div>
+    );
+  }
+
   return (
     <div className="flex justify-center w-full">
       <GoogleLogin
@@ -48,11 +80,6 @@ export default function GoogleLoginButton({ onSuccess, onError }) {
         text="signin_with"
         logo_alignment="center"
       />
-      {showError && (
-        <div className="mt-3 p-3 bg-yellow-50 border border-yellow-200 rounded text-xs text-yellow-800">
-          💡 Google login has CORS restrictions on localhost. Use email/password login instead.
-        </div>
-      )}
     </div>
   );
 }

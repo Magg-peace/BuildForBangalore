@@ -91,14 +91,3 @@ function NavLink({ to, label, icon }) {
     </Link>
   );
 }
-
-function NavLink({ to, label }) {
-  return (
-    <Link
-      to={to}
-      className="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-100 transition"
-    >
-      {label}
-    </Link>
-  );
-}
