@@ -98,7 +98,7 @@ export default function Login() {
   };
 
   return (
-    <Box minH="100vh" bg="linear-gradient(135deg, #667eea 0%, #764ba2 100%)" display="flex" alignItems="center" justifyContent="center" py={12} px={4}>
+    <Box minH="100vh" bgGradient="linear(to-br, purple.600, purple.800)" display="flex" alignItems="center" justifyContent="center" py={12} px={4}>
       <Container maxW="sm">
         <Box bg="white" rounded="2xl" shadow="2xl" p={10} border="1px solid rgba(0,0,0,0.05)">
           {/* Logo */}
@@ -107,7 +107,7 @@ export default function Login() {
               w={16}
               h={16}
               rounded="xl"
-              bg="linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
+              bgGradient="linear(to-br, purple.500, purple.700)"
               display="flex"
               alignItems="center"
               justifyContent="center"
@@ -208,7 +208,7 @@ export default function Login() {
               <Button
                 type="submit"
                 width="100%"
-                bg="linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
+                bgGradient="linear(to-r, purple.600, purple.800)"
                 color="white"
                 fontWeight="bold"
                 py={3}

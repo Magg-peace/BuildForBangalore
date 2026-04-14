@@ -1,7 +1,7 @@
 import React, { useState, useEffect, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { GoogleOAuthProvider } from '@react-oauth/google';
-import { ChakraProvider, Box, Center, Spinner, Text, VStack } from '@chakra-ui/react';
+import { ChakraProvider, Box, Center, Spinner, Text, VStack, extendTheme } from '@chakra-ui/react';
 import Navbar from './components/Navbar';
 
 // Lazy load pages for better performance
@@ -21,7 +21,7 @@ const ForgotPassword = React.lazy(() => import('./pages/ForgotPassword'));
 // Loading Component
 function LoadingSpinner() {
   return (
-    <Center minH="100vh" bg="linear-gradient(135deg, #667eea 0%, #764ba2 100%)">
+    <Center minH="100vh" bgGradient="linear(to-br, #667eea, #764ba2)">
       <VStack spacing={4}>
         <Spinner
           thickness="4px"
@@ -98,7 +98,7 @@ function App() {
     <ChakraProvider>
       <GoogleOAuthProvider clientId={clientId}>
         <Router>
-          <Box minH="100vh" bg="linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%)">
+          <Box minH="100vh" bg="gray.50">
             {user && <Navbar user={user} setUser={setUser} />}
             
             <Suspense fallback={<LoadingSpinner />}>
