@@ -41,6 +41,14 @@ export default function Login() {
   const handleGoogleSuccess = async (credentialResponse) => {
     try {
       setLoading(true);
+      setError('');
+      
+      if (!credentialResponse.credential) {
+        setError('Google authentication failed. No token received.');
+        setLoading(false);
+        return;
+      }
+
       const response = await axios.post(`${import.meta.env.VITE_API_BASE_URL}/api/auth/google-login`, {
         token: credentialResponse.credential
       });
@@ -49,9 +57,20 @@ export default function Login() {
         localStorage.setItem('token', response.data.token);
         localStorage.setItem('user', JSON.stringify(response.data.user));
         navigate('/dashboard');
+      } else {
+        setError(response.data.message || 'Google login failed. Please try again.');
       }
     } catch (err) {
-      setError('Google login failed. Please try again.');
+      console.error('Google login error:', err);
+      
+      // Provide specific error messages
+      if (err.response?.status === 401) {
+        setError('Invalid credentials. Please login with email/password.');
+      } else if (err.response?.data?.message) {
+        setError(err.response.data.message);
+      } else {
+        setError('Google login failed. Check browser console for details.');
+      }
     }
     setLoading(false);
   };
@@ -138,7 +157,7 @@ export default function Login() {
           {/* Google Sign In */}
           <GoogleLoginButton
             onSuccess={handleGoogleSuccess}
-            onError={() => setError('Google login failed')}
+            onError={() => setError('Google login failed. Please ensure localhost:3000 is added to Google Cloud Console authorized origins.')}
           />
 
           {/* Sign Up Link */}

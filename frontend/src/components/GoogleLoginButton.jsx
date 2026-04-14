@@ -1,11 +1,14 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useState } from 'react';
 import { GoogleLogin } from '@react-oauth/google';
 
 export default function GoogleLoginButton({ onSuccess, onError }) {
+  const [showError, setShowError] = useState(false);
+
   const handleSuccess = useCallback((credentialResponse) => {
     try {
       if (credentialResponse && credentialResponse.credential) {
         console.log('✅ Google login successful');
+        setShowError(false);
         if (onSuccess) {
           onSuccess(credentialResponse);
         }
@@ -25,11 +28,15 @@ export default function GoogleLoginButton({ onSuccess, onError }) {
 
   const handleError = useCallback((error) => {
     console.error('❌ Google login error:', error);
+    setShowError(true);
     if (onError) {
       onError(error);
     }
   }, [onError]);
 
+  // Note: Google OAuth might show CORS errors on localhost
+  // This is normal during development. For production, configure
+  // your domain in Google Cloud Console -> OAuth 2.0 Credentials
   return (
     <div className="flex justify-center w-full">
       <GoogleLogin
@@ -41,6 +48,11 @@ export default function GoogleLoginButton({ onSuccess, onError }) {
         text="signin_with"
         logo_alignment="center"
       />
+      {showError && (
+        <div className="mt-3 p-3 bg-yellow-50 border border-yellow-200 rounded text-xs text-yellow-800">
+          💡 Google login has CORS restrictions on localhost. Use email/password login instead.
+        </div>
+      )}
     </div>
   );
 }

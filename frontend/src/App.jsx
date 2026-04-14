@@ -1,19 +1,35 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { GoogleOAuthProvider } from '@react-oauth/google';
 import Navbar from './components/Navbar';
-import LandingPage from './pages/LandingPage';
-import UserProfile from './pages/UserProfile';
-import Dashboard from './pages/Dashboard';
-import ReportAnalyzer from './pages/ReportAnalyzer';
-import HospitalFinder from './pages/HospitalFinder';
-import SchemeChecker from './pages/SchemeChecker';
-import Chatbot from './pages/Chatbot';
-import MedicineChecker from './pages/MedicineChecker';
-import ASHAWorker from './pages/ASHAWorker';
-import Login from './pages/Login';
-import Signup from './pages/Signup';
-import ForgotPassword from './pages/ForgotPassword';
+
+// Lazy load pages for better performance
+const LandingPage = React.lazy(() => import('./pages/LandingPage'));
+const UserProfile = React.lazy(() => import('./pages/UserProfile'));
+const Dashboard = React.lazy(() => import('./pages/Dashboard'));
+const ReportAnalyzer = React.lazy(() => import('./pages/ReportAnalyzer'));
+const HospitalFinder = React.lazy(() => import('./pages/HospitalFinder'));
+const SchemeChecker = React.lazy(() => import('./pages/SchemeChecker'));
+const Chatbot = React.lazy(() => import('./pages/Chatbot'));
+const MedicineChecker = React.lazy(() => import('./pages/MedicineChecker'));
+const ASHAWorker = React.lazy(() => import('./pages/ASHAWorker'));
+const Login = React.lazy(() => import('./pages/Login'));
+const Signup = React.lazy(() => import('./pages/Signup'));
+const ForgotPassword = React.lazy(() => import('./pages/ForgotPassword'));
+
+// Loading Component
+function LoadingSpinner() {
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100">
+      <div className="text-center">
+        <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg mx-auto mb-4 flex items-center justify-center">
+          <div className="w-12 h-12 border-4 border-white border-t-transparent rounded-full animate-spin"></div>
+        </div>
+        <p className="text-gray-600 font-semibold">Loading...</p>
+      </div>
+    </div>
+  );
+}
 
 // Protected Route Component
 function ProtectedRoute({ children, isAuthenticated }) {
@@ -77,87 +93,86 @@ function App() {
         <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
           {user && <Navbar user={user} setUser={setUser} />}
           
-          <Routes>
-            {/* Landing Page - for everyone */}
-            <Route path="/landing" element={<LandingPage />} />
-            
-            {/* Auth Routes */}
-            <Route path="/login" element={user ? <Navigate to="/dashboard" /> : <Login />} />
-            <Route path="/signup" element={user ? <Navigate to="/dashboard" /> : <Signup />} />
-            <Route path="/forgot-password" element={user ? <Navigate to="/dashboard" /> : <ForgotPassword />} />
+          <Suspense fallback={<LoadingSpinner />}>
+            <Routes>
+              {/* Landing Page - for everyone */}
+              <Route path="/" element={user ? <Navigate to="/dashboard" /> : <LandingPage />} />
+              
+              {/* Auth Routes */}
+              <Route path="/login" element={user ? <Navigate to="/dashboard" /> : <Login />} />
+              <Route path="/signup" element={user ? <Navigate to="/dashboard" /> : <Signup />} />
+              <Route path="/forgot-password" element={user ? <Navigate to="/dashboard" /> : <ForgotPassword />} />
 
-            {/* Protected Routes */}
-            <Route 
-              path="/dashboard" 
-              element={
-                <ProtectedRoute isAuthenticated={!!user}>
-                  <Dashboard />
-                </ProtectedRoute>
-              } 
-            />
-            <Route 
-              path="/profile" 
-              element={
-                <ProtectedRoute isAuthenticated={!!user}>
-                  <UserProfile user={user} setUser={setUser} />
-                </ProtectedRoute>
-              } 
-            />
-            <Route 
-              path="/report-analyzer" 
-              element={
-                <ProtectedRoute isAuthenticated={!!user}>
-                  <ReportAnalyzer />
-                </ProtectedRoute>
-              } 
-            />
-            <Route 
-              path="/hospitals" 
-              element={
-                <ProtectedRoute isAuthenticated={!!user}>
-                  <HospitalFinder />
-                </ProtectedRoute>
-              } 
-            />
-            <Route 
-              path="/schemes" 
-              element={
-                <ProtectedRoute isAuthenticated={!!user}>
-                  <SchemeChecker />
-                </ProtectedRoute>
-              } 
-            />
-            <Route 
-              path="/chatbot" 
-              element={
-                <ProtectedRoute isAuthenticated={!!user}>
-                  <Chatbot />
-                </ProtectedRoute>
-              } 
-            />
-            <Route 
-              path="/medicine-checker" 
-              element={
-                <ProtectedRoute isAuthenticated={!!user}>
-                  <MedicineChecker />
-                </ProtectedRoute>
-              } 
-            />
-            <Route 
-              path="/asha-worker" 
-              element={
-                <ProtectedRoute isAuthenticated={!!user}>
-                  <ASHAWorker />
-                </ProtectedRoute>
-              } 
-            />
-            
-            {/* Root route - redirect to landing or dashboard */}
-            <Route path="/" element={user ? <Navigate to="/dashboard" /> : <Navigate to="/landing" />} />
-
-            {/* Fallback */}
-            <Route path="*" element={<Navigate to={user ? "/dashboard" : "/landing"} />} />
-          </Routes>
+              {/* Protected Routes */}
+              <Route 
+                path="/dashboard" 
+                element={
+                  <ProtectedRoute isAuthenticated={!!user}>
+                    <Dashboard />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/profile" 
+                element={
+                  <ProtectedRoute isAuthenticated={!!user}>
+                    <UserProfile user={user} setUser={setUser} />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/report-analyzer" 
+                element={
+                  <ProtectedRoute isAuthenticated={!!user}>
+                    <ReportAnalyzer />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/hospitals" 
+                element={
+                  <ProtectedRoute isAuthenticated={!!user}>
+                    <HospitalFinder />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/schemes" 
+                element={
+                  <ProtectedRoute isAuthenticated={!!user}>
+                    <SchemeChecker />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/chatbot" 
+                element={
+                  <ProtectedRoute isAuthenticated={!!user}>
+                    <Chatbot />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/medicine-checker" 
+                element={
+                  <ProtectedRoute isAuthenticated={!!user}>
+                    <MedicineChecker />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/asha-worker" 
+                element={
+                  <ProtectedRoute isAuthenticated={!!user}>
+                    <ASHAWorker />
+                  </ProtectedRoute>
+                } 
+              />
+              
+              {/* Fallback */}
+              <Route path="*" element={<Navigate to={user ? "/dashboard" : "/"} />} />
+            </Routes>
+          </Suspense>
         </div>
       </Router>
     </GoogleOAuthProvider>
