@@ -252,3 +252,11 @@ export default function ForgotPassword() {
     </div>
   );
 }
+              ← Back to Login
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
