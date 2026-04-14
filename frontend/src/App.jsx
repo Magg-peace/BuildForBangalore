@@ -1,6 +1,7 @@
 import React, { useState, useEffect, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { GoogleOAuthProvider } from '@react-oauth/google';
+import { ChakraProvider, Box, Center, Spinner, Text, VStack } from '@chakra-ui/react';
 import Navbar from './components/Navbar';
 
 // Lazy load pages for better performance
@@ -20,14 +21,20 @@ const ForgotPassword = React.lazy(() => import('./pages/ForgotPassword'));
 // Loading Component
 function LoadingSpinner() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100">
-      <div className="text-center">
-        <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg mx-auto mb-4 flex items-center justify-center">
-          <div className="w-12 h-12 border-4 border-white border-t-transparent rounded-full animate-spin"></div>
-        </div>
-        <p className="text-gray-600 font-semibold">Loading...</p>
-      </div>
-    </div>
+    <Center minH="100vh" bg="linear-gradient(135deg, #667eea 0%, #764ba2 100%)">
+      <VStack spacing={4}>
+        <Spinner
+          thickness="4px"
+          speed="0.65s"
+          emptyColor="rgba(255,255,255,0.1)"
+          color="white"
+          size="xl"
+        />
+        <Text color="white" fontSize="lg" fontWeight="semibold">
+          Loading MediNest...
+        </Text>
+      </VStack>
+    </Center>
   );
 }
 
@@ -88,94 +95,96 @@ function App() {
   }
 
   return (
-    <GoogleOAuthProvider clientId={clientId}>
-      <Router>
-        <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
-          {user && <Navbar user={user} setUser={setUser} />}
-          
-          <Suspense fallback={<LoadingSpinner />}>
-            <Routes>
-              {/* Landing Page - for everyone */}
-              <Route path="/" element={user ? <Navigate to="/dashboard" /> : <LandingPage />} />
-              
-              {/* Auth Routes */}
-              <Route path="/login" element={user ? <Navigate to="/dashboard" /> : <Login />} />
-              <Route path="/signup" element={user ? <Navigate to="/dashboard" /> : <Signup />} />
-              <Route path="/forgot-password" element={user ? <Navigate to="/dashboard" /> : <ForgotPassword />} />
+    <ChakraProvider>
+      <GoogleOAuthProvider clientId={clientId}>
+        <Router>
+          <Box minH="100vh" bg="linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%)">
+            {user && <Navbar user={user} setUser={setUser} />}
+            
+            <Suspense fallback={<LoadingSpinner />}>
+              <Routes>
+                {/* Landing Page - for everyone */}
+                <Route path="/" element={user ? <Navigate to="/dashboard" /> : <LandingPage />} />
+                
+                {/* Auth Routes */}
+                <Route path="/login" element={user ? <Navigate to="/dashboard" /> : <Login />} />
+                <Route path="/signup" element={user ? <Navigate to="/dashboard" /> : <Signup />} />
+                <Route path="/forgot-password" element={user ? <Navigate to="/dashboard" /> : <ForgotPassword />} />
 
-              {/* Protected Routes */}
-              <Route 
-                path="/dashboard" 
-                element={
-                  <ProtectedRoute isAuthenticated={!!user}>
-                    <Dashboard />
-                  </ProtectedRoute>
-                } 
-              />
-              <Route 
-                path="/profile" 
-                element={
-                  <ProtectedRoute isAuthenticated={!!user}>
-                    <UserProfile user={user} setUser={setUser} />
-                  </ProtectedRoute>
-                } 
-              />
-              <Route 
-                path="/report-analyzer" 
-                element={
-                  <ProtectedRoute isAuthenticated={!!user}>
-                    <ReportAnalyzer />
-                  </ProtectedRoute>
-                } 
-              />
-              <Route 
-                path="/hospitals" 
-                element={
-                  <ProtectedRoute isAuthenticated={!!user}>
-                    <HospitalFinder />
-                  </ProtectedRoute>
-                } 
-              />
-              <Route 
-                path="/schemes" 
-                element={
-                  <ProtectedRoute isAuthenticated={!!user}>
-                    <SchemeChecker />
-                  </ProtectedRoute>
-                } 
-              />
-              <Route 
-                path="/chatbot" 
-                element={
-                  <ProtectedRoute isAuthenticated={!!user}>
-                    <Chatbot />
-                  </ProtectedRoute>
-                } 
-              />
-              <Route 
-                path="/medicine-checker" 
-                element={
-                  <ProtectedRoute isAuthenticated={!!user}>
-                    <MedicineChecker />
-                  </ProtectedRoute>
-                } 
-              />
-              <Route 
-                path="/asha-worker" 
-                element={
-                  <ProtectedRoute isAuthenticated={!!user}>
-                    <ASHAWorker />
-                  </ProtectedRoute>
-                } 
-              />
-              
-              {/* Fallback */}
-              <Route path="*" element={<Navigate to={user ? "/dashboard" : "/"} />} />
-            </Routes>
-          </Suspense>
-        </div>
-      </Router>
-    </GoogleOAuthProvider>
+                {/* Protected Routes */}
+                <Route 
+                  path="/dashboard" 
+                  element={
+                    <ProtectedRoute isAuthenticated={!!user}>
+                      <Dashboard />
+                    </ProtectedRoute>
+                  } 
+                />
+                <Route 
+                  path="/profile" 
+                  element={
+                    <ProtectedRoute isAuthenticated={!!user}>
+                      <UserProfile user={user} setUser={setUser} />
+                    </ProtectedRoute>
+                  } 
+                />
+                <Route 
+                  path="/report-analyzer" 
+                  element={
+                    <ProtectedRoute isAuthenticated={!!user}>
+                      <ReportAnalyzer />
+                    </ProtectedRoute>
+                  } 
+                />
+                <Route 
+                  path="/hospitals" 
+                  element={
+                    <ProtectedRoute isAuthenticated={!!user}>
+                      <HospitalFinder />
+                    </ProtectedRoute>
+                  } 
+                />
+                <Route 
+                  path="/schemes" 
+                  element={
+                    <ProtectedRoute isAuthenticated={!!user}>
+                      <SchemeChecker />
+                    </ProtectedRoute>
+                  } 
+                />
+                <Route 
+                  path="/chatbot" 
+                  element={
+                    <ProtectedRoute isAuthenticated={!!user}>
+                      <Chatbot />
+                    </ProtectedRoute>
+                  } 
+                />
+                <Route 
+                  path="/medicine-checker" 
+                  element={
+                    <ProtectedRoute isAuthenticated={!!user}>
+                      <MedicineChecker />
+                    </ProtectedRoute>
+                  } 
+                />
+                <Route 
+                  path="/asha-worker" 
+                  element={
+                    <ProtectedRoute isAuthenticated={!!user}>
+                      <ASHAWorker />
+                    </ProtectedRoute>
+                  } 
+                />
+                
+                {/* Fallback */}
+                <Route path="*" element={<Navigate to={user ? "/dashboard" : "/"} />} />
+              </Routes>
+            </Suspense>
+          </Box>
+        </Router>
+      </GoogleOAuthProvider>
+    </ChakraProvider>
   );
 }
 

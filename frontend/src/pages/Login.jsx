@@ -1,6 +1,28 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
+import {
+  Box,
+  Container,
+  VStack,
+  HStack,
+  Input,
+  Button,
+  Text,
+  Heading,
+  FormControl,
+  FormLabel,
+  Checkbox,
+  Link,
+  Alert,
+  AlertIcon,
+  Divider,
+  Center,
+  Spinner,
+  useColorMode,
+  Icon
+} from '@chakra-ui/react';
+import { ViewIcon, ViewOffIcon } from '@chakra-ui/icons';
 import GoogleLoginButton from '../components/GoogleLoginButton';
 
 export default function Login() {
@@ -10,6 +32,7 @@ export default function Login() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [rememberMe, setRememberMe] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -63,7 +86,6 @@ export default function Login() {
     } catch (err) {
       console.error('Google login error:', err);
       
-      // Provide specific error messages
       if (err.response?.status === 401) {
         setError('Invalid credentials. Please login with email/password.');
       } else if (err.response?.data?.message) {
@@ -76,104 +98,166 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center px-4">
-      <div className="w-full max-w-md">
-        {/* Card */}
-        <div className="bg-white rounded-xl shadow-lg p-8">
+    <Box minH="100vh" bg="linear-gradient(135deg, #667eea 0%, #764ba2 100%)" display="flex" alignItems="center" justifyContent="center" py={12} px={4}>
+      <Container maxW="sm">
+        <Box bg="white" rounded="2xl" shadow="2xl" p={10} border="1px solid rgba(0,0,0,0.05)">
           {/* Logo */}
-          <div className="flex justify-center mb-8">
-            <div className="w-14 h-14 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg flex items-center justify-center text-white font-bold text-xl">
-              ✚
-            </div>
-          </div>
+          <Center mb={8}>
+            <Box
+              w={16}
+              h={16}
+              rounded="xl"
+              bg="linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
+              display="flex"
+              alignItems="center"
+              justifyContent="center"
+              fontSize="2xl"
+              fontWeight="bold"
+              color="white"
+              shadow="lg"
+            >
+              ⚕️
+            </Box>
+          </Center>
 
-          <h1 className="text-3xl font-bold text-center text-gray-800 mb-2">MediNest</h1>
-          <p className="text-center text-gray-600 mb-8">Maternal & Child Health Care Platform</p>
+          <Heading as="h1" size="2xl" textAlign="center" mb={1} color="gray.800">
+            MediNest
+          </Heading>
+          <Text textAlign="center" color="gray.600" mb={6}>
+            Maternal & Child Health Care Platform
+          </Text>
 
           {/* Error Alert */}
           {error && (
-            <div className="alert-danger mb-4">
-              {error}
-            </div>
+            <Alert status="error" rounded="lg" mb={6}>
+              <AlertIcon />
+              <VStack align="flex-start" w="100%">
+                <Text>{error}</Text>
+              </VStack>
+            </Alert>
           )}
 
-          {/* Email Form */}
-          <form onSubmit={handleSubmit} className="space-y-4 mb-6">
-            <div>
-              <label className="block text-sm font-semibold text-gray-800 mb-2">EMAIL ADDRESS</label>
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@example.com"
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
-                required
-              />
-            </div>
-
-            <div>
-              <label className="block text-sm font-semibold text-gray-800 mb-2">PASSWORD</label>
-              <input
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
-                required
-              />
-            </div>
-
-            <div className="flex items-center justify-between">
-              <label className="flex items-center">
-                <input
-                  type="checkbox"
-                  checked={rememberMe}
-                  onChange={(e) => setRememberMe(e.target.checked)}
-                  className="w-4 h-4 text-blue-500 rounded"
+          {/* Login Form */}
+          <form onSubmit={handleSubmit}>
+            <VStack spacing={5} mb={6}>
+              <FormControl>
+                <FormLabel fontWeight="600" color="gray.700">
+                  Email Address
+                </FormLabel>
+                <Input
+                  type="email"
+                  placeholder="you@example.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  px={4}
+                  py={3}
+                  border="2px solid"
+                  borderColor="gray.200"
+                  borderRadius="lg"
+                  focusBorderColor="purple.500"
+                  fontSize="sm"
+                  _placeholder={{ color: 'gray.400' }}
                 />
-                <span className="ml-2 text-sm text-gray-700">Remember me</span>
-              </label>
-              <a href="/forgot-password" className="text-sm text-blue-600 hover:underline">
-                Forgot password?
-              </a>
-            </div>
+              </FormControl>
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full bg-blue-500 text-white font-semibold py-3 rounded-lg hover:bg-blue-600 disabled:opacity-50 transition"
-            >
-              {loading ? 'Signing in...' : 'Sign In'}
-            </button>
+              <FormControl>
+                <FormLabel fontWeight="600" color="gray.700">
+                  Password
+                </FormLabel>
+                <HStack spacing={0}>
+                  <Input
+                    type={showPassword ? 'text' : 'password'}
+                    placeholder="••••••••"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
+                    px={4}
+                    py={3}
+                    border="2px solid"
+                    borderColor="gray.200"
+                    borderRadius="lg"
+                    focusBorderColor="purple.500"
+                    fontSize="sm"
+                    _placeholder={{ color: 'gray.400' }}
+                  />
+                  <Button
+                    variant="ghost"
+                    ml={2}
+                    onClick={() => setShowPassword(!showPassword)}
+                    color="gray.600"
+                  >
+                    {showPassword ? <ViewOffIcon /> : <ViewIcon />}
+                  </Button>
+                </HStack>
+              </FormControl>
+
+              <HStack w="100%" justify="space-between" fontSize="sm">
+                <Checkbox
+                  colorScheme="purple"
+                  isChecked={rememberMe}
+                  onChange={(e) => setRememberMe(e.target.checked)}
+                >
+                  <Text color="gray.700">Remember me</Text>
+                </Checkbox>
+                <Link href="/forgot-password" color="purple.600" fontWeight="600" _hover={{ textDecoration: 'underline' }}>
+                  Forgot password?
+                </Link>
+              </HStack>
+
+              <Button
+                type="submit"
+                width="100%"
+                bg="linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
+                color="white"
+                fontWeight="bold"
+                py={3}
+                fontSize="md"
+                _hover={{ shadow: 'lg', transform: 'translateY(-2px)' }}
+                _active={{ transform: 'translateY(0)' }}
+                isLoading={loading}
+                loadingText="Signing in..."
+                transition="all 0.2s"
+              >
+                {loading ? <Spinner size="sm" /> : 'Sign In'}
+              </Button>
+            </VStack>
           </form>
 
           {/* Divider */}
-          <div className="flex items-center my-6">
-            <div className="flex-1 h-px bg-gray-300"></div>
-            <span className="px-3 text-gray-600 text-sm">OR</span>
-            <div className="flex-1 h-px bg-gray-300"></div>
-          </div>
+          <HStack my={6}>
+            <Divider />
+            <Text color="gray.500" whiteSpace="nowrap" fontWeight="600">
+              OR
+            </Text>
+            <Divider />
+          </HStack>
 
           {/* Google Sign In */}
           <GoogleLoginButton
             onSuccess={handleGoogleSuccess}
-            onError={() => setError('Google login failed. Please ensure localhost:3000 is added to Google Cloud Console authorized origins.')}
+            onError={() => setError('Google login failed. Please ensure localhost is added to Google Cloud Console.')} 
           />
 
           {/* Sign Up Link */}
-          <p className="text-center text-gray-700">
-            Don't have an account?{' '}
-            <a href="/signup" className="text-blue-600 font-semibold hover:underline">
+          <HStack mt={6} justify="center" fontSize="sm" spacing={1}>
+            <Text color="gray.700">Don't have an account?</Text>
+            <Link 
+              href="/signup" 
+              color="purple.600" 
+              fontWeight="600"
+              _hover={{ textDecoration: 'underline' }}
+            >
               Sign up here
-            </a>
-          </p>
-        </div>
+            </Link>
+          </HStack>
 
-        {/* Footer */}
-        <p className="text-center text-gray-600 text-sm mt-6">
-          By signing in, you agree to our Terms & Privacy Policy
-        </p>
-      </div>
-    </div>
+          {/* Footer */}
+          <Text textAlign="center" color="gray.600" fontSize="xs" mt={6}>
+            By signing in, you agree to our Terms & Privacy Policy
+          </Text>
+        </Box>
+      </Container>
+    </Box>
   );
 }
