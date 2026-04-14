@@ -1,7 +1,7 @@
 import React, { useState, useEffect, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { GoogleOAuthProvider } from '@react-oauth/google';
-import { ChakraProvider, Box, Center, Spinner, Text, VStack, extendTheme } from '@chakra-ui/react';
+import { ChakraProvider, Box, Center, Spinner, Text, VStack } from '@chakra-ui/react';
 import Navbar from './components/Navbar';
 
 // Lazy load pages for better performance
