@@ -105,107 +105,144 @@ export default function Signup() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center px-4 py-8">
-      <div className="w-full max-w-md">
-        {/* Card */}
-        <div className="bg-white rounded-xl shadow-lg p-8">
-          {/* Logo */}
-          <div className="flex justify-center mb-6">
-            <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg flex items-center justify-center text-white font-bold text-lg">
-              ✚
+    <div className="min-h-screen bg-gradient-to-br from-green-600 via-emerald-600 to-teal-700 flex items-center justify-center px-4 py-12 relative overflow-hidden">
+      {/* Animated Background Elements */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-20 left-10 w-40 h-40 bg-white opacity-5 rounded-full filter blur-3xl float"></div>
+        <div className="absolute bottom-10 right-10 w-48 h-48 bg-white opacity-5 rounded-full filter blur-3xl float-slow"></div>
+        <div className="absolute top-1/2 -left-20 w-64 h-64 bg-teal-300 opacity-3 filter blur-3xl float-slower"></div>
+      </div>
+
+      <div className="w-full max-w-md relative z-10">
+        {/* Card with animations */}
+        <div className="bg-white rounded-3xl shadow-2xl p-10 border border-gray-100 slide-up hover:shadow-2xl transition-all duration-300">
+          {/* Animated Logo */}
+          <div className="flex justify-center mb-8 relative">
+            <div className="absolute inset-0 bg-gradient-to-br from-green-500 to-teal-500 rounded-2xl opacity-20 filter blur-xl animate-pulse"></div>
+            <div className="relative w-16 h-16 bg-gradient-to-br from-green-600 to-teal-600 rounded-2xl flex items-center justify-center text-white font-bold text-2xl shadow-lg float">
+              ⚕️
             </div>
           </div>
 
-          <h1 className="text-2xl font-bold text-center text-gray-800 mb-2">Create Account</h1>
-          <p className="text-center text-gray-600 mb-6 text-sm">Join MediNest Health Platform</p>
+          {/* Header */}
+          <div className="text-center mb-8">
+            <h1 className="text-4xl font-bold bg-gradient-to-r from-green-600 to-teal-600 bg-clip-text text-transparent mb-2">
+              Join MediNest
+            </h1>
+            <p className="text-gray-600 font-medium">Create your healthcare account</p>
+            <div className="flex justify-center gap-1 mt-3">
+              <span className="text-xl animate-bounce" style={{ animationDelay: '0s' }}>💚</span>
+              <span className="text-xl animate-bounce" style={{ animationDelay: '0.2s' }}>👶</span>
+              <span className="text-xl animate-bounce" style={{ animationDelay: '0.4s' }}>✨</span>
+            </div>
+          </div>
 
           {/* Error Alert */}
           {error && (
-            <div className="alert-danger mb-4">
-              {error}
+            <div className="alert-danger mb-6 slide-up flex gap-3">
+              <span className="text-2xl">⚠️</span>
+              <div>
+                <p className="font-semibold text-sm">Signup Error</p>
+                <p className="text-sm mt-1">{error}</p>
+              </div>
             </div>
           )}
 
           {/* Signup Form */}
-          <form onSubmit={handleSubmit} className="space-y-3 mb-6">
+          <form onSubmit={handleSubmit} className="space-y-5 mb-6">
             {/* Name */}
-            <div>
-              <label className="block text-sm font-semibold text-gray-800 mb-1">FULL NAME</label>
+            <div className="group">
+              <label className="block text-sm font-semibold text-gray-800 mb-2 flex items-center gap-2">
+                <span>👤</span>
+                <span>Full Name</span>
+              </label>
               <input
                 type="text"
                 name="name"
                 value={formData.name}
                 onChange={handleChange}
                 placeholder="Your full name"
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+                className="input-professional"
                 required
               />
             </div>
 
             {/* Email */}
-            <div>
-              <label className="block text-sm font-semibold text-gray-800 mb-1">EMAIL</label>
+            <div className="group">
+              <label className="block text-sm font-semibold text-gray-800 mb-2 flex items-center gap-2">
+                <span>📧</span>
+                <span>Email Address</span>
+              </label>
               <input
                 type="email"
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
                 placeholder="you@example.com"
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+                className="input-professional"
                 required
               />
             </div>
 
             {/* User Type */}
-            <div>
-              <label className="block text-sm font-semibold text-gray-800 mb-1">I AM A</label>
+            <div className="group">
+              <label className="block text-sm font-semibold text-gray-800 mb-2 flex items-center gap-2">
+                <span>🏷️</span>
+                <span>I Am A</span>
+              </label>
               <select
                 name="userType"
                 value={formData.userType}
                 onChange={handleChange}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+                className="input-professional"
               >
-                <option value="mother">Expecting Mother</option>
-                <option value="parent">Parent / Guardian</option>
-                <option value="healthworker">Health Worker (ASHA)</option>
-                <option value="doctor">Doctor / Healthcare Provider</option>
+                <option value="mother">👩‍🤰 Expecting Mother</option>
+                <option value="parent">👨‍👩‍👧 Parent / Guardian</option>
+                <option value="healthworker">👩‍⚕️ Health Worker (ASHA)</option>
+                <option value="doctor">👨‍⚕️ Doctor / Healthcare Provider</option>
               </select>
             </div>
 
             {/* Phone */}
-            <div>
-              <label className="block text-sm font-semibold text-gray-800 mb-1">PHONE (Optional)</label>
+            <div className="group">
+              <label className="block text-sm font-semibold text-gray-800 mb-2 flex items-center gap-2">
+                <span>📱</span>
+                <span>Phone (Optional)</span>
+              </label>
               <input
                 type="tel"
                 name="phone"
                 value={formData.phone}
                 onChange={handleChange}
                 placeholder="+91 XXXXX XXXXX"
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+                className="input-professional"
               />
             </div>
 
             {/* Password */}
-            <div>
-              <label className="block text-sm font-semibold text-gray-800 mb-1">PASSWORD</label>
+            <div className="group">
+              <label className="block text-sm font-semibold text-gray-800 mb-2 flex items-center gap-2">
+                <span>🔐</span>
+                <span>Password</span>
+              </label>
               <input
                 type="password"
                 name="password"
                 value={formData.password}
                 onChange={handleChange}
                 placeholder="••••••••"
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+                className="input-professional"
                 required
               />
               {formData.password && (
-                <div className="mt-2">
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="text-xs text-gray-600">Password Strength</span>
-                    <span className="text-xs font-semibold" >
+                <div className="mt-3 p-3 bg-gray-50 rounded-lg border border-gray-200">
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-xs font-bold text-gray-700">Password Strength</span>
+                    <span className={`text-xs font-bold px-2 py-1 rounded ${getPasswordStrengthColor()}`}>
                       {['Weak', 'Fair', 'Good', 'Strong'][Math.min(passwordStrength, 3)]}
                     </span>
                   </div>
-                  <div className="w-full h-1 bg-gray-300 rounded-full overflow-hidden">
+                  <div className="w-full h-2 bg-gray-300 rounded-full overflow-hidden">
                     <div 
                       className={`h-full ${getPasswordStrengthColor()} transition-all`}
                       style={{ width: `${(passwordStrength / 4) * 100}%` }}
@@ -216,31 +253,31 @@ export default function Signup() {
             </div>
 
             {/* Confirm Password */}
-            <div>
-              <label className="block text-sm font-semibold text-gray-800 mb-1">CONFIRM PASSWORD</label>
+            <div className="group">
+              <label className="block text-sm font-semibold text-gray-800 mb-2">Confirm Password</label>
               <input
                 type="password"
                 name="confirmPassword"
                 value={formData.confirmPassword}
                 onChange={handleChange}
                 placeholder="••••••••"
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+                className="input-professional"
                 required
               />
             </div>
 
             {/* Terms Checkbox */}
-            <div className="flex items-start">
+            <div className="flex items-start gap-3 p-3 bg-green-50 rounded-lg border border-green-200">
               <input
                 type="checkbox"
                 name="agreeToTerms"
                 checked={formData.agreeToTerms}
                 onChange={handleChange}
-                className="mt-1 w-4 h-4 text-blue-500 rounded"
+                className="mt-1 w-4 h-4 text-green-600 rounded accent-green-600 cursor-pointer"
                 required
               />
-              <span className="ml-2 text-sm text-gray-700">
-                I agree to the <a href="#" className="text-blue-600 hover:underline">Terms and Conditions</a> and <a href="#" className="text-blue-600 hover:underline">Privacy Policy</a>
+              <span className="text-sm text-gray-700">
+                I agree to the <a href="#" className="text-green-600 font-bold hover:underline">Terms and Conditions</a> & <a href="#" className="text-green-600 font-bold hover:underline">Privacy Policy</a>
               </span>
             </div>
 
@@ -248,34 +285,65 @@ export default function Signup() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-blue-500 text-white font-semibold py-2 rounded-lg hover:bg-blue-600 disabled:opacity-50 transition text-sm mt-4"
+              className="w-full px-6 py-3 bg-gradient-to-r from-green-600 to-teal-600 text-white font-bold rounded-xl hover:shadow-lg hover:scale-105 disabled:opacity-50 disabled:scale-100 transition-all duration-300 flex items-center justify-center gap-2 group"
             >
-              {loading ? 'Creating Account...' : 'Create Account'}
+              <span>{loading ? '⏳' : '✨'}</span>
+              <span>{loading ? 'Creating Account...' : 'Create Account'}</span>
             </button>
           </form>
 
-          {/* Divider */}
-          <div className="flex items-center my-4">
-            <div className="flex-1 h-px bg-gray-300"></div>
-            <span className="px-2 text-gray-600 text-xs">OR</span>
-            <div className="flex-1 h-px bg-gray-300"></div>
+          {/* Premium Divider */}
+          <div className="flex items-center my-6">
+            <div className="flex-1 h-px bg-gradient-to-r from-transparent via-gray-300 to-transparent"></div>
+            <span className="px-3 text-gray-600 text-sm font-semibold">OR</span>
+            <div className="flex-1 h-px bg-gradient-to-r from-transparent via-gray-300 to-transparent"></div>
           </div>
 
           {/* Google Sign Up */}
           <GoogleLoginButton
             onSuccess={handleGoogleSuccess}
-            onError={() => setError('Google signup failed')}
+            onError={() => setError('Google signup failed. Please try again.')}
           />
 
           {/* Login Link */}
-          <p className="text-center text-gray-700 text-sm">
-            Already have an account?{' '}
-            <a href="/login" className="text-blue-600 font-semibold hover:underline">
-              Sign in
-            </a>
+          <div className="mt-8 text-center">
+            <p className="text-gray-700 text-sm">
+              Already have an account?{' '}
+              <a href="/login" className="text-green-600 font-bold hover:text-green-700 hover:underline transition-colors">
+                Sign in here
+              </a>
+            </p>
+          </div>
+
+          {/* Security Badge */}
+          <div className="mt-6 flex items-center justify-center gap-2 text-gray-500 text-xs">
+            <span>🔒</span>
+            <p>Your data is encrypted and secure</p>
+          </div>
+
+          {/* Footer */}
+          <p className="text-center text-gray-600 text-xs mt-4">
+            By creating an account, you agree to our Terms & Privacy Policy
           </p>
+        </div>
+
+        {/* Trust indicators below card */}
+        <div className="mt-8 flex justify-center gap-6 text-center">
+          <div className="text-center">
+            <div className="text-2xl mb-1">💚</div>
+            <p className="text-xs text-white/80">100% Safe</p>
+          </div>
+          <div className="text-center">
+            <div className="text-2xl mb-1">⚡</div>
+            <p className="text-xs text-white/80">Instant Setup</p>
+          </div>
+          <div className="text-center">
+            <div className="text-2xl mb-1">✅</div>
+            <p className="text-xs text-white/80">Verified</p>
+          </div>
         </div>
       </div>
     </div>
+  );
   );
 }
