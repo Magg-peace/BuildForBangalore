@@ -244,7 +244,20 @@ export default function ForgotPassword() {
           {/* Back to Login */}
           <div className="mt-6 text-center">
             <a href="/login" className="text-blue-600 font-semibold hover:underline text-sm">
-              ← Back to Login
+              Back to Login
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+          )}
+
+          {/* Back to Login */}
+          <div className="mt-6 text-center">
+            <a href="/login" className="text-blue-600 font-semibold hover:underline text-sm">
+              Back to Login
             </a>
           </div>
         </div>
