@@ -66,15 +66,22 @@ export default function LandingPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-gradient-to-br from-white via-blue-50 to-indigo-50">
+      {/* Background floaters */}
+      <div className="fixed inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-20 left-10 w-40 h-40 bg-blue-400 rounded-full opacity-5 filter blur-3xl float"></div>
+        <div className="absolute bottom-32 right-20 w-52 h-52 bg-indigo-400 rounded-full opacity-5 filter blur-3xl float-slow"></div>
+        <div className="absolute top-1/2 -left-20 w-64 h-64 bg-purple-300 rounded-full opacity-3 filter blur-3xl float-slower"></div>
+      </div>
+
       {/* Navigation */}
-      <nav className="fixed top-0 w-full bg-white/95 backdrop-blur-md z-50 border-b border-gray-200">
+      <nav className="fixed top-0 w-full bg-white/80 backdrop-blur-xl z-50 border-b border-gray-200/50 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
-          <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-xl flex items-center justify-center text-white font-bold text-lg shadow-lg">
+          <div className="flex items-center space-x-3 group">
+            <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-2xl flex items-center justify-center text-white font-bold text-xl shadow-lg float-faster">
               ⚕️
             </div>
-            <span className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+            <span className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent hover:scale-105 transition-transform">
               MediNest
             </span>
           </div>
@@ -82,76 +89,82 @@ export default function LandingPage() {
           <div className="flex space-x-3">
             <button
               onClick={() => navigate('/login')}
-              className="px-6 py-2.5 text-blue-600 font-semibold hover:bg-blue-50 rounded-lg transition-all duration-200 border border-transparent hover:border-blue-200"
+              className="px-6 py-2.5 text-blue-600 font-semibold hover:bg-blue-50 rounded-lg transition-all duration-200 border border-transparent hover:border-blue-200 smooth-transition"
             >
               Sign In
             </button>
             <button
               onClick={() => navigate('/signup')}
-              className="px-6 py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-blue-200 transition-all duration-200 flex items-center space-x-2"
+              className="px-6 py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-blue-200 hover:scale-105 transition-all duration-200 flex items-center space-x-2 smooth-transition"
             >
               <span>Get Started</span>
-              <span className="ml-2">→</span>
+              <span className="text-lg">→</span>
             </button>
           </div>
         </div>
       </nav>
 
       {/* Hero Section */}
-      <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 via-purple-50 to-indigo-50">
+      <section className="pt-40 pb-24 px-4 sm:px-6 lg:px-8 relative">
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             {/* Left Side */}
-            <div className="space-y-8">
+            <div className="space-y-8 slide-in-left">
               <div>
-                <h1 className="text-5xl md:text-6xl font-bold text-gray-900 leading-tight mb-6">
-                  Your <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+                <div className="inline-block mb-4 p-3 bg-blue-100 rounded-full">
+                  <span className="text-2xl">🇮🇳</span>
+                </div>
+                <h1 className="text-6xl md:text-7xl font-bold text-gray-900 leading-tight mb-6">
+                  Your <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">
                     Smart Healthcare
-                  </span> Companion
+                  </span><br /> Companion
                 </h1>
-                <p className="text-xl text-gray-600 leading-relaxed">
-                  AI-powered maternal and child health care. Get expert advice, find hospitals, check medicines, and access government schemes—all in one secure platform.
+                <p className="text-xl text-gray-600 leading-relaxed max-w-lg">
+                  🏛️ Government-approved AI-powered maternal and child health care. Get expert advice, find hospitals, check medicines, and access welfare schemes—all in one secure platform.
                 </p>
               </div>
 
               <div className="flex flex-col sm:flex-row gap-4">
                 <button
                   onClick={() => navigate('/signup')}
-                  className="px-8 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl font-semibold hover:shadow-xl hover:shadow-blue-200 transition-all duration-200 text-lg flex items-center justify-center space-x-2"
+                  className="btn-primary text-lg hover:scale-105 flex items-center justify-center space-x-2"
                 >
-                  <span>Start Free Trial</span>
+                  <span>✨ Start Free Trial</span>
                   <span>→</span>
                 </button>
                 <button
                   onClick={() => navigate('/login')}
-                  className="px-8 py-4 border-2 border-blue-600 text-blue-600 rounded-xl font-semibold hover:bg-blue-50 transition-all duration-200 text-lg"
+                  className="btn-secondary text-lg hover:scale-105"
                 >
                   Sign In
                 </button>
               </div>
 
               {/* Trust Signals */}
-              <div className="flex items-center space-x-4 pt-4">
-                <div className="flex -space-x-2">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-indigo-400 flex items-center justify-center text-white font-bold border-2 border-white">👩</div>
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-pink-400 to-rose-400 flex items-center justify-center text-white font-bold border-2 border-white">👩</div>
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-purple-400 to-violet-400 flex items-center justify-center text-white font-bold border-2 border-white">👨</div>
+              <div className="flex items-center space-x-6 pt-4">
+                <div className="flex -space-x-3">
+                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-400 to-indigo-400 flex items-center justify-center text-white font-bold border-3 border-white bounce-in" style={{animationDelay: '0s'}}>👩</div>
+                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-pink-400 to-rose-400 flex items-center justify-center text-white font-bold border-3 border-white bounce-in" style={{animationDelay: '0.1s'}}>👩</div>
+                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-400 to-violet-400 flex items-center justify-center text-white font-bold border-3 border-white bounce-in" style={{animationDelay: '0.2s'}}>👨</div>
                 </div>
                 <div>
-                  <p className="font-semibold text-gray-900">Join 50,000+ users</p>
-                  <p className="text-sm text-gray-600">trusted by mothers & healthcare professionals</p>
+                  <p className="font-bold text-gray-900">50,000+ Users Trust Us</p>
+                  <p className="text-sm text-gray-600">Mothers, doctors & health workers</p>
                 </div>
               </div>
             </div>
 
             {/* Right Side - Hero Image */}
-            <div className="relative hidden md:block">
-              <div className="absolute inset-0 bg-gradient-to-r from-blue-400 to-indigo-400 rounded-3xl opacity-20 blur-3xl"></div>
-              <div className="relative bg-gradient-to-br from-blue-100 to-indigo-100 rounded-3xl p-12 flex items-center justify-center min-h-96">
-                <div className="text-center space-y-6">
-                  <div className="text-7xl">🏥</div>
-                  <h3 className="text-2xl font-bold text-gray-900">Healthcare, Reimagined</h3>
-                  <p className="text-gray-600">Smart solutions for maternal & child health</p>
+            <div className="relative hidden md:block slide-in-right">
+              <div className="absolute inset-0 bg-gradient-to-r from-blue-400 to-indigo-400 rounded-3xl opacity-30 blur-3xl float"></div>
+              <div className="relative bg-gradient-to-br from-blue-100 to-indigo-100 rounded-3xl p-16 flex flex-col items-center justify-center min-h-96 shadow-2xl border border-white/50">
+                <div className="text-8xl mb-4 float-faster">🏥</div>
+                <h3 className="text-3xl font-bold text-gray-900 text-center">Healthcare Evolved</h3>
+                <p className="text-gray-700 mt-3 text-center">Smart solutions for maternal & child health</p>
+                <div className="mt-8 flex gap-4 text-2xl opacity-70">
+                  <span className="float" style={{animationDelay: '0s'}}>💊</span>
+                  <span className="float" style={{animationDelay: '0.2s'}}>🩺</span>
+                  <span className="float" style={{animationDelay: '0.4s'}}>👶</span>
                 </div>
               </div>
             </div>
@@ -159,46 +172,60 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-7xl mx-auto">
+      {/* Stats Section - Animated */}
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-blue-600 to-indigo-600 relative overflow-hidden">
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute top-0 left-0 w-32 h-32 bg-white rounded-full filter blur-3xl float"></div>
+          <div className="absolute bottom-0 right-0 w-40 h-40 bg-white rounded-full filter blur-3xl float-slower"></div>
+        </div>
+        <div className="max-w-7xl mx-auto relative z-10">
           <div className="grid md:grid-cols-4 gap-8">
             {stats.map((stat, i) => (
-              <div key={i} className="text-center p-6 rounded-2xl bg-gradient-to-br from-gray-50 to-gray-100 hover:shadow-lg transition-all duration-200">
-                <div className="text-5xl mb-3">{stat.icon}</div>
-                <div className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent mb-2">
+              <div 
+                key={i} 
+                className="text-center p-8 rounded-2xl bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-all duration-300 border border-white/20 float"
+                style={{animationDelay: `${i * 0.15}s`}}
+              >
+                <div className="text-6xl mb-3 inline-block float-faster">{stat.icon}</div>
+                <div className="text-5xl font-bold text-white mb-2">
                   {stat.number}
                 </div>
-                <p className="text-gray-600 font-semibold">{stat.label}</p>
+                <p className="text-white/90 font-semibold text-lg">{stat.label}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Features Section */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-gray-50 to-white">
+      {/* Features Section - Staggered Animation */}
+      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-white relative">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+          <div className="text-center mb-16 slide-up">
+            <h2 className="text-5xl md:text-6xl font-bold text-gray-900 mb-4">
               Everything You Need
             </h2>
+            <div className="flex justify-center gap-2 mb-4">
+              <span className="text-2xl float" style={{animationDelay: '0s'}}>🔍</span>
+              <span className="text-2xl float" style={{animationDelay: '0.2s'}}>📱</span>
+              <span className="text-2xl float" style={{animationDelay: '0.4s'}}>✅</span>
+            </div>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
               From AI-powered diagnosis to hospital finding, we handle every aspect of maternal and child healthcare
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-3 gap-8 stagger-children">
             {features.map((feature, i) => (
               <div 
                 key={i} 
-                className="group p-8 rounded-2xl bg-white border border-gray-200 hover:border-blue-400 hover:shadow-xl transition-all duration-300 hover:translate-y-[-4px]"
+                className="group professional-card-hover p-8 hover:translate-y-[-8px] cursor-pointer"
+                style={{animationDelay: `${i * 0.1}s`}}
               >
-                <div className="text-5xl mb-4">{feature.icon}</div>
-                <h3 className="text-xl font-bold text-gray-900 mb-3">{feature.title}</h3>
-                <p className="text-gray-600 leading-relaxed">{feature.description}</p>
-                <div className="mt-4 flex items-center text-blue-600 opacity-0 group-hover:opacity-100 transition-opacity">
-                  <span className="font-semibold">Learn more</span>
+                <div className="text-6xl mb-4 group-hover:float transition-all">{feature.icon}</div>
+                <h3 className="text-2xl font-bold text-gray-900 mb-3">{feature.title}</h3>
+                <p className="text-gray-600 leading-relaxed mb-4">{feature.description}</p>
+                <div className="flex items-center text-blue-600 font-semibold group-hover:translate-x-2 transition-transform">
+                  <span>Explore</span>
                   <span className="ml-2">→</span>
                 </div>
               </div>
@@ -207,93 +234,130 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Why Choose Us */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+      {/* Why Choose Us - Enhanced */}
+      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 to-indigo-50">
         <div className="max-w-7xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div>
-              <h2 className="text-4xl font-bold text-gray-900 mb-6">
-                Why Choose MediNest?
+          <div className="grid md:grid-cols-2 gap-16 items-center">
+            <div className="slide-in-left">
+              <h2 className="text-5xl font-bold text-gray-900 mb-8">
+                Why Choose <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">MediNest?</span>
               </h2>
               <div className="space-y-6">
                 {[
-                  { icon: '🔒', title: 'Secure & Private', desc: 'Hospital-grade encryption for your health data' },
-                  { icon: '🤖', title: 'AI-Powered', desc: 'Google Gemini AI provides accurate health insights' },
-                  { icon: '📱', title: 'Mobile Optimized', desc: 'Access healthcare on any device, anytime' },
-                  { icon: '🏥', title: 'Real Hospital Data', desc: '12+ verified hospitals with live information' }
+                  { icon: '🔒', title: 'Bank-Level Security', desc: 'Hospital-grade encryption for your health data' },
+                  { icon: '🤖', title: 'AI-Powered Insights', desc: 'Google Gemini AI provides accurate health guidance'},
+                  { icon: '📱', title: 'Available Everywhere', desc: 'Access healthcare on any device, anytime' },
+                  { icon: '🏥', title: 'Official Data', desc: '12+ verified hospitals with live information' }
                 ].map((item, i) => (
-                  <div key={i} className="flex space-x-4">
-                    <div className="text-3xl flex-shrink-0">{item.icon}</div>
+                  <div key={i} className="flex space-x-4 group hover:translate-x-2 transition-transform" style={{animation: `slide-in-left 0.6s ease-out ${i * 0.1}s backwards`}}>
+                    <div className="text-4xl flex-shrink-0 group-hover:float">{item.icon}</div>
                     <div>
-                      <h3 className="font-bold text-gray-900">{item.title}</h3>
+                      <h3 className="font-bold text-gray-900 text-lg">{item.title}</h3>
                       <p className="text-gray-600">{item.desc}</p>
                     </div>
                   </div>
                 ))}
               </div>
             </div>
-            <div className="relative hidden md:block">
-              <div className="absolute inset-0 bg-gradient-to-r from-blue-400 to-indigo-400 rounded-3xl opacity-10 blur-3xl"></div>
-              <div className="relative bg-gradient-to-br from-blue-50 to-indigo-50 rounded-3xl p-12 text-center">
-                <div className="text-6xl mb-4">✨</div>
-                <h3 className="text-2xl font-bold text-gray-900">Trusted by Healthcare Professionals</h3>
+            <div className="relative hidden md:block slide-in-right">
+              <div className="absolute inset-0 bg-gradient-to-r from-blue-400 to-indigo-400 rounded-3xl opacity-20 blur-3xl float"></div>
+              <div className="relative bg-white rounded-3xl p-12 text-center shadow-xl border border-blue-100">
+                <div className="text-8xl mb-6 float-faster">✨</div>
+                <h3 className="text-3xl font-bold text-gray-900 mb-3">Trusted by 50,000+</h3>
+                <p className="text-gray-600 text-lg">Healthcare professionals & mothers</p>
+                <div className="mt-8 flex justify-center gap-4">
+                  <div className="text-center">
+                    <div className="text-3xl">👩‍⚕️</div>
+                    <p className="text-sm text-gray-600 mt-1">Doctors</p>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-3xl">👩‍🦰</div>
+                    <p className="text-sm text-gray-600 mt-1">Mothers</p>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-3xl">👩‍⚕️</div>
+                    <p className="text-sm text-gray-600 mt-1">ASHA Workers</p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 to-indigo-50">
+      {/* Testimonials - Enhanced */}
+      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-7xl mx-auto">
-          <h2 className="text-4xl font-bold text-gray-900 mb-12 text-center">Loved by Users</h2>
+          <h2 className="text-5xl font-bold text-gray-900 mb-4 text-center">Loved by Users</h2>
+          <div className="flex justify-center gap-2 mb-12">
+            <span className="text-2xl float" style={{animationDelay: '0s'}}>⭐</span>
+            <span className="text-2xl float" style={{animationDelay: '0.2s'}}>💬</span>
+            <span className="text-2xl float" style={{animationDelay: '0.4s'}}>❤️</span>
+          </div>
           
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-3 gap-8 stagger-children">
             {testimonials.map((testimonial, i) => (
-              <div key={i} className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300">
-                <div className="flex items-center space-x-4 mb-4">
-                  <div className="text-5xl">{testimonial.image}</div>
+              <div 
+                key={i} 
+                className="professional-card p-8 hover:shadow-2xl hover:translate-y-[-4px]"
+                style={{animationDelay: `${i * 0.1}s`}}
+              >
+                <div className="flex items-center space-x-4 mb-6">
+                  <div className="text-6xl float">{testimonial.image}</div>
                   <div>
-                    <h3 className="font-bold text-gray-900">{testimonial.name}</h3>
+                    <h3 className="font-bold text-gray-900 text-lg">{testimonial.name}</h3>
                     <p className="text-sm text-gray-600">{testimonial.role}</p>
                   </div>
                 </div>
-                <div className="flex text-yellow-400 mb-3">
-                  ⭐⭐⭐⭐⭐
+                <div className="flex text-yellow-400 mb-4 gap-1">
+                  {[...Array(5)].map((_, i) => <span key={i}>⭐</span>)}
                 </div>
-                <p className="text-gray-700 italic">"{testimonial.quote}"</p>
+                <p className="text-gray-700 italic leading-relaxed">"{testimonial.quote}"</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+      {/* CTA Section - Premium */}
+      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-gray-50 to-white">
         <div className="max-w-4xl mx-auto">
-          <div className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-3xl p-12 text-center text-white shadow-2xl">
-            <h2 className="text-4xl font-bold mb-4">Ready to Transform Your Healthcare?</h2>
-            <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
-              Join thousands of mothers and healthcare workers using MediNest for smarter maternal and child health management
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
-              <button
-                onClick={() => navigate('/signup')}
-                className="px-8 py-4 bg-white text-blue-600 rounded-xl font-bold hover:bg-blue-50 transition-all duration-200 flex items-center justify-center space-x-2"
-              >
-                <span>Start Free Today</span>
-                <span>→</span>
-              </button>
-              <button
-                onClick={() => navigate('/login')}
-                className="px-8 py-4 border-2 border-white text-white rounded-xl font-bold hover:bg-white hover:bg-opacity-10 transition-all duration-200"
-              >
-                Sign In
-              </button>
+          <div className="relative bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 rounded-4xl p-16 text-center text-white shadow-2xl overflow-hidden group">
+            {/* Animated background */}
+            <div className="absolute inset-0 opacity-20">
+              <div className="absolute top-0 left-0 w-32 h-32 bg-white rounded-full filter blur-3xl float"></div>
+              <div className="absolute bottom-0 right-0 w-40 h-40 bg-white rounded-full filter blur-3xl float-slower"></div>
             </div>
 
-            <p className="text-sm text-blue-100">💳 No credit card required • 🔒 100% secure • ⚡ Instant access</p>
+            <div className="relative z-10 slide-up">
+              <div className="text-6xl mb-6 float-faster">🚀</div>
+              <h2 className="text-5xl font-bold mb-4">Ready to Transform Healthcare?</h2>
+              <p className="text-xl text-blue-100 mb-10 max-w-2xl mx-auto">
+                Join thousands of mothers and healthcare workers using MediNest for smarter maternal and child health management
+              </p>
+              
+              <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+                <button
+                  onClick={() => navigate('/signup')}
+                  className="px-8 py-4 bg-white text-blue-600 rounded-xl font-bold hover:scale-105 transition-transform text-lg flex items-center justify-center space-x-2 shadow-lg"
+                >
+                  <span>✨ Start Free Today</span>
+                  <span>→</span>
+                </button>
+                <button
+                  onClick={() => navigate('/login')}
+                  className="px-8 py-4 border-2 border-white text-white rounded-xl font-bold hover:bg-white/10 transition-all duration-200 text-lg"
+                >
+                  Sign In
+                </button>
+              </div>
+
+              <div className="flex justify-center gap-6 text-sm text-blue-100 flex-wrap">
+                <span className="flex items-center gap-1"><span>💳</span> No credit card</span>
+                <span className="flex items-center gap-1"><span>🔒</span> 100% secure</span>
+                <span className="flex items-center gap-1"><span>⚡</span> Instant access</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>

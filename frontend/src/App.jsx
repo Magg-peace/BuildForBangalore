@@ -1,7 +1,6 @@
 import React, { useState, useEffect, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { GoogleOAuthProvider } from '@react-oauth/google';
-import { ChakraProvider, Box, Center, Spinner, Text, VStack } from '@chakra-ui/react';
 import Navbar from './components/Navbar';
 
 // Lazy load pages for better performance
@@ -18,23 +17,36 @@ const Login = React.lazy(() => import('./pages/Login'));
 const Signup = React.lazy(() => import('./pages/Signup'));
 const ForgotPassword = React.lazy(() => import('./pages/ForgotPassword'));
 
-// Loading Component
+// Loading Component - Enhanced
 function LoadingSpinner() {
   return (
-    <Center minH="100vh" bgGradient="linear(to-br, #667eea, #764ba2)">
-      <VStack spacing={4}>
-        <Spinner
-          thickness="4px"
-          speed="0.65s"
-          emptyColor="rgba(255,255,255,0.1)"
-          color="white"
-          size="xl"
-        />
-        <Text color="white" fontSize="lg" fontWeight="semibold">
-          Loading MediNest...
-        </Text>
-      </VStack>
-    </Center>
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 relative overflow-hidden">
+      {/* Background floaters */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute top-20 left-20 w-40 h-40 bg-blue-400 rounded-full opacity-10 filter blur-3xl float"></div>
+        <div className="absolute bottom-32 right-10 w-52 h-52 bg-indigo-400 rounded-full opacity-10 filter blur-3xl float-slow"></div>
+      </div>
+
+      <div className="text-center relative z-10">
+        {/* Animated logo */}
+        <div className="w-20 h-20 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-3xl mx-auto mb-6 flex items-center justify-center shadow-xl float">
+          <div className="w-16 h-16 border-4 border-white border-t-transparent rounded-full animate-spin"></div>
+        </div>
+        
+        <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent mb-3">
+          MediNest
+        </h1>
+        
+        {/* Animated dots */}
+        <div className="flex justify-center gap-2 mb-6">
+          <div className="w-3 h-3 bg-blue-500 rounded-full animate-bounce" style={{ animationDelay: '0s' }}></div>
+          <div className="w-3 h-3 bg-indigo-500 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+          <div className="w-3 h-3 bg-purple-500 rounded-full animate-bounce" style={{ animationDelay: '0.4s' }}></div>
+        </div>
+        
+        <p className="text-gray-600 font-semibold">Loading Professional Healthcare Platform...</p>
+      </div>
+    </div>
   );
 }
 
@@ -64,44 +76,46 @@ function App() {
   }, []);
 
   if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100">
-        <div className="text-center">
-          <div className="w-16 h-16 bg-blue-500 rounded-lg mx-auto mb-4 flex items-center justify-center">
-            <div className="w-12 h-12 border-4 border-white border-t-transparent rounded-full animate-spin"></div>
-          </div>
-          <p className="text-gray-600 font-semibold">Loading MediNest...</p>
-        </div>
-      </div>
-    );
+    return <LoadingSpinner />;
   }
 
   const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
   
   if (!clientId) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-red-50">
-        <div className="text-center p-8 bg-white rounded-lg shadow-lg">
-          <div className="text-5xl mb-4">⚠️</div>
-          <h1 className="text-2xl font-bold text-red-800 mb-2">Configuration Error</h1>
-          <p className="text-red-600 mb-4">Google Client ID is missing</p>
-          <code className="block bg-gray-100 p-2 rounded text-sm text-gray-800 mb-4">
-            VITE_GOOGLE_CLIENT_ID not set
-          </code>
-          <p className="text-gray-600 text-sm">Check your .env file</p>
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-red-50 to-pink-100 relative overflow-hidden">
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute top-10 right-10 w-48 h-48 bg-red-300 rounded-full opacity-10 filter blur-3xl float"></div>
+        </div>
+        
+        <div className="text-center p-8 bg-white rounded-3xl shadow-2xl border-l-8 border-red-500 relative z-10">
+          <div className="text-7xl mb-6">⚠️</div>
+          <h1 className="text-4xl font-bold text-red-800 mb-3">Configuration Error</h1>
+          <p className="text-red-600 text-lg mb-6">Google Client ID is missing from environment variables</p>
+          <div className="bg-red-50 border-2 border-red-200 rounded-xl p-4 mb-6">
+            <code className="text-sm text-gray-800 font-mono">
+              VITE_GOOGLE_CLIENT_ID not found in .env
+            </code>
+          </div>
+          <p className="text-gray-600 mb-6">Please create a <span className="font-bold">.env</span> file in the frontend directory with your Google OAuth Client ID.</p>
+          <button
+            onClick={() => window.location.reload()}
+            className="px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-lg font-bold hover:shadow-lg transition-all"
+          >
+            Retry
+          </button>
         </div>
       </div>
     );
   }
 
   return (
-    <ChakraProvider>
-      <GoogleOAuthProvider clientId={clientId}>
-        <Router>
-          <Box minH="100vh" bg="gray.50">
-            {user && <Navbar user={user} setUser={setUser} />}
-            
-            <Suspense fallback={<LoadingSpinner />}>
+    <GoogleOAuthProvider clientId={clientId}>
+      <Router>
+        <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
+          {user && <Navbar user={user} setUser={setUser} />}
+          
+          <Suspense fallback={<LoadingSpinner />}>
               <Routes>
                 {/* Landing Page - for everyone */}
                 <Route path="/" element={user ? <Navigate to="/dashboard" /> : <LandingPage />} />
@@ -181,10 +195,9 @@ function App() {
                 <Route path="*" element={<Navigate to={user ? "/dashboard" : "/"} />} />
               </Routes>
             </Suspense>
-          </Box>
-        </Router>
-      </GoogleOAuthProvider>
-    </ChakraProvider>
+        </div>
+      </Router>
+    </GoogleOAuthProvider>
   );
 }
 

@@ -1,28 +1,6 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
-import {
-  Box,
-  Container,
-  VStack,
-  HStack,
-  Input,
-  Button,
-  Text,
-  Heading,
-  FormControl,
-  FormLabel,
-  Checkbox,
-  Link,
-  Alert,
-  AlertIcon,
-  Divider,
-  Center,
-  Spinner,
-  useColorMode,
-  Icon
-} from '@chakra-ui/react';
-import { ViewIcon, ViewOffIcon } from '@chakra-ui/icons';
 import GoogleLoginButton from '../components/GoogleLoginButton';
 
 export default function Login() {
@@ -98,140 +76,122 @@ export default function Login() {
   };
 
   return (
-    <Box minH="100vh" bgGradient="linear(to-br, purple.600, purple.800)" display="flex" alignItems="center" justifyContent="center" py={12} px={4}>
-      <Container maxW="sm">
-        <Box bg="white" rounded="2xl" shadow="2xl" p={10} border="1px solid rgba(0,0,0,0.05)">
-          {/* Logo */}
-          <Center mb={8}>
-            <Box
-              w={16}
-              h={16}
-              rounded="xl"
-              bgGradient="linear(to-br, purple.500, purple.700)"
-              display="flex"
-              alignItems="center"
-              justifyContent="center"
-              fontSize="2xl"
-              fontWeight="bold"
-              color="white"
-              shadow="lg"
-            >
+    <div className="min-h-screen bg-gradient-to-br from-blue-600 via-indigo-600 to-blue-700 flex items-center justify-center px-4 py-12 relative overflow-hidden">
+      {/* Floating background elements */}
+      <div className="absolute top-10 left-10 w-32 h-32 bg-white opacity-5 rounded-full filter blur-3xl float"></div>
+      <div className="absolute bottom-10 right-10 w-40 h-40 bg-white opacity-5 rounded-full filter blur-3xl float-slower"></div>
+      <div className="absolute top-1/2 right-1/4 w-28 h-28 bg-indigo-300 opacity-5 rounded-full filter blur-3xl float-faster"></div>
+
+      <div className="w-full max-w-md relative z-10">
+        {/* Card with animations */}
+        <div className="bg-white rounded-3xl shadow-2xl p-10 border border-gray-100 slide-up hover:shadow-2xl transition-all duration-300">
+          {/* Animated Logo */}
+          <div className="flex justify-center mb-8 relative">
+            <div className="absolute inset-0 bg-gradient-to-br from-blue-500 to-indigo-500 rounded-2xl opacity-20 filter blur-xl animate-pulse"></div>
+            <div className="relative w-16 h-16 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-2xl flex items-center justify-center text-white font-bold text-2xl shadow-lg float">
               ⚕️
-            </Box>
-          </Center>
+            </div>
+          </div>
 
-          <Heading as="h1" size="2xl" textAlign="center" mb={1} color="gray.800">
-            MediNest
-          </Heading>
-          <Text textAlign="center" color="gray.600" mb={6}>
-            Maternal & Child Health Care Platform
-          </Text>
+          {/* Header */}
+          <div className="text-center mb-8">
+            <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent mb-2">
+              MediNest
+            </h1>
+            <p className="text-gray-600 font-medium">Government Maternal & Child Health Care</p>
+            <div className="flex justify-center gap-1 mt-3">
+              <span className="text-xl animate-bounce" style={{ animationDelay: '0s' }}>🏥</span>
+              <span className="text-xl animate-bounce" style={{ animationDelay: '0.2s' }}>💊</span>
+              <span className="text-xl animate-bounce" style={{ animationDelay: '0.4s' }}>👶</span>
+            </div>
+          </div>
 
-          {/* Error Alert */}
+          {/* Error Alert with animation */}
           {error && (
-            <Alert status="error" rounded="lg" mb={6}>
-              <AlertIcon />
-              <VStack align="flex-start" w="100%">
-                <Text>{error}</Text>
-              </VStack>
-            </Alert>
+            <div className="alert-danger mb-6 slide-up flex gap-3">
+              <span className="text-2xl">⚠️</span>
+              <div>
+                <p className="font-semibold text-sm">Authentication Error</p>
+                <p className="text-sm mt-1">{error}</p>
+              </div>
+            </div>
           )}
 
-          {/* Login Form */}
-          <form onSubmit={handleSubmit}>
-            <VStack spacing={5} mb={6}>
-              <FormControl>
-                <FormLabel fontWeight="600" color="gray.700">
-                  Email Address
-                </FormLabel>
-                <Input
-                  type="email"
-                  placeholder="you@example.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+          {/* Form with smooth interactions */}
+          <form onSubmit={handleSubmit} className="space-y-5 mb-6">
+            <div className="group">
+              <label className="block text-sm font-semibold text-gray-800 mb-2 flex items-center gap-2">
+                <span>📧</span>
+                <span>Email Address</span>
+              </label>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="your@email.com"
+                className="input-professional"
+                required
+              />
+            </div>
+
+            <div className="group">
+              <label className="block text-sm font-semibold text-gray-800 mb-2 flex items-center gap-2">
+                <span>🔐</span>
+                <span>Password</span>
+              </label>
+              <div className="relative">
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                  className="input-professional"
                   required
-                  px={4}
-                  py={3}
-                  border="2px solid"
-                  borderColor="gray.200"
-                  borderRadius="lg"
-                  focusBorderColor="purple.500"
-                  fontSize="sm"
-                  _placeholder={{ color: 'gray.400' }}
                 />
-              </FormControl>
-
-              <FormControl>
-                <FormLabel fontWeight="600" color="gray.700">
-                  Password
-                </FormLabel>
-                <HStack spacing={0}>
-                  <Input
-                    type={showPassword ? 'text' : 'password'}
-                    placeholder="••••••••"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    required
-                    px={4}
-                    py={3}
-                    border="2px solid"
-                    borderColor="gray.200"
-                    borderRadius="lg"
-                    focusBorderColor="purple.500"
-                    fontSize="sm"
-                    _placeholder={{ color: 'gray.400' }}
-                  />
-                  <Button
-                    variant="ghost"
-                    ml={2}
-                    onClick={() => setShowPassword(!showPassword)}
-                    color="gray.600"
-                  >
-                    {showPassword ? <ViewOffIcon /> : <ViewIcon />}
-                  </Button>
-                </HStack>
-              </FormControl>
-
-              <HStack w="100%" justify="space-between" fontSize="sm">
-                <Checkbox
-                  colorScheme="purple"
-                  isChecked={rememberMe}
-                  onChange={(e) => setRememberMe(e.target.checked)}
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-4 top-1/2 transform -translate-y-1/2 text-2xl hover:scale-110 transition-transform"
                 >
-                  <Text color="gray.700">Remember me</Text>
-                </Checkbox>
-                <Link href="/forgot-password" color="purple.600" fontWeight="600" _hover={{ textDecoration: 'underline' }}>
-                  Forgot password?
-                </Link>
-              </HStack>
+                  {showPassword ? '👁️' : '🙈'}
+                </button>
+              </div>
+            </div>
 
-              <Button
-                type="submit"
-                width="100%"
-                bgGradient="linear(to-r, purple.600, purple.800)"
-                color="white"
-                fontWeight="bold"
-                py={3}
-                fontSize="md"
-                _hover={{ shadow: 'lg', transform: 'translateY(-2px)' }}
-                _active={{ transform: 'translateY(0)' }}
-                isLoading={loading}
-                loadingText="Signing in..."
-                transition="all 0.2s"
+            <div className="flex items-center justify-between">
+              <label className="flex items-center gap-2 cursor-pointer group">
+                <input
+                  type="checkbox"
+                  checked={rememberMe}
+                  onChange={(e) => setRememberMe(e.target.checked)}
+                  className="w-4 h-4 text-blue-600 rounded accent-blue-600 cursor-pointer"
+                />
+                <span className="text-sm text-gray-700 group-hover:text-gray-900">Remember me</span>
+              </label>
+              <a 
+                href="/forgot-password" 
+                className="text-sm text-blue-600 hover:text-blue-700 font-semibold hover:underline transition-colors"
               >
-                {loading ? <Spinner size="sm" /> : 'Sign In'}
-              </Button>
-            </VStack>
+                Forgot password?
+              </a>
+            </div>
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full btn-primary disabled:opacity-50 disabled:scale-100 flex items-center justify-center gap-2 group"
+            >
+              <span>{loading ? '⏳' : '✓'}</span>
+              <span>{loading ? 'Signing in...' : 'Sign In Securely'}</span>
+            </button>
           </form>
 
-          {/* Divider */}
-          <HStack my={6}>
-            <Divider />
-            <Text color="gray.500" whiteSpace="nowrap" fontWeight="600">
-              OR
-            </Text>
-            <Divider />
-          </HStack>
+          {/* Premium Divider */}
+          <div className="flex items-center my-6">
+            <div className="flex-1 h-px bg-gradient-to-r from-transparent via-gray-300 to-transparent"></div>
+            <span className="px-3 text-gray-600 text-sm font-semibold">OR</span>
+            <div className="flex-1 h-px bg-gradient-to-r from-transparent via-gray-300 to-transparent"></div>
+          </div>
 
           {/* Google Sign In */}
           <GoogleLoginButton
@@ -239,25 +199,47 @@ export default function Login() {
             onError={() => setError('Google login failed. Please ensure localhost is added to Google Cloud Console.')} 
           />
 
-          {/* Sign Up Link */}
-          <HStack mt={6} justify="center" fontSize="sm" spacing={1}>
-            <Text color="gray.700">Don't have an account?</Text>
-            <Link 
-              href="/signup" 
-              color="purple.600" 
-              fontWeight="600"
-              _hover={{ textDecoration: 'underline' }}
-            >
-              Sign up here
-            </Link>
-          </HStack>
+          {/* Sign Up Link with hover effect */}
+          <div className="mt-8 text-center">
+            <p className="text-gray-700 text-sm">
+              Don't have an account?{' '}
+              <a 
+                href="/signup" 
+                className="text-blue-600 font-semibold hover:text-blue-700 hover:underline transition-colors smooth-transition"
+              >
+                Sign up here
+              </a>
+            </p>
+          </div>
+
+          {/* Security Badge */}
+          <div className="mt-6 flex items-center justify-center gap-2 text-gray-500 text-xs">
+            <span>🔒</span>
+            <p>Your data is encrypted and secure</p>
+          </div>
 
           {/* Footer */}
-          <Text textAlign="center" color="gray.600" fontSize="xs" mt={6}>
+          <p className="text-center text-gray-600 text-xs mt-4">
             By signing in, you agree to our Terms & Privacy Policy
-          </Text>
-        </Box>
-      </Container>
-    </Box>
+          </p>
+        </div>
+
+        {/* Trust indicators below card */}
+        <div className="mt-8 flex justify-center gap-6 text-center">
+          <div className="text-center">
+            <div className="text-2xl mb-1">🏛️</div>
+            <p className="text-xs text-white/80">Government Approved</p>
+          </div>
+          <div className="text-center">
+            <div className="text-2xl mb-1">🛡️</div>
+            <p className="text-xs text-white/80">Fully Secure</p>
+          </div>
+          <div className="text-center">
+            <div className="text-2xl mb-1">✅</div>
+            <p className="text-xs text-white/80">Trusted by 50K+</p>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }

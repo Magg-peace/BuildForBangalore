@@ -28,16 +28,16 @@ const AlertPanel = ({ alerts }) => {
   if (alerts.length === 0) return null;
   
   return (
-    <div className="bg-red-50 border-l-4 border-red-500 rounded-lg shadow-md p-6 mb-8">
+    <div className="bg-gradient-to-r from-red-50 to-pink-50 border-l-4 border-red-500 rounded-2xl shadow-lg p-6 mb-8 slide-up hover:shadow-xl transition-all duration-300 glow-red">
       <div className="flex items-center gap-3 mb-4">
-        <div className="text-2xl">🚨</div>
-        <h3 className="text-lg font-bold text-red-900">{alerts.length} Critical Alerts Today</h3>
+        <div className="text-3xl float-faster">🚨</div>
+        <h3 className="text-xl font-bold text-red-900">{alerts.length} Critical Alert{alerts.length !== 1 ? 's' : ''} Today</h3>
       </div>
-      <ul className="space-y-2">
+      <ul className="space-y-3">
         {alerts.map((alert, i) => (
-          <li key={i} className="flex items-start gap-2 text-red-800">
-            <span className="text-red-600 font-bold">•</span>
-            <span>{alert}</span>
+          <li key={i} className="flex items-start gap-3 text-red-800 group hover:translate-x-1 transition-transform" style={{animation: `slide-in-left 0.5s ease-out ${i * 0.1}s backwards`}}>
+            <span className="text-red-600 font-bold text-lg">⚠️</span>
+            <span className="font-medium">{alert}</span>
           </li>
         ))}
       </ul>
@@ -51,79 +51,104 @@ const PatientDetailsDrawer = ({ patient, isOpen, onClose, aiExplanation }) => {
 
   return (
     <div className="fixed inset-0 z-50">
-      {/* Backdrop */}
-      <div className="absolute inset-0 bg-black bg-opacity-50" onClick={onClose} />
+      {/* Backdrop with animation */}
+      <div className="absolute inset-0 bg-black bg-opacity-50 backdrop-blur-sm" onClick={onClose} style={{animation: 'fadeIn 0.3s ease-out'}} />
       
-      {/* Drawer */}
-      <div className="absolute right-0 top-0 bottom-0 w-full md:w-1/3 bg-white shadow-2xl overflow-y-auto">
-        <div className="sticky top-0 bg-white border-b p-6 flex justify-between items-center">
-          <h2 className="text-2xl font-bold text-gray-800">Patient Details</h2>
-          <button onClick={onClose} className="text-2xl text-gray-500 hover:text-gray-700">✕</button>
+      {/* Drawer with slide animation */}
+      <div className="absolute right-0 top-0 bottom-0 w-full md:w-1/3 bg-white shadow-2xl overflow-y-auto" style={{animation: 'slide-in-right 0.4s ease-out'}}>
+        <div className="sticky top-0 bg-gradient-to-r from-blue-600 to-indigo-600 text-white border-b-4 border-blue-700 p-6 flex justify-between items-center shadow-lg">
+          <h2 className="text-2xl font-bold flex items-center gap-2">
+            <span className="text-3xl float-faster">👤</span>
+            Patient Details
+          </h2>
+          <button onClick={onClose} className="text-3xl hover:scale-125 hover:rotate-90 transition-all">✕</button>
         </div>
 
         <div className="p-6 space-y-6">
           {/* Basic Info */}
-          <div>
-            <h3 className="font-bold text-gray-800 mb-3">👤 Personal Information</h3>
-            <div className="space-y-2 text-gray-700">
-              <p><strong>Name:</strong> {patient.name}</p>
-              <p><strong>Age:</strong> {patient.age} years</p>
-              <p><strong>ID:</strong> PAT-{String(patient.id).padStart(4, '0')}</p>
+          <div className="professional-card p-4 border-l-4 border-blue-500">
+            <h3 className="font-bold text-gray-900 mb-4 flex items-center gap-2 text-lg">
+              <span>👤</span> Personal Information
+            </h3>
+            <div className="space-y-3 text-gray-700">
+              <div className="flex justify-between items-center p-2 hover:bg-gray-50 rounded transition">
+                <span className="font-semibold">Name:</span>
+                <span>{patient.name}</span>
+              </div>
+              <div className="flex justify-between items-center p-2 hover:bg-gray-50 rounded transition">
+                <span className="font-semibold">Age:</span>
+                <span>{patient.age} years</span>
+              </div>
+              <div className="flex justify-between items-center p-2 hover:bg-gray-50 rounded transition">
+                <span className="font-semibold">ID:</span>
+                <span className="font-mono text-blue-600">PAT-{String(patient.id).padStart(4, '0')}</span>
+              </div>
             </div>
           </div>
 
           {/* Health Metrics */}
-          <div>
-            <h3 className="font-bold text-gray-800 mb-3">📊 Health Metrics</h3>
-            <div className="space-y-2 text-gray-700">
-              <p><strong>Hemoglobin:</strong> {patient.hemoglobin} g/dL</p>
-              <p><strong>Blood Pressure:</strong> {patient.bp} mmHg</p>
-              <p><strong>Risk Level:</strong> 
-                <span className={`ml-2 px-2 py-1 rounded text-white text-sm font-bold ${patient.risk === 'HIGH' ? 'bg-red-500' : patient.risk === 'MODERATE' ? 'bg-yellow-500' : 'bg-green-500'}`}>
-                  {patient.risk}
+          <div className="professional-card p-4 border-l-4 border-green-500">
+            <h3 className="font-bold text-gray-900 mb-4 flex items-center gap-2 text-lg">
+              <span>📊</span> Health Metrics
+            </h3>
+            <div className="space-y-3 text-gray-700">
+              <div className="flex justify-between items-center p-2 hover:bg-gray-50 rounded transition">
+                <span className="font-semibold">Hemoglobin:</span>
+                <span className="text-red-600 font-bold">{patient.hemoglobin} g/dL</span>
+              </div>
+              <div className="flex justify-between items-center p-2 hover:bg-gray-50 rounded transition">
+                <span className="font-semibold">Blood Pressure:</span>
+                <span className="font-mono">{patient.bp} mmHg</span>
+              </div>
+              <div className="p-3 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border-2 border-blue-200">
+                <span className="font-semibold text-gray-800">Risk Level:</span>
+                <span className={`ml-3 px-4 py-2 rounded-full text-white text-sm font-bold inline-flex items-center gap-2 ${patient.risk === 'HIGH' ? 'bg-red-500' : patient.risk === 'MODERATE' ? 'bg-yellow-500' : 'bg-green-500'}`}>
+                  {patient.risk === 'HIGH' && '🔴'} {patient.risk === 'MODERATE' && '🟡'} {patient.risk === 'LOW' && '🟢'} {patient.risk}
                 </span>
-              </p>
+              </div>
             </div>
           </div>
 
           {/* AI Explanation */}
-          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-            <h3 className="font-bold text-blue-900 mb-3">🤖 Why This Risk Level?</h3>
-            <ul className="space-y-2 text-sm text-blue-900">
+          <div className="bg-gradient-to-br from-blue-50 to-indigo-50 border-l-4 border-blue-500 rounded-xl p-4 professional-card">
+            <h3 className="font-bold text-blue-900 mb-4 flex items-center gap-2 text-lg">
+              <span className="text-2xl">🤖</span> AI Analysis
+            </h3>
+            <ul className="space-y-3">
               {aiExplanation.map((reason, i) => (
-                <li key={i} className="flex items-start gap-2">
-                  <span className="text-blue-600 font-bold">→</span>
-                  <span>{reason}</span>
+                <li key={i} className="flex items-start gap-3 text-blue-900 p-2 hover:bg-white/50 rounded transition" style={{animation: `slide-in-left 0.4s ease-out ${i * 0.1}s backwards`}}>
+                  <span className="font-bold text-lg flex-shrink-0">→</span>
+                  <span className="text-sm">{reason}</span>
                 </li>
               ))}
             </ul>
           </div>
 
           {/* Recommendations */}
-          <div className="bg-green-50 border border-green-200 rounded-lg p-4">
-            <h3 className="font-bold text-green-900 mb-3">💡 Recommendations</h3>
-            <ul className="space-y-2 text-sm text-green-900">
-              <li className="flex items-start gap-2">
-                <span className="text-green-600">✓</span>
-                <span>Schedule immediate checkup</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-green-600">✓</span>
-                <span>Monitor vital signs daily</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-green-600">✓</span>
-                <span>Increase iron supplementation</span>
-              </li>
+          <div className="bg-gradient-to-br from-green-50 to-emerald-50 border-l-4 border-green-500 rounded-xl p-4 professional-card">
+            <h3 className="font-bold text-green-900 mb-4 flex items-center gap-2 text-lg">
+              <span className="text-2xl">💡</span> Recommendations
+            </h3>
+            <ul className="space-y-2">
+              {[
+                'Schedule immediate checkup with specialist',
+                'Monitor vital signs daily',
+                'Increase iron/calcium supplementation'
+              ].map((rec, i) => (
+                <li key={i} className="flex items-start gap-3 text-green-900 p-2 hover:bg-white/50 rounded transition">
+                  <span className="text-green-600 text-lg font-bold">✓</span>
+                  <span className="text-sm">{rec}</span>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* Close Button */}
           <button
             onClick={onClose}
-            className="w-full px-4 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 font-semibold transition"
+            className="w-full px-4 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl hover:shadow-lg hover:scale-105 font-bold transition-all duration-300 flex items-center justify-center gap-2"
           >
-            Close
+            <span>←</span> Close
           </button>
         </div>
       </div>
@@ -292,95 +317,126 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-8 bg-gray-50 min-h-screen">
+    <div className="max-w-7xl mx-auto px-4 py-8 bg-gradient-to-br from-white via-blue-50 to-indigo-50 min-h-screen">
+      {/* Animated Background Elements */}
+      <div className="fixed inset-0 overflow-hidden pointer-events-none -z-10">
+        <div className="absolute top-20 right-10 w-48 h-48 bg-blue-300 rounded-full opacity-5 filter blur-3xl float"></div>
+        <div className="absolute bottom-40 left-20 w-64 h-64 bg-indigo-300 rounded-full opacity-5 filter blur-3xl float-slow"></div>
+      </div>
+
       {/* Header */}
-      <div className="mb-8">
-        <h1 className="text-4xl font-bold text-gray-800 mb-2">🏥 Patient Dashboard</h1>
-        <p className="text-gray-600">AI-powered maternal and child health monitoring</p>
+      <div className="mb-10 slide-up">
+        <div className="flex items-center gap-4 mb-4">
+          <div className="text-5xl float-faster">🏥</div>
+          <div>
+            <h1 className="text-5xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">Patient Dashboard</h1>
+            <p className="text-gray-600 mt-1 text-lg">🤖 AI-powered maternal and child health monitoring</p>
+          </div>
+        </div>
+        <div className="h-1 w-20 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full"></div>
       </div>
 
       {/* Critical Alerts Panel */}
       <AlertPanel alerts={criticalAlerts} />
 
-      {/* Stats Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
-        <div className="bg-white rounded-lg shadow p-6 hover:shadow-lg hover:-translate-y-1 transition">
+      {/* Stats Cards - Staggered Animation */}
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12 stagger-children">
+        <div className="professional-card p-6 border-t-4 border-blue-500 hover:border-blue-600 hover:shadow-xl hover:scale-105 group" style={{animation: 'slide-up 0.6s ease-out'}}>
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-gray-600 text-sm font-semibold">Total Patients</p>
-              <p className="text-3xl font-bold text-gray-800 mt-2">234</p>
+              <p className="text-gray-600 text-sm font-semibold uppercase tracking-wide">Total Patients</p>
+              <p className="text-4xl font-bold text-blue-600 mt-3">234</p>
             </div>
-            <div className="text-4xl">👥</div>
+            <div className="text-5xl float-faster group-hover:scale-110 transition-transform">👥</div>
           </div>
+          <div className="mt-3 h-1 w-12 bg-gradient-to-r from-blue-300 to-blue-600 rounded-full"></div>
         </div>
-        <div className="bg-red-50 rounded-lg shadow border-l-4 border-red-500 p-6 hover:shadow-lg hover:-translate-y-1 transition">
+
+        <div className="professional-card p-6 border-t-4 border-red-500 hover:border-red-600 hover:shadow-red-200 hover:shadow-xl hover:scale-105 group" style={{animation: 'slide-up 0.6s ease-out 0.1s backwards'}}>
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-red-600 text-sm font-semibold">High Risk</p>
-              <p className="text-3xl font-bold text-red-700 mt-2">
-                12 <span className="text-lg">📈</span>
+              <p className="text-red-600 text-sm font-semibold uppercase tracking-wide">High Risk</p>
+              <p className="text-4xl font-bold text-red-600 mt-3">
+                12 <span className="text-2xl">📈</span>
               </p>
             </div>
-            <div className="text-4xl">🚨</div>
+            <div className="text-5xl float-faster group-hover:scale-110 transition-transform">🚨</div>
           </div>
+          <div className="mt-3 h-1 w-12 bg-gradient-to-r from-red-300 to-red-600 rounded-full"></div>
         </div>
-        <div className="bg-yellow-50 rounded-lg shadow border-l-4 border-yellow-500 p-6 hover:shadow-lg hover:-translate-y-1 transition">
+
+        <div className="professional-card p-6 border-t-4 border-yellow-500 hover:border-yellow-600 hover:shadow-yellow-200 hover:shadow-xl hover:scale-105 group" style={{animation: 'slide-up 0.6s ease-out 0.2s backwards'}}>
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-yellow-600 text-sm font-semibold">Moderate Risk</p>
-              <p className="text-3xl font-bold text-yellow-700 mt-2">
-                28 <span className="text-lg">➡️</span>
+              <p className="text-yellow-600 text-sm font-semibold uppercase tracking-wide">Moderate Risk</p>
+              <p className="text-4xl font-bold text-yellow-600 mt-3">
+                28 <span className="text-2xl">➡️</span>
               </p>
             </div>
-            <div className="text-4xl">⚠️</div>
+            <div className="text-5xl float-faster group-hover:scale-110 transition-transform">⚠️</div>
           </div>
+          <div className="mt-3 h-1 w-12 bg-gradient-to-r from-yellow-300 to-yellow-600 rounded-full"></div>
         </div>
-        <div className="bg-green-50 rounded-lg shadow border-l-4 border-green-500 p-6 hover:shadow-lg hover:-translate-y-1 transition">
+
+        <div className="professional-card p-6 border-t-4 border-green-500 hover:border-green-600 hover:shadow-green-200 hover:shadow-xl hover:scale-105 group" style={{animation: 'slide-up 0.6s ease-out 0.3s backwards'}}>
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-green-600 text-sm font-semibold">Low Risk</p>
-              <p className="text-3xl font-bold text-green-700 mt-2">
-                194 <span className="text-lg">📉</span>
+              <p className="text-green-600 text-sm font-semibold uppercase tracking-wide">Low Risk</p>
+              <p className="text-4xl font-bold text-green-600 mt-3">
+                194 <span className="text-2xl">📉</span>
               </p>
             </div>
-            <div className="text-4xl">✅</div>
+            <div className="text-5xl float-faster group-hover:scale-110 transition-transform">✅</div>
           </div>
+          <div className="mt-3 h-1 w-12 bg-gradient-to-r from-green-300 to-green-600 rounded-full"></div>
         </div>
       </div>
 
       {/* Risk Distribution Chart */}
-      <div className="bg-white rounded-lg shadow-md p-8 mb-8">
-        <h2 className="text-xl font-bold text-gray-800 mb-6">📊 Risk Distribution</h2>
-        <SimpleChart data={riskDistribution} />
+      <div className="professional-card shadow-lg p-10 mb-12 slide-up hover:shadow-2xl transition-all duration-300 border-t-4 border-indigo-500">
+        <div className="flex items-center gap-3 mb-8">
+          <span className="text-4xl float-faster">📊</span>
+          <h2 className="text-3xl font-bold text-gray-800">Risk Distribution</h2>
+        </div>
+        <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-8">
+          <SimpleChart data={riskDistribution} />
+        </div>
       </div>
 
-      {/* Filter and Search */}
-      <div className="bg-white rounded-lg shadow-md p-6 mb-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {/* Filter and Search - Enhanced */}
+      <div className="professional-card shadow-lg p-8 mb-12 slide-up hover:shadow-xl border-t-4 border-blue-500">
+        <h2 className="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-2">
+          <span className="text-3xl">🔍</span> Search & Filter
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">🔍 Search Patient</label>
+            <label className="block text-sm font-bold text-gray-700 mb-3 flex items-center gap-2">
+              <span>🏥</span> Search Patient
+            </label>
             <input
               type="text"
               placeholder="Search by name..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="input-professional"
             />
           </div>
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">⚡ Filter by Risk</label>
-            <div className="flex gap-2">
+            <label className="block text-sm font-bold text-gray-700 mb-3 flex items-center gap-2">
+              <span>⚡</span> Filter by Risk Level
+            </label>
+            <div className="flex gap-2 flex-wrap">
               {['all', 'HIGH', 'MODERATE', 'LOW'].map(risk => (
                 <button
                   key={risk}
                   onClick={() => setRiskFilter(risk)}
-                  className={`px-4 py-2 rounded-lg font-semibold transition ${
+                  className={`px-4 py-2 rounded-lg font-bold transition-all duration-300 ${
                     riskFilter === risk
-                      ? risk === 'HIGH' ? 'bg-red-500 text-white' : risk === 'MODERATE' ? 'bg-yellow-500 text-white' : risk === 'LOW' ? 'bg-green-500 text-white' : 'bg-blue-500 text-white'
-                      : 'bg-gray-200 text-gray-800 hover:bg-gray-300'
+                      ? risk === 'HIGH' ? 'bg-red-500 text-white shadow-lg' : risk === 'MODERATE' ? 'bg-yellow-500 text-white shadow-lg' : risk === 'LOW' ? 'bg-green-500 text-white shadow-lg' : 'bg-blue-500 text-white shadow-lg'
+                      : 'bg-gray-200 text-gray-800 hover:bg-gray-300 hover:scale-105'
                   }`}
                 >
-                  {risk === 'all' ? 'All' : risk}
+                  {risk === 'all' ? '🌐 All' : risk === 'HIGH' ? '🔴 High' : risk === 'MODERATE' ? '🟡 Moderate' : '🟢 Low'}
                 </button>
               ))}
             </div>
@@ -388,72 +444,76 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* Patient List */}
-      <div className="bg-white rounded-lg shadow-md overflow-hidden">
-        <div className="px-6 py-4 bg-gray-50 border-b flex justify-between items-center">
-          <h2 className="text-xl font-bold text-gray-800">Patient Risk Assessment</h2>
-          <span className="text-sm text-gray-600">{filteredPatients.length} patient{filteredPatients.length !== 1 ? 's' : ''}</span>
+      {/* Patient List - Enhanced */}
+      <div className="professional-card shadow-2xl overflow-hidden slide-up">
+        <div className="px-8 py-6 bg-gradient-to-r from-blue-600 to-indigo-600 text-white border-b-4 border-indigo-700 flex justify-between items-center">
+          <h2 className="text-2xl font-bold flex items-center gap-2">
+            <span className="text-3xl">👥</span> Patient Risk Assessment
+          </h2>
+          <span className="bg-white/20 px-4 py-2 rounded-lg font-semibold backdrop-blur-sm">{filteredPatients.length} patient{filteredPatients.length !== 1 ? 's' : ''}</span>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full">
-            <thead className="bg-gray-50 border-b">
+            <thead className="bg-gray-100 border-b-2 border-gray-300">
               <tr>
-                <th className="px-6 py-3 text-left text-sm font-semibold text-gray-700">Patient</th>
-                <th className="px-6 py-3 text-left text-sm font-semibold text-gray-700">Age</th>
-                <th className="px-6 py-3 text-left text-sm font-semibold text-gray-700">Hemoglobin</th>
-                <th className="px-6 py-3 text-left text-sm font-semibold text-gray-700">BP</th>
-                <th className="px-6 py-3 text-left text-sm font-semibold text-gray-700">Risk & Status</th>
-                <th className="px-6 py-3 text-left text-sm font-semibold text-gray-700">Last Checkup</th>
-                <th className="px-6 py-3 text-left text-sm font-semibold text-gray-700">Actions</th>
+                <th className="px-6 py-4 text-left text-sm font-bold text-gray-800">Patient</th>
+                <th className="px-6 py-4 text-left text-sm font-bold text-gray-800">Age</th>
+                <th className="px-6 py-4 text-left text-sm font-bold text-gray-800">Hemoglobin</th>
+                <th className="px-6 py-4 text-left text-sm font-bold text-gray-800">BP</th>
+                <th className="px-6 py-4 text-left text-sm font-bold text-gray-800">Risk & Status</th>
+                <th className="px-6 py-4 text-left text-sm font-bold text-gray-800">Last Checkup</th>
+                <th className="px-6 py-4 text-left text-sm font-bold text-gray-800">Actions</th>
               </tr>
             </thead>
             <tbody>
-              {filteredPatients.map((patient) => {
+              {filteredPatients.map((patient, idx) => {
                 const colors = getRiskColor(patient.risk);
                 const isCritical = patient.status === 'critical';
                 
                 return (
                   <tr 
                     key={patient.id} 
-                    className={`border-b transition hover:bg-gray-50 ${isCritical ? colors.bg + ' ' + colors.border : ''} ${isCritical ? colors.glow : ''}`}
+                    className={`border-b transition-all duration-300 hover:scale-y-105 hover:shadow-md ${isCritical ? colors.bg + ' ' + colors.border : 'hover:bg-blue-50'}`}
+                    style={{animation: `slide-up 0.5s ease-out ${idx * 0.05}s backwards`}}
                   >
-                    <td className={`px-6 py-4 font-bold text-gray-800 ${isCritical ? '🔴' : ''}`}>
-                      {isCritical && '🔴 '} {patient.name}
+                    <td className="px-6 py-4 font-bold text-gray-900 flex items-center gap-2">
+                      <span className="text-xl">{isCritical ? '🔴' : patient.risk === 'HIGH' ? '🟠' : patient.risk === 'MODERATE' ? '🟡' : '🟢'}</span>
+                      <span>{patient.name}</span>
                     </td>
-                    <td className="px-6 py-4 text-gray-600">{patient.age}</td>
-                    <td className="px-6 py-4 text-gray-600">{patient.hemoglobin} g/dL</td>
-                    <td className="px-6 py-4 text-gray-600">{patient.bp}</td>
+                    <td className="px-6 py-4 text-gray-700 font-semibold">{patient.age}</td>
+                    <td className="px-6 py-4 text-gray-700 font-semibold">{patient.hemoglobin} g/dL</td>
+                    <td className="px-6 py-4 text-gray-700 font-mono">{patient.bp}</td>
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className={`px-3 py-1 rounded-full text-sm font-bold text-white ${patient.risk === 'HIGH' ? 'bg-red-500' : patient.risk === 'MODERATE' ? 'bg-yellow-500' : 'bg-green-500'}`}>
-                          {patient.risk === 'HIGH' && '⚠️'} {patient.risk}
+                        <span className={`px-4 py-2 rounded-full text-sm font-bold text-white shadow-md ${patient.risk === 'HIGH' ? 'bg-red-500' : patient.risk === 'MODERATE' ? 'bg-yellow-500' : 'bg-green-500'}`}>
+                          {patient.risk === 'HIGH' && '🔴'} {patient.risk === 'MODERATE' && '🟡'} {patient.risk === 'LOW' && '🟢'} {patient.risk}
                         </span>
-                        {patient.status === 'critical' && <span className="px-2 py-1 bg-red-600 text-white text-xs font-bold rounded-full animate-pulse">CRITICAL</span>}
-                        {patient.trend === 'up' && <span className="px-2 py-1 bg-red-100 text-red-700 text-xs font-bold rounded-full">📈 Worsening</span>}
-                        {patient.trend === 'down' && <span className="px-2 py-1 bg-green-100 text-green-700 text-xs font-bold rounded-full">📉 Improving</span>}
-                        {patient.trend === 'stable' && <span className="px-2 py-1 bg-blue-100 text-blue-700 text-xs font-bold rounded-full">➡️ Stable</span>}
+                        {patient.status === 'critical' && <span className="px-3 py-2 bg-red-600 text-white text-xs font-bold rounded-full animate-pulse float-faster">⚡ CRITICAL</span>}
+                        {patient.trend === 'up' && <span className="px-3 py-2 bg-red-100 text-red-700 text-xs font-bold rounded-full">📈 Worsening</span>}
+                        {patient.trend === 'down' && <span className="px-3 py-2 bg-green-100 text-green-700 text-xs font-bold rounded-full">📉 Improving</span>}
+                        {patient.trend === 'stable' && <span className="px-3 py-2 bg-blue-100 text-blue-700 text-xs font-bold rounded-full">➡️ Stable</span>}
                       </div>
                     </td>
                     <td className="px-6 py-4">
                       <div className="text-sm text-gray-600">
                         {patient.checkupDate && <p>📅 {patient.checkupDate}</p>}
-                        {!patient.checkupDate && <p className="text-gray-400">No recent checkup</p>}
+                        {!patient.checkupDate && <p className="text-gray-400 italic">No recent checkup</p>}
                       </div>
                     </td>
                     <td className="px-6 py-4 flex gap-2">
                       <button
                         onClick={() => handleViewDetails(patient)}
-                        className="px-3 py-1 bg-blue-500 text-white rounded-md hover:bg-blue-600 text-sm font-semibold transition"
+                        className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 hover:scale-105 text-sm font-bold transition-all duration-200 shadow-md"
                       >
-                        View Details
+                        👁️ View
                       </button>
                       <button
                         onClick={() => testPrediction(patient.id)}
                         disabled={loading}
-                        className="px-3 py-1 bg-indigo-500 text-white rounded-md hover:bg-indigo-600 text-sm font-semibold disabled:opacity-50 transition"
+                        className="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 hover:scale-105 text-sm font-bold disabled:opacity-50 transition-all duration-200 shadow-md"
                       >
-                        {loading ? '...' : 'AI Test'}
+                        {loading ? '⏳' : '🤖'} AI Test
                       </button>
                     </td>
                   </tr>
