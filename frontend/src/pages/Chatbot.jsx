@@ -77,20 +77,17 @@ export default function Chatbot() {
     setLoading(true);
 
     try {
-      // Use the MediNest AI Service (Backend Proxy) for security and model persistence
+      // Use the MediNest AI Service (Backend Proxy)
       const response = await axios.post(
         'http://127.0.0.1:8000/chat',
-        { 
-          message: userQuery,
-          history: messages.slice(-5).map(m => ({ role: m.sender === 'user' ? 'user' : 'model', parts: [{ text: m.text }] }))
-        },
+        { message: userQuery },
         { timeout: 30000 }
       );
 
-      let responseText = language === 'kn' ? 'ನನ್ನಿಂದ ಪ್ರತಿಕ್ರಿಯೆ ನೀಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.' : 'I could not generate a response. Please try again.';
+      let responseText = language === 'kn' ? 'ಕ್ಷಮಿಸಿ, ಏನೋ ತಪ್ಪಾಗಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.' : 'Sorry, something went wrong. Please try again.';
       
-      if (response.data && response.data.response) {
-        responseText = response.data.response;
+      if (response.data && response.data.reply) {
+        responseText = response.data.reply;
       }
 
       const botMessage = {
@@ -104,7 +101,7 @@ export default function Chatbot() {
       console.error('Chat error:', error);
       const errorMessage = {
         id: messagesCopy.length + 1,
-        text: language === 'kn' ? 'ಕ್ಷಮಿಸಿ, ಈ ಸಮಯದಲ್ಲಿ ನನಗೆ ಉತ್ತರಿಸಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ. ದಯವಿಟ್ಟು ನಂತರ ಪ್ರಯತ್ನಿಸಿ.' : 'I\'m having trouble responding right now. Please try again later. For emergencies, call your healthcare provider.',
+        text: language === 'kn' ? 'ಕ್ಷಮಿಸಿ, ಈ ಸಮಯದಲ್ಲಿ ನನಗೆ ಉತ್ತರಿಸಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ. ದಯವಿಟ್ಟು ನಂತರ ಪ್ರಯತ್ನಿಸಿ.' : 'I\'m having trouble responding right now. Please try again later. For emergencies, call 108.',
         sender: 'bot',
         timestamp: new Date()
       };

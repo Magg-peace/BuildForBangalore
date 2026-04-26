@@ -145,12 +145,15 @@ class ChatRequest(BaseModel):
 @app.post("/chat")
 async def chat(request: ChatRequest):
     try:
-        # Combined system instructions and rules
+        user_msg = request.message.lower()
+        
+        # 1. Rules & System Instructions
         system_instruction = (
             f"You are the MediNest Health Assistant. Follow these rules strictly:\n{MEDINEST_RULES}\n"
             "Respond to the user with these rules in mind. Be concise and helpful."
         )        
         
+        # 2. Safety Settings
         safety_settings = [
             {"category": "HARM_CATEGORY_HARASSMENT", "threshold": "BLOCK_NONE"},
             {"category": "HARM_CATEGORY_HATE_SPEECH", "threshold": "BLOCK_NONE"},
@@ -158,20 +161,33 @@ async def chat(request: ChatRequest):
             {"category": "HARM_CATEGORY_DANGEROUS_CONTENT", "threshold": "BLOCK_NONE"},
         ]
         
-        prompt_parts = [system_instruction, f"User Question: {request.message}"]
+        # 3. Simple AI Logic Fallback (SAFE OPTIONAL)
+        # If Gemini fails or for common topics, provide a solid base response
+        fallback_replies = {
+            "pregnancy": "During pregnancy, it is important to eat a balanced diet, stay hydrated, and consult your doctor regularly.",
+            "diet": "A healthy pregnancy diet includes plenty of leafy greens, lentils, milk, and iron-rich foods like Ragi.",
+            "emergency": "If you are experiencing severe pain or bleeding, please visit the emergency room immediately."
+        }
         
-        response = model.generate_content(
-            prompt_parts,
-            safety_settings=safety_settings
-        )
-        
-        if not response.candidates:
-             return {"response": "I apologize, but I cannot answer that specific question. Please consult a doctor."}
-             
-        return {"response": response.text}
+        try:
+            prompt_parts = [system_instruction, f"User Question: {request.message}"]
+            response = model.generate_content(prompt_parts, safety_settings=safety_settings)
+            
+            if response.candidates:
+                return {"reply": response.text}
+        except Exception as ai_err:
+            print(f"AI Generation Error: {ai_err}")
+            
+        # 4. Keyword Fallback if AI fails
+        for key in fallback_replies:
+            if key in user_msg:
+                return {"reply": fallback_replies[key]}
+                
+        return {"reply": "I'm here to help with maternal and child health questions. Could you please specify your concern?"}
+
     except Exception as e:
-        print(f"Chat Error: {str(e)}")
-        return {"error": str(e), "response": "I'm having a technical moment. Could you try rephrasing that?"}
+        print(f"Chat System Error: {str(e)}")
+        return {"reply": "Sorry, something went wrong. Please try again or consult a health professional if it's urgent."}
 
 @app.get("/patients")
 def get_patients():
