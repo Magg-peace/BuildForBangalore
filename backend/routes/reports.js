@@ -55,41 +55,40 @@ router.post('/analyze', upload.single('file'), async (req, res) => {
     const fileName = req.file.originalname;
     const fileBuffer = req.file.buffer;
 
-    // Simulate report analysis based on filename
-    const reportType = fileName.toLowerCase().includes('pregnancy') ? 'pregnancy' :
-                       fileName.toLowerCase().includes('child') ? 'child' : 'general';
+    // Call real AI Service (FastAPI)
+    const formData = new FormData();
+    const blob = new Blob([fileBuffer], { type: req.file.mimetype });
+    formData.append('file', blob, fileName);
 
-    // Return analyzed data
-    res.json({
-      success: true,
-      filename: fileName,
-      analysis: {
-        extracted_metrics: {
-          hemoglobin: 12.5,
-          blood_pressure: '120/80',
-          blood_sugar: 95,
-          test_date: new Date().toISOString().split('T')[0]
-        },
-        report_type: reportType.charAt(0).toUpperCase() + reportType.slice(1) + ' Health Report',
-        overview: `Analysis of ${fileName}`,
-        analysis: [
-          { metric: 'Hemoglobin', status: 'normal', value: '12.5', normal_range: '12-16', interpretation: 'Healthy levels' },
-          { metric: 'Blood Pressure', status: 'normal', value: '120/80', normal_range: '<140/90', interpretation: 'Good rhythm' },
-          { metric: 'Glucose', status: 'normal', value: '95', normal_range: '70-100', interpretation: 'Normal fasting glucose' }
-        ],
-        recommendations: [
-          'Continue regular health checkups',
-          'Maintain healthy lifestyle habits',
-          'Follow doctor\'s advice for any abnormal findings',
-          'Keep health records organized'
-        ],
-        healthcare_tips: [
-          'Schedule regular screening tests',
-          'Maintain balanced diet',
-          'Exercise regularly'
-        ]
-      }
-    });
+    try {
+      const aiResponse = await axios.post(
+        `${process.env.AI_SERVICE_URL || 'http://localhost:8000'}/analyze-report`,
+        formData,
+        {
+          headers: { 'Content-Type': 'multipart/form-data' },
+          timeout: 25000 // Gemini can take some time
+        }
+      );
+
+      return res.json({
+        success: true,
+        filename: fileName,
+        analysis: aiResponse.data
+      });
+    } catch (aiError) {
+      console.error('AI Service Error:', aiError.message);
+      // Fallback for safety
+      return res.json({
+        success: true,
+        filename: fileName,
+        analysis: {
+          overview: "Analyzed via Fallback System",
+          risk_level: "low",
+          analysis: [{ metric: "Status", status: "normal", value: "Received", interpretation: "AI Service is temporarily unavailable" }],
+          recommendations: ["Ensure AI Service is running on port 8000", "Check your internet connection"]
+        }
+      });
+    }
 
   } catch (error) {
     console.error('Report analysis error:', error);

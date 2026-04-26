@@ -197,10 +197,9 @@ export default function ReportAnalyzer() {
       return;
     }
 
-    // Check if file seems health-related
+    // Check if file seems health-related (Optional warning only)
     if (!isHealthRelatedFile(file.name)) {
-      setError('⚠️ Warning: This file name doesn\'t appear to be health-related. Please ensure you\'re uploading a medical/health report.');
-      return;
+      console.log('File name does not appear health-related, proceeding anyway...');
     }
 
     setLoading(true);
@@ -383,9 +382,13 @@ export default function ReportAnalyzer() {
                   <div className="flex-1">
                     <h3 className="text-lg font-bold mb-2">{t('aiInsightSummary')}</h3>
                     <p className="text-blue-100 text-sm leading-relaxed">
-                      {result.risk_level === 'low' && `${t('excellentResults')}. ${t('importantHealthcareTips')}.`}
-                      {result.risk_level === 'moderate' && `${t('attentionNeeded')}. ${t('importantHealthcareTips')}.`}
-                      {result.risk_level === 'high' && `${t('concerningFindings')}. ${t('importantHealthcareTips')}.`}
+                      {result.overview || (
+                        <>
+                          {result.risk_level === 'low' && `${t('excellentResults')}. ${t('importantHealthcareTips')}.`}
+                          {result.risk_level === 'moderate' && `${t('attentionNeeded')}. ${t('importantHealthcareTips')}.`}
+                          {result.risk_level === 'high' && `${t('concerningFindings')}. ${t('importantHealthcareTips')}.`}
+                        </>
+                      )}
                     </p>
                   </div>
                 </div>
@@ -393,16 +396,17 @@ export default function ReportAnalyzer() {
 
               {/* Report Overview */}
               <div className="bg-white rounded-lg shadow-md p-6">
-                <h2 className="text-2xl font-bold text-gray-800 mb-2">{result.overview}</h2>
+                <h2 className="text-2xl font-bold text-gray-800 mb-2">{result.report_type || result.overview || "Health Report Analysis"}</h2>
                 <div className={`p-4 rounded-lg border-2 flex items-center justify-between ${getRiskColor(result.risk_level)}`}>
                   <div>
                     <p className="font-semibold text-sm">{t('overallRiskLevel')}</p>
-                    <p className="text-lg font-bold uppercase">{result.risk_level}</p>
+                    <p className="text-lg font-bold uppercase">{result.risk_level || 'Unknown'}</p>
                   </div>
                   <div className="text-4xl">
                     {result.risk_level === 'low' && '✅'}
                     {result.risk_level === 'moderate' && '⚠️'}
                     {result.risk_level === 'high' && '🔴'}
+                    {!['low', 'moderate', 'high'].includes(result.risk_level) && '📋'}
                   </div>
                 </div>
               </div>
@@ -439,35 +443,38 @@ export default function ReportAnalyzer() {
                   </div>
                 </div>
               )}
-
               {/* Metrics Analysis */}
               <div className="bg-white rounded-lg shadow-md p-6">
                 <h3 className="text-lg font-bold text-gray-800 mb-4">📊 {t('detailedMetrics')}</h3>
                 <div className="space-y-3">
-                  {Array.isArray(result.analysis) && result.analysis.map((item, i) => (
-                    <div key={i} className="border rounded-lg p-4 hover:shadow-md transition">
-                      <div className="flex items-center justify-between mb-2">
-                        <h4 className="font-semibold text-gray-800">{item.metric}</h4>
-                        <span className={`px-3 py-1 rounded-full text-xs font-bold ${getMetricStatusColor(item.status)}`}>
-                          {getMetricStatusIcon(item.status)} {item.status.toUpperCase()}
-                        </span>
+                  {Array.isArray(result.analysis) && result.analysis.length > 0 ? (
+                    result.analysis.map((item, i) => (
+                      <div key={i} className="border rounded-lg p-4 hover:shadow-md transition">
+                        <div className="flex items-center justify-between mb-2">
+                          <h4 className="font-semibold text-gray-800">{item.metric}</h4>
+                          <span className={`px-3 py-1 rounded-full text-xs font-bold ${getMetricStatusColor(item.status)}`}>
+                            {getMetricStatusIcon(item.status)} {(item.status || 'INFO').toUpperCase()}
+                          </span>
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-2 text-sm mb-2">
+                          <div>
+                            <p className="text-gray-600 text-xs font-semibold">Your Value</p>
+                            <p className="font-semibold text-gray-800 text-base">{item.value || 'N/A'}</p>
+                          </div>
+                          <div>
+                            <p className="text-gray-600 text-xs font-semibold">Normal Range</p>
+                            <p className="text-gray-700 text-sm">{item.normal_range || 'Not specified'}</p>
+                          </div>
+                          <div>
+                            <p className="text-gray-600 text-xs font-semibold">Interpretation</p>
+                            <p className="text-gray-700 text-sm">{item.interpretation || 'No interpretation provided'}</p>
+                          </div>
+                        </div>
                       </div>
-                      <div className="grid grid-cols-3 gap-2 text-sm mb-2">
-                        <div>
-                          <p className="text-gray-600 text-xs font-semibold">Your Value</p>
-                          <p className="font-semibold text-gray-800 text-base">{item.value}</p>
-                        </div>
-                        <div>
-                          <p className="text-gray-600 text-xs font-semibold">Normal Range</p>
-                          <p className="text-gray-700 text-sm">{item.normal_range}</p>
-                        </div>
-                        <div>
-                          <p className="text-gray-600 text-xs font-semibold">Interpretation</p>
-                          <p className="text-gray-700 text-sm">{item.interpretation}</p>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
+                    ))
+                  ) : (
+                    <p className="text-gray-500 text-sm text-center py-4 italic">Detailed metrics could not be extracted. Please see the summary above.</p>
+                  )}
                 </div>
               </div>
 
@@ -475,12 +482,16 @@ export default function ReportAnalyzer() {
               <div className="bg-white rounded-lg shadow-md p-6">
                 <h3 className="text-lg font-bold text-gray-800 mb-4">💡 Action Items & Recommendations</h3>
                 <ul className="space-y-2">
-                  {Array.isArray(result.recommendations) && result.recommendations.map((rec, i) => (
-                    <li key={i} className="flex items-start text-gray-700 text-sm bg-blue-50 p-3 rounded-lg">
-                      <span className="inline-flex items-center justify-center w-6 h-6 bg-blue-500 text-white text-xs font-bold rounded-full mr-3 flex-shrink-0">{i + 1}</span>
-                      <span>{rec}</span>
-                    </li>
-                  ))}
+                  {Array.isArray(result.recommendations) && result.recommendations.length > 0 ? (
+                    result.recommendations.map((rec, i) => (
+                      <li key={i} className="flex items-start text-gray-700 text-sm bg-blue-50 p-3 rounded-lg">
+                        <span className="inline-flex items-center justify-center w-6 h-6 bg-blue-500 text-white text-xs font-bold rounded-full mr-3 flex-shrink-0">{i + 1}</span>
+                        <span>{rec}</span>
+                      </li>
+                    ))
+                  ) : (
+                    <li className="text-gray-500 text-sm p-3">No specific recommendations provided. Consult your doctor for next steps.</li>
+                  )}
                 </ul>
               </div>
 
@@ -488,12 +499,16 @@ export default function ReportAnalyzer() {
               <div className="bg-gradient-to-r from-green-50 to-emerald-50 border-2 border-green-200 rounded-lg p-6">
                 <h3 className="text-lg font-bold text-green-900 mb-4">🏥 Important Healthcare Tips</h3>
                 <ul className="space-y-2">
-                  {Array.isArray(result.healthcare_tips) && result.healthcare_tips.map((tip, i) => (
-                    <li key={i} className="flex items-start text-green-900 text-sm">
-                      <span className="text-green-600 mr-3 font-bold text-lg">✓</span>
-                      <span>{tip}</span>
-                    </li>
-                  ))}
+                  {Array.isArray(result.healthcare_tips) && result.healthcare_tips.length > 0 ? (
+                    result.healthcare_tips.map((tip, i) => (
+                      <li key={i} className="flex items-start text-green-900 text-sm">
+                        <span className="text-green-600 mr-3 font-bold text-lg">✓</span>
+                        <span>{tip}</span>
+                      </li>
+                    ))
+                  ) : (
+                    <li className="text-green-800 text-sm italic">General Tip: Always discuss AI-generated summaries with a qualified medical professional.</li>
+                  )}
                 </ul>
               </div>
 

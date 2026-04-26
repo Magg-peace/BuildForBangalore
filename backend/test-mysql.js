@@ -7,9 +7,9 @@ async function testConnection() {
   console.log('Test 1: Basic connection with default settings');
   try {
     const conn1 = await mysql.createConnection({
-      host: 'localhost',
+      host: '127.0.0.1',
       user: 'root',
-      password: 'Meghu*2023*',
+      password: '2005',
       database: 'medinest'
     });
     console.log('✅ SUCCESS: Basic connection worked!');
@@ -23,9 +23,9 @@ async function testConnection() {
   console.log('\nTest 2: Connection with waitForAuth=true (for caching_sha2_password)');
   try {
     const conn2 = await mysql.createConnection({
-      host: 'localhost',
+      host: '127.0.0.1',
       user: 'root',
-      password: 'Meghu*2023*',
+      password: '2005',
       database: 'medinest',
       waitForAuth: true
     });
@@ -40,12 +40,12 @@ async function testConnection() {
   console.log('\nTest 3: Connection with authPlugins disabled');
   try {
     const conn3 = await mysql.createConnection({
-      host: 'localhost',
+      host: '127.0.0.1',
       user: 'root',
-      password: 'Meghu*2023*',
+      password: '2005',
       database: 'medinest',
       authPlugins: {
-        mysql_clear_password: () => () => 'Meghu*2023*'
+        mysql_clear_password: () => () => '2005'
       }
     });
     console.log('✅ SUCCESS: Connection with authPlugins worked!');
@@ -59,9 +59,9 @@ async function testConnection() {
   console.log('\nTest 4: Using pool with waitForAuth');
   try {
     const pool = mysql.createPool({
-      host: 'localhost',
+      host: '127.0.0.1',
       user: 'root',
-      password: 'Meghu*2023*',
+      password: '2005',
       database: 'medinest',
       waitForAuth: true,
       connectionLimit: 1
@@ -79,9 +79,9 @@ async function testConnection() {
   console.log('\nTest 5: Test query execution (SELECT 1)');
   try {
     const pool = mysql.createPool({
-      host: 'localhost',
+      host: '127.0.0.1',
       user: 'root',
-      password: 'Meghu*2023*',
+      password: '2005',
       database: 'medinest',
       waitForAuth: true
     });

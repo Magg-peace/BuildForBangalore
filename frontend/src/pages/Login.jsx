@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import GoogleLoginButton from '../components/GoogleLoginButton';
 import { useLanguage } from '../i18n/LanguageContext';
 
-export default function Login() {
+export default function Login({ setUser }) {
   const { t, language, changeLanguage } = useLanguage();
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
@@ -33,6 +33,7 @@ export default function Login() {
           localStorage.setItem('rememberMe', 'true');
         }
         
+        if (setUser) setUser(response.data.user);
         navigate('/dashboard');
       }
     } catch (err) {
@@ -59,6 +60,7 @@ export default function Login() {
       if (response.data.success) {
         localStorage.setItem('token', response.data.token);
         localStorage.setItem('user', JSON.stringify(response.data.user));
+        if (setUser) setUser(response.data.user);
         navigate('/dashboard');
       } else {
         setError(response.data.message || 'Google login failed. Please try again.');

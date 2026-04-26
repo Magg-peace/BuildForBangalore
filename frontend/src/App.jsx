@@ -27,6 +27,8 @@ const ASHAWorker = React.lazy(() => import('./pages/ASHAWorker'));
 const Login = React.lazy(() => import('./pages/Login'));
 const Signup = React.lazy(() => import('./pages/Signup'));
 const ForgotPassword = React.lazy(() => import('./pages/ForgotPassword'));
+const MotherDashboard = React.lazy(() => import('./pages/MotherDashboard'));
+const ASHAVoiceDashboard = React.lazy(() => import('./pages/ASHAVoiceDashboard'));
 
 // Loading Component - Enhanced
 function LoadingSpinner() {
@@ -101,14 +103,31 @@ function App() {
               <Routes>
                 {/* Auth & Landing */}
                 <Route path="/" element={user ? <Navigate to="/asha/dashboard" /> : <LandingPage />} />
-                <Route path="/login" element={user ? <Navigate to="/asha/dashboard" /> : <Login />} />
-                <Route path="/signup" element={user ? <Navigate to="/asha/dashboard" /> : <Signup />} />
+                <Route path="/login" element={user ? <Navigate to="/asha/dashboard" /> : <Login setUser={setUser} />} />
+                <Route path="/signup" element={user ? <Navigate to="/asha/dashboard" /> : <Signup setUser={setUser} />} />
                 <Route path="/forgot-password" element={<ForgotPassword />} />
 
                 {/* ASHA PORTAL (CORE) */}
                 <Route path="/asha/dashboard" element={<ProtectedRoute isAuthenticated={!!user}><ASHADashboard /></ProtectedRoute>} />
                 <Route path="/asha/plan" element={<ProtectedRoute isAuthenticated={!!user}><PatientPlan /></ProtectedRoute>} />
                 <Route path="/asha/route" element={<ProtectedRoute isAuthenticated={!!user}><RouteMap /></ProtectedRoute>} />
+                <Route path="/asha-voice-dashboard" element={<ProtectedRoute isAuthenticated={!!user}><ASHAVoiceDashboard /></ProtectedRoute>} />
+
+                {/* MOTHER APP (CORE) */}
+                <Route path="/mother/home" element={<ProtectedRoute isAuthenticated={!!user}><MotherHome /></ProtectedRoute>} />
+                <Route path="/mother/nutrition" element={<ProtectedRoute isAuthenticated={!!user}><MotherNutrition /></ProtectedRoute>} />
+                <Route path="/mother/analyze" element={<ProtectedRoute isAuthenticated={!!user}><MotherReportAnalyzer /></ProtectedRoute>} />
+                <Route path="/mother-dashboard" element={<ProtectedRoute isAuthenticated={!!user}><MotherDashboard /></ProtectedRoute>} />
+
+                {/* Support Layers */}
+                <Route path="/dashboard" element={<ProtectedRoute isAuthenticated={!!user}><Dashboard /></ProtectedRoute>} />
+                <Route path="/profile" element={<ProtectedRoute isAuthenticated={!!user}><UserProfile user={user} setUser={setUser} /></ProtectedRoute>} />
+                <Route path="/hospitals" element={<ProtectedRoute isAuthenticated={!!user}><HospitalFinder /></ProtectedRoute>} />
+                <Route path="/schemes" element={<ProtectedRoute isAuthenticated={!!user}><SchemeChecker /></ProtectedRoute>} />
+                <Route path="/chatbot" element={<ProtectedRoute isAuthenticated={!!user}><Chatbot /></ProtectedRoute>} />
+                <Route path="/medicine-checker" element={<ProtectedRoute isAuthenticated={!!user}><MedicineChecker /></ProtectedRoute>} />
+                <Route path="/report-analyzer" element={<ProtectedRoute isAuthenticated={!!user}><ReportAnalyzer /></ProtectedRoute>} />
+                <Route path="/asha-worker" element={<ProtectedRoute isAuthenticated={!!user}><ASHAWorker /></ProtectedRoute>} />
                 
                 {/* MOTHER PORTAL (CORE) */}
                 <Route path="/mother/home" element={<ProtectedRoute isAuthenticated={!!user}><MotherHome user={user} /></ProtectedRoute>} />

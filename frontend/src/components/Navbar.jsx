@@ -62,12 +62,14 @@ export default function Navbar({ user, setUser }) {
                 <NavLink to="/asha/dashboard" label="Dashboard" icon="📊" />
                 <NavLink to="/asha/plan" label="Visit Plan" icon="📋" />
                 <NavLink to="/asha/route" label="Route Map" icon="📍" />
+                <NavLink to="/asha-voice-dashboard" label="Voice Register" icon="🎙️" />
               </>
             ) : location.pathname.includes('/mother') ? (
               <>
                 <NavLink to="/mother/home" label="My Home" icon="🏠" />
                 <NavLink to="/mother/nutrition" label="Nutrition" icon="🥗" />
                 <NavLink to="/mother/analyze" label="AI Reports" icon="📄" />
+                <NavLink to="/mother-dashboard" label="Maternal Hub" icon="🤰" />
                 <NavLink to="/hospitals" label="Hospitals" icon="🏥" />
               </>
             ) : (
@@ -75,6 +77,8 @@ export default function Navbar({ user, setUser }) {
                 <NavLink to="/" label="Home" icon="🏠" />
                 <NavLink to="/asha/dashboard" label="ASHA Portal" icon="👩‍⚕️" />
                 <NavLink to="/mother/home" label="Mother App" icon="🤰" />
+                <NavLink to="/schemes" label="Schemes" icon="📜" />
+                <NavLink to="/medicine-checker" label="Medicine" icon="💊" />
               </>
             )}
             

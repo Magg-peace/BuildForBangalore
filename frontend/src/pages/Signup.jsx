@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import GoogleLoginButton from '../components/GoogleLoginButton';
 import { useLanguage } from '../i18n/LanguageContext';
 
-export default function Signup() {
+export default function Signup({ setUser }) {
   const { t, language, changeLanguage } = useLanguage();
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
@@ -71,6 +71,7 @@ export default function Signup() {
       if (response.data.success) {
         localStorage.setItem('token', response.data.token);
         localStorage.setItem('user', JSON.stringify(response.data.user));
+        if (setUser) setUser(response.data.user);
         navigate('/dashboard');
       }
     } catch (err) {
@@ -90,6 +91,7 @@ export default function Signup() {
       if (response.data.success) {
         localStorage.setItem('token', response.data.token);
         localStorage.setItem('user', JSON.stringify(response.data.user));
+        if (setUser) setUser(response.data.user);
         navigate('/dashboard');
       }
     } catch (err) {

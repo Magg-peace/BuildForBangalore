@@ -4,12 +4,18 @@ from pydantic import BaseModel
 import numpy as np
 import joblib
 import os
+import io
+import json
+import mysql.connector
+from PIL import Image
+import google.generativeai as genai
 from dotenv import load_dotenv
+from omnidimension import Client
 
 # Load environment variables
 load_dotenv()
 
-app = FastAPI(title="MediNest AI Service", version="1.0.0")
+app = FastAPI(title="MediNest AI Service", version="1.1.0")
 
 # CORS middleware
 app.add_middleware(
@@ -20,6 +26,19 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Initialize Gemini
+genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
+model = genai.GenerativeModel('gemini-1.5-flash')
+
+# Database Connection
+def get_db_connection():
+    return mysql.connector.connect(
+        host=os.getenv("MYSQL_HOST", "127.0.0.1"),
+        user=os.getenv("MYSQL_USER", "root"),
+        password=os.getenv("MYSQL_PASSWORD", "2005"),
+        database=os.getenv("MYSQL_DATABASE", "medinest")
+    )
+
 # Models
 class HealthData(BaseModel):
     age: int
@@ -27,194 +46,96 @@ class HealthData(BaseModel):
     blood_pressure_systolic: int
     blood_pressure_diastolic: int
     bmi: float
-    trimester: int = 0  # 0 for child health, 1-3 for pregnancy
-    previous_conditions: list = []
+    trimester: int = 0
 
 class MedicineData(BaseModel):
     medicine_name: str
     dosage: str
     pregnancy_trimester: int = 0
-    allergies: list = []
 
-class ReportData(BaseModel):
-    extracted_metrics: dict
-    pregnancy_status: int = 0
+class CallRequest(BaseModel):
+    phone: str
 
-# Health Check
+class PatientData(BaseModel):
+    name: str = ""
+    pregnancy_months: str = ""
+    symptoms: str = ""
+
+# --- ENDPOINTS ---
+
 @app.get("/health")
 def health_check():
-    return {"status": "AI Service running ✅", "version": "1.0.0"}
+    return {"status": "AI Service running ✅", "version": "1.1.0"}
 
-# 🧠 AI Risk Prediction
-@app.post("/predict-risk")
-def predict_risk(data: HealthData):
-    """
-    AI risk prediction for pregnancy & child health
-    Returns risk level: LOW, MODERATE, HIGH
-    """
-    try:
-        # Simple risk scoring logic (can be replaced with ML model)
-        risk_score = 0
-        alerts = []
-        
-        # Hemoglobin check
-        if data.hemoglobin < 11.0:
-            risk_score += 30
-            alerts.append("⚠️ Low hemoglobin - Risk of anemia detected")
-        
-        # BP check
-        if data.blood_pressure_systolic > 140 or data.blood_pressure_diastolic > 90:
-            risk_score += 25
-            alerts.append("⚠️ High blood pressure detected")
-        
-        # BMI check
-        if data.bmi > 30:
-            risk_score += 20
-            alerts.append("⚠️ High BMI - Monitor weight carefully")
-        
-        # Pregnancy-specific checks
-        if data.trimester > 0:
-            if data.age > 35:
-                risk_score += 15
-                alerts.append("⚠️ Advanced maternal age - More frequent monitoring needed")
-        
-        # Determine risk level
-        if risk_score >= 60:
-            risk_level = "CRITICAL"
-            action = "🚨 Immediate medical checkup required"
-        elif risk_score >= 40:
-            risk_level = "HIGH"
-            action = "⚠️ Schedule doctor appointment within 3-5 days"
-        elif risk_score >= 20:
-            risk_level = "MODERATE"
-            action = "ℹ️ Monitor health, schedule routine checkup"
-        else:
-            risk_level = "LOW"
-            action = "✅ Continue with routine care"
-        
-        return {
-            "risk_level": risk_level,
-            "risk_score": min(risk_score, 100),
-            "alerts": alerts,
-            "recommended_action": action,
-            "follow_up_date": "7 days"
-        }
-    
-    except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
-
-# 📄 Report Analysis (OCR + Data Extraction)
 @app.post("/analyze-report")
 async def analyze_report(file: UploadFile = File(...)):
-    """
-    Upload medical report (PDF/image) → Extract health metrics
-    """
     try:
-        # In production: Use Tesseract OCR or Google Vision API
-        # For now: Return mock data
+        contents = await file.read()
+        prompt = "Analyze this medical report and return JSON with: report_type, overview, risk_level, analysis (list of metrics with status, value, normal_range, interpretation), recommendations, healthcare_tips."
         
-        return {
-            "extracted_metrics": {
-                "hemoglobin": 12.5,
-                "blood_pressure": "120/80",
-                "blood_sugar": 95,
-                "platelets": 150000,
-                "test_date": "2024-04-13"
-            },
-            "report_type": "Blood Test",
-            "analysis": "All values within normal range ✅",
-            "recommendations": ["Continue prenatal vitamins", "Regular exercise", "Balanced diet"]
-        }
-    
-    except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
-
-# 💊 Medicine Safety Checker
-@app.post("/check-medicine")
-def check_medicine(data: MedicineData):
-    """
-    Check if medicine is safe during pregnancy
-    """
-    try:
-        # Safe medicines database (simplified)
-        safe_medicines = {
-            "prenatal vitamins": "SAFE",
-            "iron supplements": "SAFE",
-            "calcium": "SAFE",
-            "folic acid": "SAFE",
-            "paracetamol": "SAFE",
-            "aspirin": "CAUTION",
-            "ibuprofen": "CAUTION",
-            "amoxicillin": "SAFE",
-            "metformin": "SAFE"
-        }
-        
-        medicine_lower = data.medicine_name.lower()
-        
-        # Check safety
-        if medicine_lower in safe_medicines:
-            safety_status = safe_medicines[medicine_lower]
+        if file.content_type.startswith('image/'):
+            image = Image.open(io.BytesIO(contents))
+            response = model.generate_content([prompt, image])
         else:
-            safety_status = "CONSULT_DOCTOR"
-        
-        # Generate response
-        if safety_status == "SAFE":
-            message = f"✅ {data.medicine_name} is generally safe during pregnancy"
-            action = "Can be taken as prescribed"
-        elif safety_status == "CAUTION":
-            message = f"⚠️ {data.medicine_name} requires caution during pregnancy"
-            action = "Consult doctor before taking"
-        else:
-            message = f"❓ {data.medicine_name} - Please consult doctor"
-            action = "Do not take without medical consultation"
-        
-        return {
-            "medicine_name": data.medicine_name,
-            "safety_status": safety_status,
-            "message": message,
-            "action": action,
-            "trimester": data.trimester or "Not pregnant",
-            "category": "Pregnancy Safety Information"
-        }
-    
-    except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
+            response = model.generate_content([prompt, {"mime_type": file.content_type, "data": contents}])
 
-# 🤖 Chatbot Intent Detection
-@app.post("/chatbot")
-def chatbot(data: dict):
-    """
-    Health-related chatbot responses
-    """
-    try:
-        query = data.get("query", "").lower()
-        
-        # Simple intent matching
-        responses = {
-            "anemia": "Anemia in pregnancy can be managed with iron supplements, folic acid, and a balanced diet rich in iron-containing foods. Consult your doctor for dosage.",
-            "pregnancy": "Regular prenatal checkups, healthy diet, exercise, and prenatal vitamins are essential during pregnancy.",
-            "labor": "Labor typically lasts 6-12 hours for first pregnancy. Contact hospital if contractions are 5 minutes apart.",
-            "vaccination": "Vaccinations like Td (tetanus) are safe during pregnancy. Consult your doctor about which vaccines are recommended.",
-            "exercise": "Moderate exercise like walking, swimming, and yoga is safe during pregnancy. Avoid high-impact activities.",
-            "diet": "Ensure adequate protein, calcium, iron, and folic acid. Eat fruits, vegetables, whole grains, and dairy products.",
-        }
-        
-        # Find matching response
-        response = "I don't have specific information about that. Please consult a healthcare provider."
-        for key, value in responses.items():
-            if key in query:
-                response = value
-                break
-        
-        return {
-            "query": query,
-            "response": response,
-            "language": "english",
-            "category": "Health Information"
-        }
-    
+        text = response.text
+        if "```json" in text:
+            text = text.split("```json")[1].split("```")[0].strip()
+        analysis_result = json.loads(text)
+        return analysis_result
     except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        return {"error": str(e)}
+
+@app.post("/make-call")
+async def make_call(request: CallRequest):
+    try:
+        api_key = os.getenv("OMNIDIMENSION_API_KEY")
+        phone = "".join(filter(lambda x: x.isdigit() or x == '+', request.phone))
+        if not phone.startswith('+'): phone = '+' + phone
+        
+        if not api_key or api_key == "YOUR_API_KEY":
+            return {"success": True, "message": "Demo mode active"}
+
+        client = Client(api_key)
+        # Use the existing agent ID found in your dashboard
+        agent_id = 151784
+        dispatch = client.call.dispatch_call(agent_id=agent_id, to_number=phone)
+        return {"success": True, "call_id": str(getattr(dispatch, 'id', 'sent'))}
+    except Exception as e:
+        return {"success": False, "detail": str(e)}
+
+@app.post("/receive-data")
+async def receive_data(data: PatientData):
+    try:
+        conn = get_db_connection()
+        cursor = conn.cursor()
+        cursor.execute(
+            "INSERT INTO patients (name, months, symptoms) VALUES (%s, %s, %s)",
+            (data.name, data.pregnancy_months, data.symptoms)
+        )
+        conn.commit()
+        cursor.close()
+        conn.close()
+        return {"success": True}
+    except Exception as e:
+        return {"success": False, "detail": str(e)}
+
+@app.get("/patients")
+def get_patients():
+    try:
+        conn = get_db_connection()
+        cursor = conn.cursor(dictionary=True)
+        cursor.execute("SELECT * FROM patients ORDER BY created_at DESC")
+        patients = cursor.fetchall()
+        for p in patients:
+            if p.get('created_at'):
+                 p['registration_date'] = p['created_at'].isoformat()
+        cursor.close()
+        conn.close()
+        return {"success": True, "patients": patients}
+    except Exception as e:
+        return {"success": False, "error": str(e)}
 
 if __name__ == "__main__":
     import uvicorn
