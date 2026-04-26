@@ -14,6 +14,8 @@ export const translations = {
     settings: 'Settings',
     help: 'Help',
     about: 'About',
+    voiceRegister: 'Voice Register',
+    medicine: 'Medicine',
 
     // Landing Page
     welcome: 'Welcome to MediNest',
@@ -1319,13 +1321,19 @@ export const translations = {
     ward: 'Ward',
     bangaloreUrban: 'Bangalore Urban',
 
-    // Patient Plan
-    aiGeneratedVisitPlan: 'AI-Generated Visit Plan',
-    highPriority: 'High Priority',
-    decisionReasoning: 'Decision Reasoning',
-    actionSteps: 'Action Steps',
-    dailyGoal: 'Daily Goal',
-    priorityPatients: 'Priority Patients',
+    // Maternal Hub
+    maternalHub: 'Maternal Hub',
+    yourHealthSummary: 'Your Health Summary',
+    pregnancyRiskLevel: 'Pregnancy Risk Level',
+    automatedRegistration: 'Automated Registration',
+    registerViaAI: 'Register via AI Voice Assistant in your preferred language',
+    phoneNumber: 'Phone Number',
+    registerViaCall: 'Register via Call',
+    receiveCallShortly: 'You will receive a call shortly. Please stay by your phone.',
+    aiAssistantAvailable: 'AI Assistant available in English & Kannada',
+    enterPhoneNumber: 'Please enter a phone number',
+    callFailedMsg: 'Failed to trigger call. Ensure AI service is running on port 8000.',
+    processing: 'Processing...',
   },
 
   kn: {
@@ -1342,6 +1350,8 @@ export const translations = {
     settings: 'ಸೆಟ್ಟಿಂಗ್‌ಗಳು',
     help: 'ಸಹಾಯ',
     about: 'ನಾವು ಯಾರು',
+    voiceRegister: 'ಧ್ವನಿ ನೋಂದಣಿ',
+    medicine: 'ಔಷಧ',
 
     // Landing Page
     welcome: 'MediNest ಗೆ ಸ್ವಾಗತ',
@@ -1623,10 +1633,22 @@ export const translations = {
     goodPerformance: 'ಒಳ್ಳೆ ಕಾರ್ಯಕ್ಷಮತೆ',
 
     // Health Timeline
-    healthTimeline: 'ಆರೋಗ್ಯ ಸಮಯ ಚಿತ್ರ',
-    pregnancyProgress: 'ಗರ್ಭಾವಸ್ಥೆ ಪ್ರಗತಿ',
-    reportHistory: 'ವರದಿ ಇತಿಹಾಸ',
     milestones: 'ಮೈಲಿಫಲಕಗಳು',
+
+    // Maternal Hub (Kannada)
+    maternalHub: 'ತಾಯಿಯ ಕೇಂದ್ರ (Maternal Hub)',
+    yourHealthSummary: 'ನಿಮ್ಮ ಆರೋಗ್ಯದ ಸಾರಾಂಶ',
+    pregnancyRiskLevel: 'ಗರ್ಭಾವಸ್ಥೆಯ ಅಪಾಯದ ಮಟ್ಟ',
+    automatedRegistration: 'ಸ್ವಯಂಚಾಲಿತ ನೋಂದಣಿ',
+    registerViaAI: 'ನಿಮ್ಮ ಆದ್ಯತೆಯ ಭಾಷೆಯಲ್ಲಿ ಎಐ (AI) ಧ್ವನಿ ಸಹಾಯಕನ ಮೂಲಕ ನೋಂದಾಯಿಸಿ',
+    phoneNumber: 'ಫೋನ್ ಸಂಖ್ಯೆ',
+    registerViaCall: 'ಕರೆ ಮೂಲಕ ನೋಂದಾಯಿಸಿ',
+    receiveCallShortly: 'ನೀವು ಶೀಘ್ರದಲ್ಲೇ ಕರೆಯನ್ನು ಸ್ವೀಕರಿಸುತ್ತೀರಿ. ದಯವಿಟ್ಟು ಫೋನ್ ಹತ್ತಿರ ಇರಿ.',
+    aiAssistantAvailable: 'AI ಸಹಾಯಕ ಇಂಗ್ಲಿಷ್ ಮತ್ತು ಕನ್ನಡದಲ್ಲಿ ಲಭ್ಯವಿದೆ',
+    enterPhoneNumber: 'ದಯವಿಟ್ಟು ಫೋನ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ',
+    callFailedMsg: 'ಕರೆ ಪ್ರಾರಂಭಿಸಲು ವಿಫಲವಾಗಿದೆ. AI ಸೇವೆ ಪೋರ್ಟ್ 8000 ನಲ್ಲಿ ಚಾಲನೆಯಲ್ಲಿದೆ ಎಂದು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.',
+    processing: 'ಪ್ರಕ್ರಿಯೆಯಲ್ಲಿದೆ...',
+  },
     week: 'ವಾರ',
     month: 'ತಿಂಗಳು',
     trimester1: '1ನೇ ತ್ರೈಮಾಸಿಕ',

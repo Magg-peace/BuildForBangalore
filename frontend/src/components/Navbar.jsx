@@ -63,14 +63,14 @@ export default function Navbar({ user, setUser }) {
                 <NavLink to="/asha/dashboard" label={t('dashboard')} icon="📊" />
                 <NavLink to="/asha/plan" label={t('visitPlan')} icon="📋" />
                 <NavLink to="/asha/route" label={t('routeMap')} icon="📍" />
-                <NavLink to="/asha-voice-dashboard" label="Voice Register" icon="🎙️" />
+                <NavLink to="/asha-voice-dashboard" label={t('voiceRegister')} icon="🎙️" />
               </>
             ) : location.pathname.includes('/mother') ? (
               <>
                 <NavLink to="/mother/home" label={t('myHome')} icon="🏠" />
                 <NavLink to="/mother/nutrition" label={t('nutrition')} icon="🥗" />
                 <NavLink to="/mother/analyze" label={t('aiReports')} icon="📄" />
-                <NavLink to="/mother-dashboard" label="Maternal Hub" icon="🤰" />
+                <NavLink to="/mother-dashboard" label={t('maternalHub')} icon="🤰" />
                 <NavLink to="/hospitals" label={t('hospitals')} icon="🏥" />
               </>
             ) : (
@@ -78,8 +78,8 @@ export default function Navbar({ user, setUser }) {
                 <NavLink to="/" label={t('home')} icon="🏠" />
                 <NavLink to="/asha/dashboard" label={t('ashaPortal')} icon="👩‍⚕️" />
                 <NavLink to="/mother/home" label={t('motherApp')} icon="🤰" />
-                <NavLink to="/schemes" label="Schemes" icon="📜" />
-                <NavLink to="/medicine-checker" label="Medicine" icon="💊" />
+                <NavLink to="/schemes" label={t('governmentSchemes')} icon="📜" />
+                <NavLink to="/medicine-checker" label={t('medicine')} icon="💊" />
               </>
             )}
             
