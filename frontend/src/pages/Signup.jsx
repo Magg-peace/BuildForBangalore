@@ -12,7 +12,7 @@ export default function Signup() {
     email: '',
     password: '',
     confirmPassword: '',
-    userType: 'mother', // mother, healthworker, doctor
+    userType: 'mother',
     phone: '',
     agreeToTerms: false
   });
@@ -93,7 +93,7 @@ export default function Signup() {
         navigate('/dashboard');
       }
     } catch (err) {
-      setError(t('googleLoginFailed'));
+      setError(t('googleAuthFailed'));
     }
     setLoading(false);
   };
@@ -117,7 +117,7 @@ export default function Signup() {
 
       <div className="w-full max-w-md relative z-10">
         {/* Card with animations */}
-        <div className="bg-white rounded-3xl shadow-2xl p-10 border border-gray-100 slide-up hover:shadow-2xl transition-all duration-300">
+        <div className="bg-white rounded-3xl shadow-2xl p-10 border border-gray-100 animate-slide-up hover:shadow-2xl transition-all duration-300">
           {/* Language Toggle */}
           <div className="absolute top-6 right-6">
             <select
@@ -141,9 +141,9 @@ export default function Signup() {
           {/* Header */}
           <div className="text-center mb-8">
             <h1 className="text-4xl font-bold bg-gradient-to-r from-green-600 to-teal-600 bg-clip-text text-transparent mb-2">
-              Join MediNest
+              {t('joinMediNest')}
             </h1>
-            <p className="text-gray-600 font-medium">Create your healthcare account</p>
+            <p className="text-gray-600 font-medium">{t('createHealthcareAccount')}</p>
             <div className="flex justify-center gap-1 mt-3">
               <span className="text-xl animate-bounce" style={{ animationDelay: '0s' }}>💚</span>
               <span className="text-xl animate-bounce" style={{ animationDelay: '0.2s' }}>👶</span>
@@ -153,11 +153,11 @@ export default function Signup() {
 
           {/* Error Alert */}
           {error && (
-            <div className="alert-danger mb-6 slide-up flex gap-3">
+            <div className="bg-red-50 border border-red-100 text-red-600 p-4 rounded-xl mb-6 animate-shake flex gap-3">
               <span className="text-2xl">⚠️</span>
               <div>
                 <p className="font-semibold text-sm">{t('signupError')}</p>
-                <p className="text-sm mt-1">{error}</p>
+                <p className="text-xs mt-1">{error}</p>
               </div>
             </div>
           )}
@@ -176,7 +176,7 @@ export default function Signup() {
                 value={formData.name}
                 onChange={handleChange}
                 placeholder="Your full name"
-                className="input-professional"
+                className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 transition-all font-medium"
                 required
               />
             </div>
@@ -193,7 +193,7 @@ export default function Signup() {
                 value={formData.email}
                 onChange={handleChange}
                 placeholder="you@example.com"
-                className="input-professional"
+                className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 transition-all font-medium"
                 required
               />
             </div>
@@ -208,7 +208,7 @@ export default function Signup() {
                 name="userType"
                 value={formData.userType}
                 onChange={handleChange}
-                className="input-professional"
+                className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 transition-all font-bold text-gray-700"
               >
                 <option value="mother">👩‍🤰 {t('expectingMother')}</option>
                 <option value="parent">👨‍👩‍👧 {t('parentGuardian')}</option>
@@ -229,7 +229,7 @@ export default function Signup() {
                 value={formData.phone}
                 onChange={handleChange}
                 placeholder="+91 XXXXX XXXXX"
-                className="input-professional"
+                className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 transition-all font-medium"
               />
             </div>
 
@@ -245,20 +245,20 @@ export default function Signup() {
                 value={formData.password}
                 onChange={handleChange}
                 placeholder="••••••••"
-                className="input-professional"
+                className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 transition-all font-medium"
                 required
               />
               {formData.password && (
                 <div className="mt-3 p-3 bg-gray-50 rounded-lg border border-gray-200">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-xs font-bold text-gray-700">{t('passwordStrength')}</span>
-                    <span className={`text-xs font-bold px-2 py-1 rounded ${getPasswordStrengthColor()}`}>
+                    <span className={`text-[10px] font-black uppercase tracking-wider px-2 py-1 rounded text-white ${getPasswordStrengthColor()}`}>
                       {[t('weak'), t('fair'), t('good'), t('strong')][Math.min(passwordStrength, 3)]}
                     </span>
                   </div>
-                  <div className="w-full h-2 bg-gray-300 rounded-full overflow-hidden">
+                  <div className="w-full h-1.5 bg-gray-200 rounded-full overflow-hidden">
                     <div 
-                      className={`h-full ${getPasswordStrengthColor()} transition-all`}
+                      className={`h-full ${getPasswordStrengthColor()} transition-all duration-500`}
                       style={{ width: `${(passwordStrength / 4) * 100}%` }}
                     ></div>
                   </div>
@@ -275,13 +275,13 @@ export default function Signup() {
                 value={formData.confirmPassword}
                 onChange={handleChange}
                 placeholder="••••••••"
-                className="input-professional"
+                className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 transition-all font-medium"
                 required
               />
             </div>
 
             {/* Terms Checkbox */}
-            <div className="flex items-start gap-3 p-3 bg-green-50 rounded-lg border border-green-200">
+            <div className="flex items-start gap-3 p-3 bg-green-50 rounded-xl border border-green-100">
               <input
                 type="checkbox"
                 name="agreeToTerms"
@@ -290,7 +290,7 @@ export default function Signup() {
                 className="mt-1 w-4 h-4 text-green-600 rounded accent-green-600 cursor-pointer"
                 required
               />
-              <span className="text-sm text-gray-700">
+              <span className="text-xs text-gray-600 leading-relaxed font-medium">
                 {t('agreeTermsCheckbox')}
               </span>
             </div>
@@ -299,7 +299,7 @@ export default function Signup() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full px-6 py-3 bg-gradient-to-r from-green-600 to-teal-600 text-white font-bold rounded-xl hover:shadow-lg hover:scale-105 disabled:opacity-50 disabled:scale-100 transition-all duration-300 flex items-center justify-center gap-2 group"
+              className="w-full bg-gradient-to-r from-green-600 to-teal-600 text-white py-4 rounded-xl font-bold shadow-lg shadow-green-200 hover:shadow-green-300 hover:scale-[1.02] active:scale-95 disabled:opacity-50 disabled:scale-100 transition-all duration-300 flex items-center justify-center gap-2 group"
             >
               <span>{loading ? '⏳' : '✨'}</span>
               <span>{loading ? t('creatingAccount') : t('createAccount')}</span>
@@ -316,7 +316,7 @@ export default function Signup() {
           {/* Google Sign Up */}
           <GoogleLoginButton
             onSuccess={handleGoogleSuccess}
-            onError={() => setError('Google signup failed. Please try again.')}
+            onError={() => setError(t('googleLocalhostError'))}
           />
 
           {/* Login Link */}
@@ -324,36 +324,36 @@ export default function Signup() {
             <p className="text-gray-700 text-sm">
               {t('alreadyHaveAccount')}{' '}
               <a href="/login" className="text-green-600 font-bold hover:text-green-700 hover:underline transition-colors">
-                {t('signUpHere')}
+                {t('signInHere')}
               </a>
             </p>
           </div>
 
           {/* Security Badge */}
-          <div className="mt-6 flex items-center justify-center gap-2 text-gray-500 text-xs">
+          <div className="mt-6 flex items-center justify-center gap-2 text-gray-500 text-[10px] font-bold uppercase tracking-wider">
             <span>🔒</span>
             <p>{t('yourDataSecure')}</p>
           </div>
 
           {/* Footer */}
-          <p className="text-center text-gray-600 text-xs mt-4">
+          <p className="text-center text-gray-400 text-[10px] mt-4 leading-tight">
             {t('termsPrivacy')}
           </p>
         </div>
 
         {/* Trust indicators below card */}
         <div className="mt-8 flex justify-center gap-6 text-center">
-          <div className="text-center">
-            <div className="text-2xl mb-1">💚</div>
-            <p className="text-xs text-white/80">100% Safe</p>
+          <div className="text-center group">
+            <div className="text-2xl mb-1 group-hover:scale-125 transition-transform">💚</div>
+            <p className="text-[10px] font-black text-white/80 uppercase tracking-widest">{t('safe100')}</p>
           </div>
-          <div className="text-center">
-            <div className="text-2xl mb-1">⚡</div>
-            <p className="text-xs text-white/80">Instant Setup</p>
+          <div className="text-center group">
+            <div className="text-2xl mb-1 group-hover:scale-125 transition-transform">⚡</div>
+            <p className="text-[10px] font-black text-white/80 uppercase tracking-widest">{t('instantSetup')}</p>
           </div>
-          <div className="text-center">
-            <div className="text-2xl mb-1">✅</div>
-            <p className="text-xs text-white/80">Verified</p>
+          <div className="text-center group">
+            <div className="text-2xl mb-1 group-hover:scale-125 transition-transform">✅</div>
+            <p className="text-[10px] font-black text-white/80 uppercase tracking-widest">{t('verified')}</p>
           </div>
         </div>
       </div>

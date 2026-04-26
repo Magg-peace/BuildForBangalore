@@ -9,7 +9,6 @@ export default function ReportAnalyzer() {
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
   const [reportHistory, setReportHistory] = useState([]);
-  const [useTestData, setUseTestData] = useState(false);
 
   // Sample test data for demonstration
   const sampleResults = {
@@ -24,8 +23,8 @@ export default function ReportAnalyzer() {
       },
       overview: 'Routine Pregnancy Report - 24 Weeks Gestation',
       analysis: [
-        { metric: 'Hemoglobin', status: 'normal', value: '10.2 g/dL', normal_range: '10.5-13.5 g/dL', interpretation: 'Slightly low, slightly at risk for anemia' },
-        { metric: 'Blood Pressure', status: 'normal', value: '120/80 mmHg', normal_range: '<140/90 mmHg', interpretation: 'Optimal for pregnancy' },
+        { metric: t('hemoglobin'), status: 'normal', value: '10.2 g/dL', normal_range: '10.5-13.5 g/dL', interpretation: 'Slightly low, slightly at risk for anemia' },
+        { metric: t('bloodPressure'), status: 'normal', value: '120/80 mmHg', normal_range: '<140/90 mmHg', interpretation: 'Optimal for pregnancy' },
         { metric: 'Glucose (Fasting)', status: 'normal', value: '95 mg/dL', normal_range: '<95 mg/dL', interpretation: 'Within normal limits' },
         { metric: 'Fetal Heartbeat', status: 'normal', value: '155 bpm', normal_range: '120-160 bpm', interpretation: 'Healthy range' },
         { metric: 'Weight Gain', status: 'normal', value: '10 kg', normal_range: '11-15 kg (2nd trim)', interpretation: 'Adequate for 24 weeks' }
@@ -59,11 +58,11 @@ export default function ReportAnalyzer() {
       },
       overview: 'Child Health Report - Age 6 Years',
       analysis: [
-        { metric: 'Hemoglobin', status: 'normal', value: '11.5 g/dL', normal_range: '11.5-15.5 g/dL', interpretation: 'Healthy levels' },
-        { metric: 'Weight', status: 'normal', value: '15 kg', normal_range: '14-18 kg', interpretation: 'Within normal range for age' },
+        { metric: t('hemoglobin'), status: 'normal', value: '11.5 g/dL', normal_range: '11.5-15.5 g/dL', interpretation: 'Healthy levels' },
+        { metric: t('weight'), status: 'normal', value: '15 kg', normal_range: '14-18 kg', interpretation: 'Within normal range for age' },
         { metric: 'Height', status: 'normal', value: '105 cm', normal_range: '103-110 cm', interpretation: 'Normal growth pattern' },
         { metric: 'BMI', status: 'normal', value: '13.6', normal_range: '13.0-16.5', interpretation: 'Healthy weight for height' },
-        { metric: 'Blood Pressure', status: 'normal', value: '98/62 mmHg', normal_range: '<100/65 mmHg', interpretation: 'Age-appropriate' }
+        { metric: t('bloodPressure'), status: 'normal', value: '98/62 mmHg', normal_range: '<100/65 mmHg', interpretation: 'Age-appropriate' }
       ],
       risk_level: 'low',
       recommendations: [
@@ -93,8 +92,8 @@ export default function ReportAnalyzer() {
       },
       overview: 'General Health Report - Age 32 Years',
       analysis: [
-        { metric: 'Hemoglobin', status: 'normal', value: '13.2 g/dL', normal_range: '13.0-17.0 g/dL', interpretation: 'Healthy oxygen-carrying capacity' },
-        { metric: 'Blood Pressure', status: 'normal', value: '118/76 mmHg', normal_range: '<120/80 mmHg', interpretation: 'Excellent cardiovascular health' },
+        { metric: t('hemoglobin'), status: 'normal', value: '13.2 g/dL', normal_range: '13.0-17.0 g/dL', interpretation: 'Healthy oxygen-carrying capacity' },
+        { metric: t('bloodPressure'), status: 'normal', value: '118/76 mmHg', normal_range: '<120/80 mmHg', interpretation: 'Excellent cardiovascular health' },
         { metric: 'Glucose (Fasting)', status: 'normal', value: '92 mg/dL', normal_range: '70-100 mg/dL', interpretation: 'Excellent metabolic health' },
         { metric: 'Total Cholesterol', status: 'normal', value: '185 mg/dL', normal_range: '<200 mg/dL', interpretation: 'Desirable levels' },
         { metric: 'Overall Health', status: 'normal', value: 'Excellent', normal_range: 'All metrics within healthy range', interpretation: 'Overall excellent health status' }
@@ -122,84 +121,49 @@ export default function ReportAnalyzer() {
   // Get risk level color
   const getRiskColor = (level) => {
     switch (level) {
-      case 'low': return 'bg-green-50 border-green-200 text-green-800';
-      case 'moderate': return 'bg-yellow-50 border-yellow-200 text-yellow-800';
-      case 'high': return 'bg-red-50 border-red-200 text-red-800';
-      default: return 'bg-gray-50 border-gray-200 text-gray-800';
+      case 'low': return 'bg-emerald-50 border-emerald-100 text-emerald-800';
+      case 'moderate': return 'bg-amber-50 border-amber-100 text-amber-800';
+      case 'high': return 'bg-rose-50 border-rose-100 text-rose-800';
+      default: return 'bg-slate-50 border-slate-100 text-slate-800';
     }
   };
 
   // Get metric status color
   const getMetricStatusColor = (status) => {
     switch (status) {
-      case 'normal': return 'text-green-600 bg-green-50';
-      case 'caution': return 'text-yellow-600 bg-yellow-50';
-      case 'critical': return 'text-red-600 bg-red-50';
-      default: return 'text-gray-600 bg-gray-50';
+      case 'normal': return 'text-emerald-600 bg-emerald-50';
+      case 'caution': return 'text-amber-600 bg-amber-50';
+      case 'critical': return 'text-rose-600 bg-rose-50';
+      default: return 'text-slate-600 bg-slate-50';
     }
   };
 
-  // Get metric status icon
-  const getMetricStatusIcon = (status) => {
-    switch (status) {
-      case 'normal': return '✓';
-      case 'caution': return '⚠';
-      case 'critical': return '✕';
-      default: return '?';
-    }
-  };
-
-  // Validate if file is health-related
   const isHealthRelatedFile = (filename) => {
     const healthKeywords = ['medical', 'health', 'report', 'lab', 'test', 'prescription', 'diagnosis', 'hospital', 'clinic', 'checkup', 'scan', 'xray', 'blood', 'glucose', 'hemoglobin'];
     const filename_lower = filename.toLowerCase();
     return healthKeywords.some(keyword => filename_lower.includes(keyword));
   };
 
-  // Handle file change with validation
   const handleFileChange = (e) => {
     const selectedFile = e.target.files[0];
+    if (!selectedFile) return;
     
-    if (!selectedFile) {
-      setError('Please select a file');
-      return;
-    }
-    
-    // Validate file type
     const validTypes = ['application/pdf', 'image/jpeg', 'image/png', 'image/jpg'];
     if (!validTypes.includes(selectedFile.type)) {
-      setError('❌ Invalid file type. Please upload PDF, JPG, or PNG files only.');
+      setError('❌ Invalid file type. PDF, JPG, PNG only.');
       return;
-    }
-    
-    // Validate file size (max 5MB)
-    const maxSize = 5 * 1024 * 1024;
-    if (selectedFile.size > maxSize) {
-      setError('❌ File is too large. Please upload a file smaller than 5MB.');
-      return;
-    }
-    
-    // Warn if filename doesn't seem health-related (but allow it)
-    if (!isHealthRelatedFile(selectedFile.name)) {
-      console.warn('File name does not appear health-related, but proceeding...');
     }
     
     setFile(selectedFile);
     setError('');
   };
 
-  // Handle upload with health report detection
   const handleUpload = async (e) => {
     e.preventDefault();
-    
-    if (!file) {
-      setError('Please select a file');
-      return;
-    }
+    if (!file) return;
 
-    // Check if file seems health-related
     if (!isHealthRelatedFile(file.name)) {
-      setError('⚠️ Warning: This file name doesn\'t appear to be health-related. Please ensure you\'re uploading a medical/health report.');
+      setError('⚠️ This file doesn\'t appear to be health-related.');
       return;
     }
 
@@ -208,36 +172,20 @@ export default function ReportAnalyzer() {
       const formData = new FormData();
       formData.append('file', file);
 
-      // Use MediNest backend API
       const response = await axios.post(
         `${import.meta.env.VITE_API_BASE_URL}/api/reports/analyze`,
         formData,
-        { 
-          headers: { 'Content-Type': 'multipart/form-data' },
-          timeout: 15000 
-        }
+        { headers: { 'Content-Type': 'multipart/form-data' }, timeout: 15000 }
       );
 
-      // Check if response has the expected structure
       const analysis = response.data.analysis || response.data;
-      
-      // If basic response, create a comprehensive analysis
       const processedResult = {
         ...analysis,
         filename: file.name,
         uploadedAt: new Date(),
-        overview: analysis.overview || `Health Report - ${file.name}`,
-        analysis: analysis.analysis || [{
-          metric: 'File Uploaded',
-          status: 'processed',
-          value: file.name,
-          interpretation: 'Report received for analysis'
-        }],
-        recommendations: analysis.recommendations || [
-          'Consult with your healthcare provider about these results',
-          'Keep all health records in one accessible location',
-          'Follow up on any recommended tests or treatments'
-        ]
+        overview: analysis.overview || `${t('medicalReportAnalysis')} - ${file.name}`,
+        analysis: analysis.analysis || [{ metric: t('extractedMetrics'), status: 'normal', value: file.name, interpretation: t('reportReceived') }],
+        recommendations: analysis.recommendations || [t('consultProvider'), t('keepRecords'), t('followUp')]
       };
       
       setResult(processedResult);
@@ -245,31 +193,18 @@ export default function ReportAnalyzer() {
       setError('');
       setFile(null);
     } catch (err) {
-      console.error('Analysis error:', err);
-      
-      // Provide more specific error messages
-      if (err.response && err.response.status === 400) {
-        setError('❌ Invalid health report format. Please ensure the document contains medical information (PDF, JPG, or PNG).');
-      } else if (err.message.includes('timeout')) {
-        setError('❌ Request timed out. Please try with a smaller file or check your connection.');
-      } else {
-        setError('❌ Error analyzing report. Please try again or use sample data to see how analysis works.');
-        console.log('Note: To use file upload, ensure backend server is running on port 5000');
-      }
-      
-      // Allow user to still see sample functionality
-      setUseTestData(false);
+      setError('❌ Error analyzing report. Use sample data for demo.');
+      console.error(err);
     }
     setLoading(false);
   };
 
-  // Show test data
   const showTestData = (reportType = 'pregnancy') => {
     const analysis = sampleResults[reportType];
     const reportNames = {
-      'pregnancy': 'Sample Pregnancy Report (24 weeks)',
-      'child': 'Sample Child Health Report (Age 6)',
-      'general': 'Sample General Health Report (Age 32)'
+      'pregnancy': t('pregnancyReportSample'),
+      'child': t('childHealthReportSample'),
+      'general': t('generalHealthReportSample')
     };
     setResult(analysis);
     setReportHistory([...reportHistory, { ...analysis, uploadedAt: new Date(), filename: reportNames[reportType] }]);
@@ -277,112 +212,78 @@ export default function ReportAnalyzer() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto px-4 py-8">
+    <div className="max-w-7xl mx-auto px-6 py-12 bg-slate-50 min-h-screen font-sans">
       {/* Header */}
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-800 mb-2">📊 {t('medicalReportAnalyzer')}</h1>
-        <p className="text-gray-600">{t('reportAnalyzerSubtitle')}</p>
+      <div className="mb-12 animate-slide-down">
+        <h1 className="text-5xl font-black text-slate-900 uppercase tracking-tighter mb-4">{t('medicalReportAnalyzer')}</h1>
+        <p className="text-slate-400 font-bold uppercase tracking-widest text-[10px]">{t('reportAnalyzerSubtitle')}</p>
+        <div className="h-1.5 w-24 bg-blue-600 rounded-full mt-6"></div>
       </div>
 
-      {/* Two Column Layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Upload Section - Left Column */}
-        <div className="lg:col-span-1">
-          <div className="bg-white rounded-lg shadow-md p-6 sticky top-20">
-            <h3 className="text-lg font-bold text-gray-800 mb-4">{t('clickToUpload')}</h3>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        {/* Upload Section */}
+        <div className="lg:col-span-4 space-y-8">
+          <div className="bg-white rounded-[3rem] shadow-2xl p-10 border-2 border-slate-50 sticky top-28">
+            <h3 className="text-xl font-black text-slate-900 uppercase tracking-tight mb-8">{t('clickToUpload')}</h3>
             
-            <form onSubmit={handleUpload} className="space-y-4">
-              <div className="border-2 border-dashed border-blue-300 rounded-lg p-6 text-center hover:border-blue-500 transition cursor-pointer">
-                <input
-                  type="file"
-                  onChange={handleFileChange}
-                  className="hidden"
-                  id="file-input"
-                  accept=".pdf,.jpg,.jpeg,.png"
-                />
-                <label htmlFor="file-input" className="cursor-pointer block">
-                  <div className="text-3xl mb-2">📄</div>
-                  <p className="text-sm font-semibold text-gray-800 mb-1">
+            <form onSubmit={handleUpload} className="space-y-6">
+              <div className="group relative border-4 border-dashed border-slate-100 rounded-[2.5rem] p-12 text-center hover:border-blue-500 hover:bg-blue-50/30 transition-all cursor-pointer shadow-inner overflow-hidden">
+                <input type="file" onChange={handleFileChange} className="hidden" id="file-input" accept=".pdf,.jpg,.jpeg,.png" />
+                <label htmlFor="file-input" className="cursor-pointer block relative z-10">
+                  <div className="text-6xl mb-6 group-hover:scale-110 group-hover:rotate-6 transition-transform">📄</div>
+                  <p className="text-xs font-black text-slate-900 uppercase tracking-widest mb-2 truncate">
                     {file ? file.name : t('clickToUpload')}
                   </p>
-                  <p className="text-xs text-gray-600">{t('pdfPngJpg')}</p>
+                  <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">{t('pdfPngJpg')}</p>
                 </label>
+                <div className="absolute inset-0 bg-blue-50 opacity-0 group-hover:opacity-100 transition-opacity"></div>
               </div>
 
-              {error && (
-                <div className="bg-red-50 border border-red-200 text-red-700 px-3 py-2 rounded-lg text-sm">
-                  {error}
-                </div>
-              )}
+              {error && <div className="bg-rose-50 border-2 border-rose-100 text-rose-700 px-6 py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest">{error}</div>}
 
               <button
                 type="submit"
                 disabled={loading || !file}
-                className="w-full px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 disabled:opacity-50 font-semibold transition text-sm"
+                className="w-full py-5 bg-slate-900 text-white rounded-[2rem] font-black text-sm uppercase tracking-[0.2em] shadow-2xl hover:bg-black hover:scale-105 active:scale-95 transition-all disabled:opacity-50"
               >
                 {loading ? t('analyzing') : t('analyze')}
               </button>
 
-              {/* Sample Reports Section */}
-              <div className="border-t pt-4">
-                <p className="text-xs font-semibold text-gray-800 mb-3">{t('uploadOrTrySample')}:</p>
-                <div className="space-y-2">
-                  <button
-                    type="button"
-                    onClick={() => showTestData('pregnancy')}
-                    className="w-full px-3 py-2 bg-pink-400 text-white rounded-lg hover:bg-pink-500 font-semibold transition text-xs"
-                  >
-                    👶 {t('pregnancyReportSample')}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => showTestData('child')}
-                    className="w-full px-3 py-2 bg-yellow-400 text-white rounded-lg hover:bg-yellow-500 font-semibold transition text-xs"
-                  >
-                    👧 {t('childHealthReportSample')}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => showTestData('general')}
-                    className="w-full px-3 py-2 bg-green-400 text-white rounded-lg hover:bg-green-500 font-semibold transition text-xs"
-                  >
-                    👤 {t('generalHealthReportSample')}
-                  </button>
-                </div>
-              </div>
-            </form>
-
-            {/* Report History */}
-            {reportHistory.length > 0 && (
-              <div className="mt-6 pt-6 border-t">
-                <p className="text-sm font-semibold text-gray-800 mb-3">{t('recentReports')}</p>
-                <div className="space-y-2">
-                  {reportHistory.slice(-3).map((report, i) => (
+              <div className="border-t-2 border-slate-50 pt-8">
+                <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-6">{t('uploadOrTrySample')}:</p>
+                <div className="space-y-4">
+                  {[
+                    { type: 'pregnancy', icon: '👶', color: 'bg-rose-600', label: t('pregnancyReportSample') },
+                    { type: 'child', icon: '👧', color: 'bg-amber-500', label: t('childHealthReportSample') },
+                    { type: 'general', icon: '👤', color: 'bg-emerald-600', label: t('generalHealthReportSample') }
+                  ].map((sample) => (
                     <button
-                      key={i}
-                      onClick={() => setResult(report)}
-                      className="text-left text-xs bg-gray-50 p-2 rounded hover:bg-gray-100 truncate w-full text-gray-700"
+                      key={sample.type}
+                      type="button"
+                      onClick={() => showTestData(sample.type)}
+                      className={`w-full py-4 ${sample.color} text-white rounded-2xl font-black text-[10px] uppercase tracking-widest hover:scale-105 active:scale-95 transition-all shadow-xl shadow-${sample.color.split('-')[1]}-100 flex items-center justify-center gap-3`}
                     >
-                      {report.filename}
+                      <span className="text-lg">{sample.icon}</span> {sample.label}
                     </button>
                   ))}
                 </div>
               </div>
-            )}
+            </form>
           </div>
         </div>
 
-        {/* Results Section - Right Column */}
-        <div className="lg:col-span-2">
-          {result && (
-            <div className="space-y-6">
+        {/* Results Section */}
+        <div className="lg:col-span-8 space-y-10 animate-slide-up">
+          {result ? (
+            <>
               {/* AI Insight Summary */}
-              <div className="bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg shadow-md p-6">
-                <div className="flex items-start gap-4">
-                  <div className="text-3xl">🧠</div>
+              <div className="bg-gradient-to-br from-blue-600 to-indigo-800 text-white rounded-[3rem] shadow-2xl p-12 relative overflow-hidden group">
+                <div className="absolute right-0 top-0 w-64 h-64 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl group-hover:scale-150 transition-transform duration-1000"></div>
+                <div className="flex items-start gap-8 relative z-10">
+                  <div className="w-20 h-20 bg-white/10 rounded-[2rem] flex items-center justify-center text-5xl shadow-2xl backdrop-blur-xl">🧠</div>
                   <div className="flex-1">
-                    <h3 className="text-lg font-bold mb-2">{t('aiInsightSummary')}</h3>
-                    <p className="text-blue-100 text-sm leading-relaxed">
+                    <h3 className="text-2xl font-black uppercase tracking-tight mb-4">{t('aiInsightSummary')}</h3>
+                    <p className="text-blue-100 font-bold text-sm leading-relaxed uppercase tracking-tight">
                       {result.risk_level === 'low' && `${t('excellentResults')}. ${t('importantHealthcareTips')}.`}
                       {result.risk_level === 'moderate' && `${t('attentionNeeded')}. ${t('importantHealthcareTips')}.`}
                       {result.risk_level === 'high' && `${t('concerningFindings')}. ${t('importantHealthcareTips')}.`}
@@ -391,79 +292,49 @@ export default function ReportAnalyzer() {
                 </div>
               </div>
 
-              {/* Report Overview */}
-              <div className="bg-white rounded-lg shadow-md p-6">
-                <h2 className="text-2xl font-bold text-gray-800 mb-2">{result.overview}</h2>
-                <div className={`p-4 rounded-lg border-2 flex items-center justify-between ${getRiskColor(result.risk_level)}`}>
-                  <div>
-                    <p className="font-semibold text-sm">{t('overallRiskLevel')}</p>
-                    <p className="text-lg font-bold uppercase">{result.risk_level}</p>
+              {/* Overview & Risk */}
+              <div className="bg-white rounded-[3rem] shadow-2xl p-12 border-2 border-slate-50 flex flex-col md:flex-row items-center justify-between gap-10">
+                <div className="flex-1">
+                  <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">{t('reportOverview')}</p>
+                  <h2 className="text-3xl font-black text-slate-900 uppercase tracking-tight">{result.overview}</h2>
+                </div>
+                <div className={`px-10 py-6 rounded-[2.5rem] border-4 flex items-center gap-8 shadow-xl ${getRiskColor(result.risk_level)}`}>
+                  <div className="text-right">
+                    <p className="text-[10px] font-black uppercase tracking-widest opacity-70">{t('overallRiskLevel')}</p>
+                    <p className="text-2xl font-black uppercase tracking-tight">{result.risk_level}</p>
                   </div>
-                  <div className="text-4xl">
-                    {result.risk_level === 'low' && '✅'}
-                    {result.risk_level === 'moderate' && '⚠️'}
-                    {result.risk_level === 'high' && '🔴'}
+                  <div className="text-5xl animate-bounce">
+                    {result.risk_level === 'low' ? '✅' : result.risk_level === 'moderate' ? '⚠️' : '🔴'}
                   </div>
                 </div>
               </div>
 
-              {/* Key Findings */}
-              {Array.isArray(result.analysis) && (
-                <div className="bg-white rounded-lg shadow-md p-6">
-                  <h3 className="text-lg font-bold text-gray-800 mb-4">🔍 {t('keyFindings')}</h3>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    {result.analysis.slice(0, 4).map((item, i) => (
-                      <div key={i} className={`p-4 rounded-lg border-l-4 ${
-                        item.status === 'normal' ? 'border-green-500 bg-green-50' :
-                        item.status === 'caution' ? 'border-yellow-500 bg-yellow-50' :
-                        'border-red-500 bg-red-50'
-                      }`}>
-                        <div className="flex items-start justify-between">
-                          <div className="flex-1">
-                            <p className="font-semibold text-gray-800 text-sm">{item.metric}</p>
-                            <p className="text-gray-700 font-bold text-lg">{item.value}</p>
-                          </div>
-                          <span className={`text-xl ${
-                            item.status === 'normal' ? 'text-green-600' :
-                            item.status === 'caution' ? 'text-yellow-600' :
-                            'text-red-600'
-                          }`}>
-                            {item.status === 'normal' && '✓'}
-                            {item.status === 'caution' && '⚠'}
-                            {item.status === 'critical' && '✕'}
+              {/* Detailed Metrics */}
+              <div className="bg-white rounded-[4rem] shadow-2xl border-2 border-slate-50 overflow-hidden">
+                <div className="p-10 bg-slate-900 text-white flex items-center gap-6">
+                  <div className="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center text-2xl">📊</div>
+                  <h3 className="text-2xl font-black uppercase tracking-tight">{t('detailedMetrics')}</h3>
+                </div>
+                <div className="p-10 space-y-6">
+                  {result.analysis.map((item, i) => (
+                    <div key={i} className="group p-8 rounded-[2.5rem] border-2 border-slate-50 hover:border-blue-100 hover:bg-blue-50/20 transition-all flex flex-col lg:flex-row items-center justify-between gap-8">
+                      <div className="flex-1">
+                        <div className="flex items-center gap-4 mb-3">
+                          <h4 className="text-xl font-black text-slate-900 uppercase tracking-tight">{item.metric}</h4>
+                          <span className={`px-4 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest ${getMetricStatusColor(item.status)}`}>
+                            {item.status}
                           </span>
                         </div>
-                        <p className="text-xs text-gray-600 mt-2">{item.interpretation}</p>
+                        <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-loose italic">"{item.interpretation}"</p>
                       </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Metrics Analysis */}
-              <div className="bg-white rounded-lg shadow-md p-6">
-                <h3 className="text-lg font-bold text-gray-800 mb-4">📊 {t('detailedMetrics')}</h3>
-                <div className="space-y-3">
-                  {Array.isArray(result.analysis) && result.analysis.map((item, i) => (
-                    <div key={i} className="border rounded-lg p-4 hover:shadow-md transition">
-                      <div className="flex items-center justify-between mb-2">
-                        <h4 className="font-semibold text-gray-800">{item.metric}</h4>
-                        <span className={`px-3 py-1 rounded-full text-xs font-bold ${getMetricStatusColor(item.status)}`}>
-                          {getMetricStatusIcon(item.status)} {item.status.toUpperCase()}
-                        </span>
-                      </div>
-                      <div className="grid grid-cols-3 gap-2 text-sm mb-2">
-                        <div>
-                          <p className="text-gray-600 text-xs font-semibold">Your Value</p>
-                          <p className="font-semibold text-gray-800 text-base">{item.value}</p>
+                      <div className="flex gap-10">
+                        <div className="text-center">
+                          <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">{t('yourValue')}</p>
+                          <p className="text-2xl font-black text-slate-900 tracking-tighter">{item.value}</p>
                         </div>
-                        <div>
-                          <p className="text-gray-600 text-xs font-semibold">Normal Range</p>
-                          <p className="text-gray-700 text-sm">{item.normal_range}</p>
-                        </div>
-                        <div>
-                          <p className="text-gray-600 text-xs font-semibold">Interpretation</p>
-                          <p className="text-gray-700 text-sm">{item.interpretation}</p>
+                        <div className="text-center">
+                          <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">{t('normalRange')}</p>
+                          <p className="text-sm font-black text-slate-600">{item.normal_range}</p>
                         </div>
                       </div>
                     </div>
@@ -472,45 +343,34 @@ export default function ReportAnalyzer() {
               </div>
 
               {/* Recommendations */}
-              <div className="bg-white rounded-lg shadow-md p-6">
-                <h3 className="text-lg font-bold text-gray-800 mb-4">💡 Action Items & Recommendations</h3>
-                <ul className="space-y-2">
-                  {Array.isArray(result.recommendations) && result.recommendations.map((rec, i) => (
-                    <li key={i} className="flex items-start text-gray-700 text-sm bg-blue-50 p-3 rounded-lg">
-                      <span className="inline-flex items-center justify-center w-6 h-6 bg-blue-500 text-white text-xs font-bold rounded-full mr-3 flex-shrink-0">{i + 1}</span>
-                      <span>{rec}</span>
-                    </li>
+              <div className="bg-white rounded-[3.5rem] shadow-2xl p-12 border-2 border-slate-50">
+                <h3 className="text-2xl font-black text-slate-900 uppercase tracking-tight mb-10 flex items-center gap-6">
+                  <div className="w-12 h-12 bg-indigo-50 rounded-2xl flex items-center justify-center text-2xl shadow-inner">💡</div>
+                  {t('recommendations')}
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {result.recommendations.slice(0, 6).map((rec, i) => (
+                    <div key={i} className="flex items-start gap-6 p-6 bg-slate-50 rounded-[2rem] border-2 border-slate-100 hover:bg-indigo-50 hover:border-indigo-100 transition-all group">
+                      <div className="w-10 h-10 bg-indigo-600 text-white rounded-xl flex items-center justify-center font-black text-xs shadow-lg group-hover:scale-110 transition-transform">{i + 1}</div>
+                      <p className="text-[11px] font-black text-slate-600 uppercase tracking-tight leading-relaxed">{rec}</p>
+                    </div>
                   ))}
-                </ul>
-              </div>
-
-              {/* Healthcare Tips */}
-              <div className="bg-gradient-to-r from-green-50 to-emerald-50 border-2 border-green-200 rounded-lg p-6">
-                <h3 className="text-lg font-bold text-green-900 mb-4">🏥 Important Healthcare Tips</h3>
-                <ul className="space-y-2">
-                  {Array.isArray(result.healthcare_tips) && result.healthcare_tips.map((tip, i) => (
-                    <li key={i} className="flex items-start text-green-900 text-sm">
-                      <span className="text-green-600 mr-3 font-bold text-lg">✓</span>
-                      <span>{tip}</span>
-                    </li>
-                  ))}
-                </ul>
+                </div>
               </div>
 
               {/* Disclaimer */}
-              <div className="bg-orange-50 border-l-4 border-orange-500 rounded-lg p-4">
-                <p className="text-sm text-orange-900">
-                  <strong>⚠️ Important Disclaimer:</strong> This analysis is AI-powered and for informational purposes only. It does not replace professional medical diagnosis or treatment. Please consult your healthcare provider for personalized medical advice and confirmation of findings.
+              <div className="bg-amber-50 border-4 border-amber-100 rounded-[2.5rem] p-10 flex items-center gap-8 shadow-xl">
+                <div className="text-5xl animate-pulse">⚠️</div>
+                <p className="text-[10px] font-black text-amber-900 uppercase tracking-widest leading-loose">
+                  {t('disclaimer')}
                 </p>
               </div>
-            </div>
-          )}
-
-          {!result && !useTestData && (
-            <div className="bg-gray-50 rounded-lg p-8 text-center">
-              <div className="text-5xl mb-4">📋</div>
-              <h3 className="text-lg font-semibold text-gray-800 mb-2">No Report Analyzed Yet</h3>
-              <p className="text-gray-600 text-sm">Upload a medical report or try the sample data to see detailed analysis</p>
+            </>
+          ) : (
+            <div className="bg-white rounded-[4rem] shadow-2xl p-24 text-center border-2 border-slate-50">
+              <div className="text-9xl mb-12 animate-float">📄</div>
+              <h3 className="text-4xl font-black text-slate-900 uppercase tracking-tighter mb-4">{t('noReportAnalyzed')}</h3>
+              <p className="text-slate-400 font-black uppercase tracking-widest text-xs">{t('reportAnalyzerSubtitle')}</p>
             </div>
           )}
         </div>

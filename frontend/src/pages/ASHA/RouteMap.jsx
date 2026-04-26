@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { MapContainer, TileLayer, Marker, Popup, Polyline, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
+import { useLanguage } from '../../i18n/LanguageContext';
 
 // Fix Leaflet marker icons
 import markerIcon from 'leaflet/dist/images/marker-icon.png';
@@ -44,6 +45,7 @@ function ChangeView({ center }) {
 
 const RouteMap = () => {
   const navigate = useNavigate();
+  const { t } = useLanguage();
   const [currentPos, setCurrentPos] = useState([12.9716, 77.5946]); // Bangalore Default
   const [patients] = useState([
     { id: 1, name: 'Lakshmi Devi', pos: [12.9352, 77.6245], risk: 'HIGH', address: 'HSR Layout Sector 2' },
@@ -66,116 +68,128 @@ const RouteMap = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-slate-900 flex flex-col font-sans">
-      {/* HUD Header */}
-      <div className="p-6 bg-slate-900/90 backdrop-blur-xl border-b border-slate-800 flex items-center justify-between z-[1000] sticky top-0 shadow-2xl">
-        <div className="flex items-center gap-6">
-          <button 
-            onClick={() => navigate('/asha/plan')} 
-            className="p-4 bg-slate-800 text-white rounded-[1.5rem] hover:bg-slate-700 transition-all hover:scale-110 active:scale-95 shadow-lg border border-slate-700"
-          >
-            <span className="text-xl font-bold">←</span>
-          </button>
-          <div>
-            <h1 className="text-2xl font-black text-white tracking-tight">Live Decision Navigator</h1>
-            <p className="text-slate-400 text-[10px] font-black uppercase tracking-[0.2em] mt-1">
-              <span className="text-emerald-400">●</span> 4.2 km Total • Ward 12 • Bangalore Urban
-            </p>
+    <div className="h-screen w-full relative bg-slate-900 overflow-hidden font-sans">
+      {/* 1. PREMIUM HUD HEADER */}
+      <div className="absolute top-0 left-0 right-0 z-[1000] p-6">
+        <div className="max-w-7xl mx-auto flex justify-between items-center bg-slate-900/80 backdrop-blur-xl border border-white/10 p-6 rounded-[2.5rem] shadow-2xl">
+          <div className="flex items-center gap-6">
+            <button 
+              onClick={() => navigate('/asha/dashboard')}
+              className="w-12 h-12 flex items-center justify-center bg-white/5 hover:bg-white/10 rounded-full border border-white/10 transition-all text-white font-bold"
+            >
+              ←
+            </button>
+            <div>
+              <h1 className="text-2xl font-black text-white tracking-tight">{t('liveDecisionNavigator')}</h1>
+              <div className="flex items-center gap-4 mt-1">
+                <span className="flex items-center gap-1.5 text-emerald-400 text-[10px] font-black uppercase tracking-widest bg-emerald-400/10 px-3 py-1 rounded-full border border-emerald-400/20">
+                  <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-ping"></span>
+                  {t('gpsSynced')}
+                </span>
+                <span className="text-slate-400 text-[10px] font-bold uppercase tracking-widest border-l border-white/10 pl-4">
+                  • 4.2 KM TOTAL • {t('ward')} 12 • {t('bangaloreUrban')}
+                </span>
+              </div>
+            </div>
           </div>
-        </div>
-        <div className="flex items-center gap-3 bg-emerald-500/10 px-6 py-3 rounded-2xl border border-emerald-500/20">
-          <div className="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse shadow-[0_0_12px_#10b981]"></div>
-          <span className="text-emerald-400 font-black text-xs tracking-widest uppercase">GPS Synced</span>
+          
+          <div className="flex items-center gap-3">
+             <div className="flex -space-x-2">
+                {[1, 2, 3].map(i => (
+                  <div key={i} className="w-8 h-8 rounded-full border-2 border-slate-900 bg-slate-700 flex items-center justify-center text-[10px] text-white font-bold">
+                    {i === 1 ? 'L' : i === 2 ? 'S' : 'M'}
+                  </div>
+                ))}
+             </div>
+             <span className="text-slate-400 text-xs font-bold ml-2">3 {t('priorityPatients')}</span>
+          </div>
         </div>
       </div>
 
-      {/* Interactive Map Interface */}
-      <div className="flex-1 relative">
-        <MapContainer 
-          center={currentPos} 
-          zoom={13} 
-          className="w-full h-full z-0"
-          zoomControl={false}
-        >
-          <ChangeView center={currentPos} />
-          <TileLayer
-            url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-          />
-          
-          {/* Real-time Path */}
-          <Polyline 
-            positions={[currentPos, ...patients.map(p => p.pos)]} 
-            color="#4f46e5" 
-            weight={6}
-            opacity={0.6}
-            dashArray="10, 15"
-          />
+      {/* 2. LEAFLET MAP CONTAINER */}
+      <MapContainer 
+        center={currentPos} 
+        zoom={13} 
+        className="h-full w-full z-0"
+        zoomControl={false}
+      >
+        <ChangeView center={currentPos} />
+        <TileLayer
+          url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        />
+        
+        {/* Real-time Path */}
+        <Polyline 
+          positions={[currentPos, ...patients.map(p => p.pos)]} 
+          color="#4f46e5" 
+          weight={6}
+          opacity={0.6}
+          dashArray="10, 15"
+        />
 
-          {/* Current Location Marker */}
-          <Marker position={currentPos} icon={currentLocIcon}>
-            <Popup className="custom-popup">
-              <div className="p-2 font-black text-xs uppercase">Your Location</div>
+        {/* Current Location Marker */}
+        <Marker position={currentPos} icon={currentLocIcon}>
+          <Popup className="custom-popup">
+            <div className="p-2 font-black text-xs uppercase text-slate-800">{t('location')}</div>
+          </Popup>
+        </Marker>
+
+        {/* Patient Markers */}
+        {patients.map(p => (
+          <Marker key={p.id} position={p.pos} icon={patientIcon(p.risk)}>
+            <Popup>
+              <div className="p-4 min-w-[200px] font-sans">
+                <span className={`text-[10px] font-black px-2 py-0.5 rounded-full border ${p.risk === 'HIGH' ? 'bg-red-50 text-red-600 border-red-100' : 'bg-amber-50 text-amber-600 border-amber-100'}`}>
+                  {p.risk === 'HIGH' ? t('highRisk') : t('moderateRisk')}
+                </span>
+                <h3 className="text-lg font-black text-slate-800 mt-2">{p.name}</h3>
+                <p className="text-xs text-slate-500 font-bold mb-3">{p.address}</p>
+                <button 
+                   onClick={() => navigate('/asha/plan')}
+                   className="w-full py-2 bg-slate-900 text-white rounded-lg text-[10px] font-black uppercase tracking-widest"
+                >
+                  {t('viewDetails')}
+                </button>
+              </div>
             </Popup>
           </Marker>
+        ))}
+      </MapContainer>
 
-          {/* Patient Markers */}
-          {patients.map(p => (
-            <Marker key={p.id} position={p.pos} icon={patientIcon(p.risk)}>
-              <Popup>
-                <div className="p-4 min-w-[200px] font-sans">
-                  <span className={`text-[10px] font-black px-2 py-0.5 rounded-full border ${p.risk === 'HIGH' ? 'bg-red-50 text-red-600 border-red-100' : 'bg-amber-50 text-amber-600 border-amber-100'}`}>
-                    {p.risk} RISK
-                  </span>
-                  <h3 className="text-lg font-black text-slate-800 mt-2">{p.name}</h3>
-                  <p className="text-xs text-slate-500 font-bold mb-3">{p.address}</p>
-                  <button className="w-full py-2 bg-slate-900 text-white rounded-lg text-[10px] font-black uppercase tracking-widest">
-                    Open Digital Chart
-                  </button>
-                </div>
-              </Popup>
-            </Marker>
-          ))}
-        </MapContainer>
-
-        {/* Floating Navigation Card */}
-        <div className="absolute bottom-10 left-6 right-6 z-[1000] animate-slide-up">
-          <div className="max-w-xl mx-auto bg-white/95 backdrop-blur-2xl p-8 rounded-[3.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.3)] border border-white/50 flex items-center justify-between gap-8 group">
-            <div className="flex items-center gap-6">
-              <div className="w-20 h-20 bg-indigo-600 rounded-[2rem] flex flex-col items-center justify-center text-white shadow-xl shadow-indigo-200 group-hover:scale-105 transition-transform">
-                <span className="text-3xl font-black italic tracking-tighter">800</span>
-                <span className="text-[10px] font-black uppercase tracking-widest opacity-80">Meters</span>
-              </div>
-              <div>
-                <p className="text-slate-400 font-black uppercase tracking-[0.2em] text-[10px] mb-1.5">Next Decision Visit</p>
-                <h3 className="text-2xl font-black text-slate-900 leading-tight tracking-tight">
-                  Lakshmi Devi <br/>
-                  <span className="text-indigo-600 text-lg font-bold">HSR Layout • Plot #242</span>
-                </h3>
-              </div>
+      {/* 3. FLOATING ACTION PANEL (NEXT VISIT) */}
+      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-[1000] w-full max-w-lg px-6 animate-slide-up">
+        <div className="bg-white rounded-[3.5rem] p-8 shadow-2xl border border-slate-100 flex items-center justify-between gap-8 group hover:scale-[1.02] transition-all">
+          <div className="flex items-center gap-6">
+            <div className="w-24 h-24 bg-gradient-to-br from-indigo-600 to-blue-700 rounded-[2rem] flex flex-col items-center justify-center text-white shadow-xl shadow-indigo-200">
+              <span className="text-2xl font-black leading-none">800</span>
+              <span className="text-[10px] font-black uppercase tracking-widest mt-1">{t('meters')}</span>
             </div>
-            <button className="bg-slate-900 text-white px-10 py-5 rounded-[2rem] font-black text-lg hover:bg-black hover:scale-[1.05] active:scale-95 transition-all shadow-2xl flex items-center gap-3">
-              <span>START</span>
-              <span className="text-2xl">➔</span>
-            </button>
+            <div>
+              <p className="text-[10px] font-black text-indigo-500 uppercase tracking-[0.3em] mb-1">{t('nextDecisionVisit')}</p>
+              <h3 className="text-2xl font-black text-slate-900 leading-tight">Lakshmi Devi</h3>
+              <p className="text-slate-400 font-bold text-sm">HSR Layout • Plot #242</p>
+            </div>
           </div>
-        </div>
-
-        {/* Real-time Traffic Overlay Button */}
-        <div className="absolute top-32 right-6 z-[1000] flex flex-col gap-3">
-          <button className="w-14 h-14 bg-white rounded-2xl shadow-xl flex items-center justify-center text-xl hover:bg-slate-50 transition-all border border-slate-100">📡</button>
-          <button className="w-14 h-14 bg-white rounded-2xl shadow-xl flex items-center justify-center text-xl hover:bg-slate-50 transition-all border border-slate-100">🚦</button>
-          <button 
-            onClick={() => setCurrentPos([12.9352, 77.6245])}
-            className="w-14 h-14 bg-indigo-600 text-white rounded-2xl shadow-xl flex items-center justify-center text-xl hover:bg-indigo-700 transition-all"
-          >
-            🎯
+          <button className="bg-slate-900 hover:bg-black text-white px-10 py-5 rounded-[2rem] font-black text-sm flex items-center gap-3 shadow-xl hover:shadow-2xl transition-all active:scale-95 group">
+            {t('start')} <span className="group-hover:translate-x-2 transition-transform">→</span>
           </button>
         </div>
+      </div>
+
+      {/* Controls Overlay */}
+      <div className="absolute top-32 right-6 z-[1000] flex flex-col gap-3">
+        <button className="w-14 h-14 bg-white rounded-2xl shadow-xl flex items-center justify-center text-xl hover:bg-slate-50 transition-all border border-slate-100">📡</button>
+        <button className="w-14 h-14 bg-white rounded-2xl shadow-xl flex items-center justify-center text-xl hover:bg-slate-50 transition-all border border-slate-100">🚦</button>
+        <button 
+          onClick={() => setCurrentPos([12.9352, 77.6245])}
+          className="w-14 h-14 bg-indigo-600 text-white rounded-2xl shadow-xl flex items-center justify-center text-xl hover:bg-indigo-700 transition-all"
+        >
+          🎯
+        </button>
       </div>
     </div>
   );
 };
 
 export default RouteMap;
-

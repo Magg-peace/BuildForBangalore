@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import axios from 'axios';
 import { useLanguage } from '../i18n/LanguageContext';
-
 import { useNavigate } from 'react-router-dom';
 
 // Simple Chart Component (no external library)
@@ -17,8 +16,8 @@ const SimpleChart = ({ data, t }) => {
             <div className="w-20 h-20 rounded-full flex items-center justify-center text-white text-sm font-bold" style={{ backgroundColor: colors[i] }}>
               {Math.round((item.value / total) * 100)}%
             </div>
-            <p className="text-xs text-gray-600 mt-2">{item.label}</p>
-            <p className="font-bold text-gray-800">{item.value}</p>
+            <p className="text-xs text-gray-400 font-black uppercase mt-2 tracking-widest">{item.label}</p>
+            <p className="font-black text-gray-800 text-lg">{item.value}</p>
           </div>
         ))}
       </div>
@@ -31,16 +30,17 @@ const AlertPanel = ({ alerts, t }) => {
   if (alerts.length === 0) return null;
   
   return (
-    <div className="bg-gradient-to-r from-red-50 to-pink-50 border-l-4 border-red-500 rounded-2xl shadow-lg p-6 mb-8 slide-up hover:shadow-xl transition-all duration-300 glow-red">
-      <div className="flex items-center gap-3 mb-4">
-        <div className="text-3xl float-faster">🚨</div>
-        <h3 className="text-xl font-bold text-red-900">{alerts.length} {t('criticalAlertsToday')}</h3>
+    <div className="bg-red-600 rounded-[2.5rem] shadow-2xl p-8 mb-10 animate-pulse border-b-8 border-red-800 text-white relative overflow-hidden">
+      <div className="absolute right-0 top-0 w-32 h-32 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl"></div>
+      <div className="flex items-center gap-4 mb-6 relative z-10">
+        <div className="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center text-2xl">🚨</div>
+        <h3 className="text-2xl font-black uppercase tracking-tight">{alerts.length} {t('criticalAlertsToday')}</h3>
       </div>
-      <ul className="space-y-3">
+      <ul className="space-y-3 relative z-10">
         {alerts.map((alert, i) => (
-          <li key={i} className="flex items-start gap-3 text-red-800 group hover:translate-x-1 transition-transform" style={{animation: `slide-in-left 0.5s ease-out ${i * 0.1}s backwards`}}>
-            <span className="text-red-600 font-bold text-lg">⚠️</span>
-            <span className="font-medium">{alert}</span>
+          <li key={i} className="flex items-start gap-4 p-4 bg-white/10 rounded-2xl border border-white/10 backdrop-blur-sm">
+            <span className="text-xl">⚠️</span>
+            <span className="font-black text-sm uppercase tracking-tight">{alert}</span>
           </li>
         ))}
       </ul>
@@ -53,94 +53,96 @@ const PatientDetailsDrawer = ({ patient, isOpen, onClose, aiExplanation, t }) =>
   if (!isOpen || !patient) return null;
 
   return (
-    <div className="fixed inset-0 z-50">
+    <div className="fixed inset-0 z-[2000]">
       {/* Backdrop with animation */}
-      <div className="absolute inset-0 bg-black bg-opacity-50 backdrop-blur-sm" onClick={onClose} style={{animation: 'fadeIn 0.3s ease-out'}} />
+      <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-md animate-fade-in" onClick={onClose} />
       
       {/* Drawer with slide animation */}
-      <div className="absolute right-0 top-0 bottom-0 w-full md:w-1/3 bg-white shadow-2xl overflow-y-auto" style={{animation: 'slide-in-right 0.4s ease-out'}}>
-        <div className="sticky top-0 bg-gradient-to-r from-blue-600 to-indigo-600 text-white border-b-4 border-blue-700 p-6 flex justify-between items-center shadow-lg">
-          <h2 className="text-2xl font-bold flex items-center gap-2">
-            <span className="text-3xl float-faster">👤</span>
-{t('patientDetails')}
+      <div className="absolute right-0 top-0 bottom-0 w-full md:w-[450px] bg-white shadow-2xl overflow-y-auto animate-slide-in-right">
+        <div className="sticky top-0 bg-slate-900 text-white p-8 flex justify-between items-center z-10">
+          <h2 className="text-2xl font-black uppercase tracking-tight flex items-center gap-4">
+            <span className="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center text-xl">👤</span>
+            {t('patientDetails')}
           </h2>
-          <button onClick={onClose} className="text-3xl hover:scale-125 hover:rotate-90 transition-all">✕</button>
+          <button onClick={onClose} className="w-10 h-10 flex items-center justify-center bg-white/5 rounded-xl hover:bg-red-600 transition-colors text-xl font-bold">✕</button>
         </div>
 
-        <div className="p-6 space-y-6">
+        <div className="p-8 space-y-8">
           {/* Basic Info */}
-          <div className="professional-card p-4 border-l-4 border-blue-500">
-            <h3 className="font-bold text-gray-900 mb-4 flex items-center gap-2 text-lg">
-              <span>👤</span> {t('personalInformation')}
+          <div className="bg-slate-50 rounded-[2rem] p-8 border-2 border-slate-100">
+            <h3 className="font-black text-slate-900 mb-6 flex items-center gap-3 uppercase text-sm tracking-widest">
+              <span className="w-2 h-6 bg-blue-600 rounded-full"></span> {t('personalInformation')}
             </h3>
-            <div className="space-y-3 text-gray-700">
-              <div className="flex justify-between items-center p-2 hover:bg-gray-50 rounded transition">
-                <span className="font-semibold">{t('name')}:</span>
-                <span>{patient.name}</span>
+            <div className="space-y-4">
+              <div className="flex justify-between items-center p-4 bg-white rounded-2xl shadow-sm border border-slate-100">
+                <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{t('name')}</span>
+                <span className="font-black text-slate-900">{patient.name}</span>
               </div>
-              <div className="flex justify-between items-center p-2 hover:bg-gray-50 rounded transition">
-                <span className="font-semibold">{t('age')}:</span>
-                <span>{patient.age} years</span>
+              <div className="flex justify-between items-center p-4 bg-white rounded-2xl shadow-sm border border-slate-100">
+                <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{t('age')}</span>
+                <span className="font-black text-slate-900">{patient.age} {t('years')}</span>
               </div>
-              <div className="flex justify-between items-center p-2 hover:bg-gray-50 rounded transition">
-                <span className="font-semibold">{t('id')}:</span>
-                <span className="font-mono text-blue-600">PAT-{String(patient.id).padStart(4, '0')}</span>
+              <div className="flex justify-between items-center p-4 bg-white rounded-2xl shadow-sm border border-slate-100">
+                <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{t('id')}</span>
+                <span className="font-black text-blue-600 tracking-tighter">PAT-{String(patient.id).padStart(4, '0')}</span>
               </div>
             </div>
           </div>
 
           {/* Health Metrics */}
-          <div className="professional-card p-4 border-l-4 border-green-500">
-            <h3 className="font-bold text-gray-900 mb-4 flex items-center gap-2 text-lg">
-              <span>📊</span> {t('healthMetrics')}
+          <div className="bg-slate-50 rounded-[2rem] p-8 border-2 border-slate-100">
+            <h3 className="font-black text-slate-900 mb-6 flex items-center gap-3 uppercase text-sm tracking-widest">
+              <span className="w-2 h-6 bg-emerald-600 rounded-full"></span> {t('healthMetrics')}
             </h3>
-            <div className="space-y-3 text-gray-700">
-              <div className="flex justify-between items-center p-2 hover:bg-gray-50 rounded transition">
-                <span className="font-semibold">{t('hemoglobin')}:</span>
-                <span className="text-red-600 font-bold">{patient.hemoglobin} g/dL</span>
+            <div className="space-y-4">
+              <div className="flex justify-between items-center p-4 bg-white rounded-2xl shadow-sm border border-slate-100">
+                <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{t('hemoglobin')}</span>
+                <span className="font-black text-rose-600">{patient.hemoglobin} g/dL</span>
               </div>
-              <div className="flex justify-between items-center p-2 hover:bg-gray-50 rounded transition">
-                <span className="font-semibold">{t('bloodPressure')}:</span>
-                <span className="font-mono">{patient.bp} mmHg</span>
+              <div className="flex justify-between items-center p-4 bg-white rounded-2xl shadow-sm border border-slate-100">
+                <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{t('bloodPressure')}</span>
+                <span className="font-black text-slate-900">{patient.bp} mmHg</span>
               </div>
-              <div className="p-3 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border-2 border-blue-200">
-                <span className="font-semibold text-gray-800">Risk Level:</span>
-                <span className={`ml-3 px-4 py-2 rounded-full text-white text-sm font-bold inline-flex items-center gap-2 ${patient.risk === 'HIGH' ? 'bg-red-500' : patient.risk === 'MODERATE' ? 'bg-yellow-500' : 'bg-green-500'}`}>
-                  {patient.risk === 'HIGH' && '🔴'} {patient.risk === 'MODERATE' && '🟡'} {patient.risk === 'LOW' && '🟢'} {patient.risk}
-                </span>
+              <div className="p-6 bg-gradient-to-br from-indigo-600 to-blue-700 rounded-2xl shadow-xl shadow-blue-100">
+                <span className="text-[10px] font-black text-white/70 uppercase tracking-[0.2em] block mb-3">{t('riskStatus')}</span>
+                <div className="flex items-center gap-3">
+                  <span className="text-3xl">{patient.risk === 'HIGH' ? '🔴' : patient.risk === 'MODERATE' ? '🟡' : '🟢'}</span>
+                  <span className="text-2xl font-black text-white tracking-tighter">{patient.risk}</span>
+                </div>
               </div>
             </div>
           </div>
 
           {/* AI Explanation */}
-          <div className="bg-gradient-to-br from-blue-50 to-indigo-50 border-l-4 border-blue-500 rounded-xl p-4 professional-card">
-            <h3 className="font-bold text-blue-900 mb-4 flex items-center gap-2 text-lg">
-              <span className="text-2xl">🤖</span> AI Analysis
+          <div className="bg-blue-50 rounded-[2rem] p-8 border-2 border-blue-100 relative overflow-hidden">
+            <div className="absolute right-0 top-0 w-32 h-32 bg-blue-100/50 rounded-full -translate-y-1/2 translate-x-1/2 blur-xl"></div>
+            <h3 className="font-black text-blue-900 mb-6 flex items-center gap-3 uppercase text-sm tracking-widest relative z-10">
+              <span className="w-2 h-6 bg-blue-600 rounded-full"></span> {t('aiAnalysis')}
             </h3>
-            <ul className="space-y-3">
+            <ul className="space-y-3 relative z-10">
               {aiExplanation.map((reason, i) => (
-                <li key={i} className="flex items-start gap-3 text-blue-900 p-2 hover:bg-white/50 rounded transition" style={{animation: `slide-in-left 0.4s ease-out ${i * 0.1}s backwards`}}>
-                  <span className="font-bold text-lg flex-shrink-0">→</span>
-                  <span className="text-sm">{reason}</span>
+                <li key={i} className="flex items-start gap-4 p-4 bg-white/60 rounded-2xl border border-blue-100/50">
+                  <span className="text-blue-600 font-black text-lg">→</span>
+                  <span className="text-xs font-black text-blue-900 uppercase tracking-tight leading-tight">{reason}</span>
                 </li>
               ))}
             </ul>
           </div>
 
           {/* Recommendations */}
-          <div className="bg-gradient-to-br from-green-50 to-emerald-50 border-l-4 border-green-500 rounded-xl p-4 professional-card">
-            <h3 className="font-bold text-green-900 mb-4 flex items-center gap-2 text-lg">
-              <span className="text-2xl">💡</span> Recommendations
+          <div className="bg-emerald-50 rounded-[2rem] p-8 border-2 border-emerald-100">
+            <h3 className="font-black text-emerald-900 mb-6 flex items-center gap-3 uppercase text-sm tracking-widest">
+              <span className="w-2 h-6 bg-emerald-600 rounded-full"></span> {t('recommendations')}
             </h3>
-            <ul className="space-y-2">
+            <ul className="space-y-3">
               {[
-                'Schedule immediate checkup with specialist',
-                'Monitor vital signs daily',
-                'Increase iron/calcium supplementation'
+                t('scheduleSpecialist'),
+                t('monitorDaily'),
+                t('increaseSupplements')
               ].map((rec, i) => (
-                <li key={i} className="flex items-start gap-3 text-green-900 p-2 hover:bg-white/50 rounded transition">
-                  <span className="text-green-600 text-lg font-bold">✓</span>
-                  <span className="text-sm">{rec}</span>
+                <li key={i} className="flex items-start gap-4 p-4 bg-white/60 rounded-2xl border border-emerald-100/50">
+                  <span className="text-emerald-600 font-black text-lg">✓</span>
+                  <span className="text-xs font-black text-emerald-900 uppercase tracking-tight leading-tight">{rec}</span>
                 </li>
               ))}
             </ul>
@@ -149,9 +151,9 @@ const PatientDetailsDrawer = ({ patient, isOpen, onClose, aiExplanation, t }) =>
           {/* Close Button */}
           <button
             onClick={onClose}
-            className="w-full px-4 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl hover:shadow-lg hover:scale-105 font-bold transition-all duration-300 flex items-center justify-center gap-2"
+            className="w-full py-5 bg-slate-900 text-white rounded-2xl font-black text-sm uppercase tracking-[0.2em] shadow-2xl hover:bg-black transition-all active:scale-95 flex items-center justify-center gap-3"
           >
-            <span>←</span> Close
+            <span>←</span> {t('close')}
           </button>
         </div>
       </div>
@@ -181,8 +183,8 @@ export default function Dashboard() {
       alerts: 3,
       trend: 'up',
       trendValue: '+3 today',
-      previousRisk: 9,
-      status: 'needs_attention'
+      status: 'needs_attention',
+      checkupDate: '2025-04-20'
     },
     { 
       id: 2, 
@@ -194,8 +196,8 @@ export default function Dashboard() {
       alerts: 1,
       trend: 'down',
       trendValue: '-1 today',
-      previousRisk: 10,
-      status: 'stable'
+      status: 'stable',
+      checkupDate: '2025-04-18'
     },
     { 
       id: 3, 
@@ -207,8 +209,8 @@ export default function Dashboard() {
       alerts: 0,
       trend: 'stable',
       trendValue: '—',
-      previousRisk: 4,
-      status: 'healthy'
+      status: 'healthy',
+      checkupDate: '2025-04-22'
     },
     { 
       id: 4, 
@@ -220,8 +222,8 @@ export default function Dashboard() {
       alerts: 5,
       trend: 'up',
       trendValue: '+5 today',
-      previousRisk: 8,
-      status: 'critical'
+      status: 'critical',
+      checkupDate: '2025-04-21'
     },
   ]);
 
@@ -256,25 +258,10 @@ export default function Dashboard() {
 
   // Risk distribution data
   const riskDistribution = [
-    { label: 'High Risk', value: patients.filter(p => p.risk === 'HIGH').length },
-    { label: 'Moderate', value: patients.filter(p => p.risk === 'MODERATE').length },
-    { label: 'Low Risk', value: patients.filter(p => p.risk === 'LOW').length },
+    { label: t('high'), value: patients.filter(p => p.risk === 'HIGH').length },
+    { label: t('moderate'), value: patients.filter(p => p.risk === 'MODERATE').length },
+    { label: t('low'), value: patients.filter(p => p.risk === 'LOW').length },
   ];
-
-  const getRiskColor = (risk) => {
-    switch (risk) {
-      case 'HIGH': return { bg: 'bg-red-50', border: 'border-l-4 border-red-500', text: 'text-red-600', glow: 'shadow-lg shadow-red-200' };
-      case 'MODERATE': return { bg: 'bg-yellow-50', border: 'border-l-4 border-yellow-500', text: 'text-yellow-600', glow: 'shadow-lg shadow-yellow-200' };
-      case 'LOW': return { bg: 'bg-green-50', border: 'border-l-4 border-green-500', text: 'text-green-600', glow: 'shadow-lg shadow-green-200' };
-      default: return { bg: 'bg-gray-50', border: '', text: 'text-gray-600', glow: '' };
-    }
-  };
-
-  const getTrendIcon = (trend) => {
-    if (trend === 'up') return '📈';
-    if (trend === 'down') return '📉';
-    return '➡️';
-  };
 
   const handleViewDetails = (patient) => {
     setSelectedPatient(patient);
@@ -321,7 +308,7 @@ export default function Dashboard() {
         blood_pressure_diastolic: 95,
         bmi: 26.5,
         trimester: 2,
-      }, { timeout: 5000 });
+      }, { timeout: 3000 });
       alert(`Risk Assessment:\n\n${response.data.risk_level}\nScore: ${response.data.risk_score}`);
     } catch (error) {
       alert('AI Service: Ensure FastAPI is running on port 8000.');
@@ -332,26 +319,31 @@ export default function Dashboard() {
   // If user is a mother, show the Mother Dashboard
   if (isMother) {
     return (
-      <div className="max-w-7xl mx-auto px-4 py-8 bg-gradient-to-br from-pink-50 via-purple-50 to-pink-100 min-h-screen font-sans">
-        <h1 className="text-4xl font-extrabold text-pink-700 text-center mb-8 drop-shadow-sm">{t('expectingMother') || 'Mother Dashboard'}</h1>
+      <div className="max-w-7xl mx-auto px-6 py-12 bg-[#fff5f5] min-h-screen font-sans">
+        <div className="bg-gradient-to-br from-pink-600 to-rose-700 rounded-[3rem] shadow-2xl p-10 mb-12 text-white relative overflow-hidden animate-slide-down">
+          <div className="absolute right-0 top-0 w-64 h-64 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"></div>
+          <h1 className="text-5xl font-black tracking-tight uppercase relative z-10 mb-4">{t('motherDashboard')}</h1>
+          <p className="text-pink-100 font-bold text-lg relative z-10">{t('startJourney')}</p>
+        </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 stagger-children">
           {[
-            { path: '/health-timeline', icon: '📅', title: t('healthTimeline') || 'Health Timeline', desc: 'Track your pregnancy milestones & reports' },
-            { path: '/report-analyzer', icon: '📊', title: t('reportAnalysis') || 'Report Analyzer', desc: 'AI-driven analysis of your medical records' },
-            { path: '/medicine-checker', icon: '💊', title: t('medicineSafety') || 'Medicine Safety', desc: 'Check if your medicines are safe during pregnancy' },
-            { path: '/schemes', icon: '🏛️', title: t('governmentSchemes') || 'Govt Schemes', desc: 'Benefits & schemes available for you' },
-            { path: '/hospitals', icon: '🏥', title: t('smartHospitalFinder') || 'Find Hospitals', desc: 'Locate maternity hospitals near you' },
-            { path: '/chatbot', icon: '🤖', title: t('aiHealthChatbot') || 'AI Chatbot', desc: '24/7 instant health tips' }
+            { path: '/health-timeline', icon: '📅', title: t('healthTimeline'), desc: t('trackMilestones'), color: 'bg-indigo-50 border-indigo-100 text-indigo-600' },
+            { path: '/report-analyzer', icon: '📊', title: t('reportAnalysis'), desc: t('aiReportAnalysis'), color: 'bg-emerald-50 border-emerald-100 text-emerald-600' },
+            { path: '/medicine-checker', icon: '💊', title: t('medicineSafety'), desc: t('checkMedSafety'), color: 'bg-blue-50 border-blue-100 text-blue-600' },
+            { path: '/schemes', icon: '🏛️', title: t('governmentSchemes'), desc: t('govtBenefits'), color: 'bg-amber-50 border-amber-100 text-amber-600' },
+            { path: '/hospitals', icon: '🏥', title: t('smartHospitalFinder'), desc: t('locateHospitals'), color: 'bg-rose-50 border-rose-100 text-rose-600' },
+            { path: '/chatbot', icon: '🤖', title: t('aiHealthChatbot'), desc: t('instantTips'), color: 'bg-purple-50 border-purple-100 text-purple-600' }
           ].map((item, idx) => (
             <div 
               key={idx} 
               onClick={() => navigate(item.path)} 
-              className="bg-white rounded-3xl p-8 shadow-xl cursor-pointer hover:scale-105 hover:shadow-2xl transition hover:bg-pink-50"
+              className={`group ${item.color} rounded-[2.5rem] p-10 shadow-xl cursor-pointer hover:scale-[1.03] hover:shadow-2xl transition-all duration-300 border-2 relative overflow-hidden`}
             >
-              <div className="text-6xl mb-4 text-center">{item.icon}</div>
-              <h2 className="text-2xl font-bold text-gray-800 text-center mb-2">{item.title}</h2>
-              <p className="text-gray-500 text-center">{item.desc}</p>
+              <div className="absolute right-0 top-0 w-32 h-32 bg-white/50 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
+              <div className="text-7xl mb-8 group-hover:scale-110 group-hover:rotate-6 transition-transform">{item.icon}</div>
+              <h2 className="text-2xl font-black text-slate-900 mb-3 uppercase tracking-tight">{item.title}</h2>
+              <p className="text-slate-500 font-bold text-sm leading-relaxed uppercase tracking-widest text-[10px]">{item.desc}</p>
             </div>
           ))}
         </div>
@@ -362,144 +354,105 @@ export default function Dashboard() {
   // If user is ASHA worker, show the tracker or redirect to /asha-worker
   if (isAsha) {
     return (
-      <div className="max-w-7xl mx-auto px-4 py-8 bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50 min-h-screen text-center">
-        <h1 className="text-4xl font-extrabold text-green-700 mb-8">{t('ashaWorkerSupport') || 'ASHA Worker Portal'}</h1>
-        <p className="text-gray-600 mb-8 max-w-2xl mx-auto text-lg">Manage your community's health, track expecting mothers, and ensure they receive proper care.</p>
-        
-        <div className="flex flex-wrap justify-center gap-6">
-          <button onClick={() => navigate('/asha-worker')} className="bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-8 rounded-full shadow-lg transition-transform hover:scale-105 text-xl flex items-center gap-3">
-             📋 Open Patient Tracker
-          </button>
-          <button onClick={() => navigate('/schemes')} className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 px-8 rounded-full shadow-lg transition-transform hover:scale-105 text-xl flex items-center gap-3">
-             🏛️ Check Govt Schemes
-          </button>
+      <div className="max-w-7xl mx-auto px-6 py-12 bg-[#f0f9ff] min-h-screen font-sans flex flex-col items-center justify-center text-center">
+        <div className="bg-gradient-to-br from-blue-600 to-indigo-700 rounded-[3rem] shadow-2xl p-12 mb-12 text-white relative overflow-hidden w-full max-w-4xl animate-slide-up">
+          <div className="absolute right-0 top-0 w-64 h-64 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"></div>
+          <div className="text-8xl mb-8 float-faster">👩‍⚕️</div>
+          <h1 className="text-5xl font-black tracking-tight uppercase mb-6">{t('ashaPortal')}</h1>
+          <p className="text-blue-100 font-bold text-xl mb-12 max-w-2xl mx-auto leading-relaxed">{t('ashaSubtitle')}</p>
+          
+          <div className="flex flex-wrap justify-center gap-6 relative z-10">
+            <button onClick={() => navigate('/asha/dashboard')} className="bg-white text-blue-600 font-black py-5 px-10 rounded-2xl shadow-2xl hover:scale-105 active:scale-95 transition-all text-sm uppercase tracking-[0.2em] flex items-center gap-4 group">
+               📋 {t('openTracker')} <span className="group-hover:translate-x-2 transition-transform">→</span>
+            </button>
+            <button onClick={() => navigate('/schemes')} className="bg-blue-800 text-white font-black py-5 px-10 rounded-2xl shadow-2xl hover:scale-105 active:scale-95 transition-all text-sm uppercase tracking-[0.2em] flex items-center gap-4 group border border-blue-400/30">
+               🏛️ {t('checkSchemes')} <span className="group-hover:translate-x-2 transition-transform">→</span>
+            </button>
+          </div>
         </div>
       </div>
     );
   }
 
-  // End of Mother/Asha code, fallback to Doctor Dashboard for doctors.
+  // Fallback to Doctor Dashboard for doctors.
   return (
-    <div className="max-w-7xl mx-auto px-4 py-8 bg-gradient-to-br from-white via-blue-50 to-indigo-50 min-h-screen">
-      {/* Animated Background Elements */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none -z-10">
-        <div className="absolute top-20 right-10 w-48 h-48 bg-blue-300 rounded-full opacity-5 filter blur-3xl float"></div>
-        <div className="absolute bottom-40 left-20 w-64 h-64 bg-indigo-300 rounded-full opacity-5 filter blur-3xl float-slow"></div>
-      </div>
-
+    <div className="max-w-7xl mx-auto px-6 py-12 bg-slate-50 min-h-screen font-sans">
       {/* Header */}
-      <div className="mb-10 slide-up">
-        <div className="flex items-center gap-4 mb-4">
-          <div className="text-5xl float-faster">🏥</div>
+      <div className="mb-12 slide-down">
+        <div className="flex items-center gap-6 mb-4">
+          <div className="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center text-4xl shadow-xl shadow-blue-100">🏥</div>
           <div>
-            <h1 className="text-5xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">Patient Dashboard</h1>
-            <p className="text-gray-600 mt-1 text-lg">🤖 AI-powered maternal and child health monitoring</p>
+            <h1 className="text-4xl font-black text-slate-900 uppercase tracking-tight">{t('patientDashboard')}</h1>
+            <p className="text-slate-400 font-bold uppercase tracking-widest text-[10px] mt-1">🤖 {t('aiMonitoring')}</p>
           </div>
         </div>
-        <div className="h-1 w-20 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full"></div>
+        <div className="h-1.5 w-24 bg-blue-600 rounded-full"></div>
       </div>
 
       {/* Critical Alerts Panel */}
       <AlertPanel alerts={criticalAlerts} t={t} />
 
-      {/* Stats Cards - Staggered Animation */}
+      {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12 stagger-children">
-        <div className="professional-card p-6 border-t-4 border-blue-500 hover:border-blue-600 hover:shadow-xl hover:scale-105 group" style={{animation: 'slide-up 0.6s ease-out'}}>
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-gray-600 text-sm font-semibold uppercase tracking-wide">Total Patients</p>
-              <p className="text-4xl font-bold text-blue-600 mt-3">234</p>
+        {[
+          { label: t('totalPatients'), value: '234', color: 'border-blue-600 text-blue-600', icon: '👥', delay: '0' },
+          { label: t('highRisk'), value: '12', color: 'border-rose-600 text-rose-600', icon: '🚨', trend: '📈', delay: '0.1s' },
+          { label: t('moderateRisk'), value: '28', color: 'border-amber-500 text-amber-500', icon: '⚠️', trend: '➡️', delay: '0.2s' },
+          { label: t('lowRisk'), value: '194', color: 'border-emerald-500 text-emerald-500', icon: '✅', trend: '📉', delay: '0.3s' }
+        ].map((stat, i) => (
+          <div key={i} className={`bg-white rounded-[2rem] p-8 border-l-8 ${stat.color} shadow-xl hover:scale-105 transition-all group cursor-default`} style={{ animationDelay: stat.delay }}>
+            <div className="flex justify-between items-start mb-4">
+              <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{stat.label}</p>
+              <span className="text-4xl group-hover:rotate-12 transition-transform">{stat.icon}</span>
             </div>
-            <div className="text-5xl float-faster group-hover:scale-110 transition-transform">👥</div>
+            <p className="text-4xl font-black tracking-tighter">
+              {stat.value} {stat.trend && <span className="text-xl ml-1">{stat.trend}</span>}
+            </p>
           </div>
-          <div className="mt-3 h-1 w-12 bg-gradient-to-r from-blue-300 to-blue-600 rounded-full"></div>
-        </div>
-
-        <div className="professional-card p-6 border-t-4 border-red-500 hover:border-red-600 hover:shadow-red-200 hover:shadow-xl hover:scale-105 group" style={{animation: 'slide-up 0.6s ease-out 0.1s backwards'}}>
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-red-600 text-sm font-semibold uppercase tracking-wide">High Risk</p>
-              <p className="text-4xl font-bold text-red-600 mt-3">
-                12 <span className="text-2xl">📈</span>
-              </p>
-            </div>
-            <div className="text-5xl float-faster group-hover:scale-110 transition-transform">🚨</div>
-          </div>
-          <div className="mt-3 h-1 w-12 bg-gradient-to-r from-red-300 to-red-600 rounded-full"></div>
-        </div>
-
-        <div className="professional-card p-6 border-t-4 border-yellow-500 hover:border-yellow-600 hover:shadow-yellow-200 hover:shadow-xl hover:scale-105 group" style={{animation: 'slide-up 0.6s ease-out 0.2s backwards'}}>
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-yellow-600 text-sm font-semibold uppercase tracking-wide">Moderate Risk</p>
-              <p className="text-4xl font-bold text-yellow-600 mt-3">
-                28 <span className="text-2xl">➡️</span>
-              </p>
-            </div>
-            <div className="text-5xl float-faster group-hover:scale-110 transition-transform">⚠️</div>
-          </div>
-          <div className="mt-3 h-1 w-12 bg-gradient-to-r from-yellow-300 to-yellow-600 rounded-full"></div>
-        </div>
-
-        <div className="professional-card p-6 border-t-4 border-green-500 hover:border-green-600 hover:shadow-green-200 hover:shadow-xl hover:scale-105 group" style={{animation: 'slide-up 0.6s ease-out 0.3s backwards'}}>
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-green-600 text-sm font-semibold uppercase tracking-wide">Low Risk</p>
-              <p className="text-4xl font-bold text-green-600 mt-3">
-                194 <span className="text-2xl">📉</span>
-              </p>
-            </div>
-            <div className="text-5xl float-faster group-hover:scale-110 transition-transform">✅</div>
-          </div>
-          <div className="mt-3 h-1 w-12 bg-gradient-to-r from-green-300 to-green-600 rounded-full"></div>
-        </div>
+        ))}
       </div>
 
       {/* Risk Distribution Chart */}
-      <div className="professional-card shadow-lg p-10 mb-12 slide-up hover:shadow-2xl transition-all duration-300 border-t-4 border-indigo-500">
-        <div className="flex items-center gap-3 mb-8">
-          <span className="text-4xl float-faster">📊</span>
-          <h2 className="text-3xl font-bold text-gray-800">Risk Distribution</h2>
-        </div>
-        <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-8">
+      <div className="bg-white rounded-[3rem] shadow-xl p-12 mb-12 border-2 border-slate-100 animate-slide-up">
+        <h2 className="text-2xl font-black text-slate-900 mb-10 flex items-center gap-4 uppercase tracking-tight">
+          <span className="w-12 h-12 bg-indigo-100 rounded-2xl flex items-center justify-center text-2xl shadow-inner">📊</span>
+          {t('riskDistribution')}
+        </h2>
+        <div className="bg-slate-50 rounded-[2.5rem] p-10 border-2 border-slate-100 shadow-inner">
           <SimpleChart data={riskDistribution} t={t} />
         </div>
       </div>
 
-      {/* Filter and Search - Enhanced */}
-      <div className="professional-card shadow-lg p-8 mb-12 slide-up hover:shadow-xl border-t-4 border-blue-500">
-        <h2 className="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-2">
-          <span className="text-3xl">🔍</span> Search & Filter
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {/* Filter and Search */}
+      <div className="bg-white rounded-[3rem] shadow-xl p-10 mb-12 border-2 border-slate-100 animate-slide-up">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
           <div>
-            <label className="block text-sm font-bold text-gray-700 mb-3 flex items-center gap-2">
-              <span>🏥</span> Search Patient
-            </label>
-            <input
-              type="text"
-              placeholder="Search by name..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="input-professional"
-            />
+            <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest block mb-4">{t('searchPatient')}</label>
+            <div className="relative">
+              <span className="absolute left-5 top-1/2 -translate-y-1/2 text-xl">🔍</span>
+              <input
+                type="text"
+                placeholder={t('searchByName')}
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full pl-14 pr-6 py-4 bg-slate-50 rounded-2xl border-2 border-slate-100 focus:border-blue-500 transition-all font-black uppercase text-sm tracking-tight outline-none shadow-inner"
+              />
+            </div>
           </div>
           <div>
-            <label className="block text-sm font-bold text-gray-700 mb-3 flex items-center gap-2">
-              <span>⚡</span> Filter by Risk Level
-            </label>
-            <div className="flex gap-2 flex-wrap">
+            <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest block mb-4">{t('filterByRisk')}</label>
+            <div className="flex gap-3 flex-wrap">
               {['all', 'HIGH', 'MODERATE', 'LOW'].map(risk => (
                 <button
                   key={risk}
                   onClick={() => setRiskFilter(risk)}
-                  className={`px-4 py-2 rounded-lg font-bold transition-all duration-300 ${
+                  className={`px-6 py-4 rounded-2xl font-black text-[10px] uppercase tracking-widest transition-all duration-300 shadow-lg ${
                     riskFilter === risk
-                      ? risk === 'HIGH' ? 'bg-red-500 text-white shadow-lg' : risk === 'MODERATE' ? 'bg-yellow-500 text-white shadow-lg' : risk === 'LOW' ? 'bg-green-500 text-white shadow-lg' : 'bg-blue-500 text-white shadow-lg'
-                      : 'bg-gray-200 text-gray-800 hover:bg-gray-300 hover:scale-105'
+                      ? 'bg-slate-900 text-white scale-105'
+                      : 'bg-slate-50 text-slate-400 hover:bg-slate-100'
                   }`}
                 >
-                  {risk === 'all' ? '🌐 All' : risk === 'HIGH' ? '🔴 High' : risk === 'MODERATE' ? '🟡 Moderate' : '🟢 Low'}
+                  {risk === 'all' ? '🌐 ' + t('all') : risk === 'HIGH' ? '🔴 ' + t('high') : risk === 'MODERATE' ? '🟡 ' + t('moderate') : '🟢 ' + t('low')}
                 </button>
               ))}
             </div>
@@ -507,81 +460,58 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* Patient List - Enhanced */}
-      <div className="professional-card shadow-2xl overflow-hidden slide-up">
-        <div className="px-8 py-6 bg-gradient-to-r from-blue-600 to-indigo-600 text-white border-b-4 border-indigo-700 flex justify-between items-center">
-          <h2 className="text-2xl font-bold flex items-center gap-2">
-            <span className="text-3xl">👥</span> Patient Risk Assessment
+      {/* Patient List */}
+      <div className="bg-white rounded-[3.5rem] shadow-2xl overflow-hidden animate-slide-up">
+        <div className="px-10 py-8 bg-slate-900 text-white flex justify-between items-center">
+          <h2 className="text-2xl font-black flex items-center gap-4 uppercase tracking-tight">
+            <span className="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center text-2xl">👥</span>
+            {t('patientRiskAssessment')}
           </h2>
-          <span className="bg-white/20 px-4 py-2 rounded-lg font-semibold backdrop-blur-sm">{filteredPatients.length} patient{filteredPatients.length !== 1 ? 's' : ''}</span>
+          <span className="bg-white/10 px-6 py-2 rounded-full font-black text-[10px] uppercase tracking-widest">{filteredPatients.length} {filteredPatients.length === 1 ? t('patient') : t('patients')}</span>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full">
-            <thead className="bg-gray-100 border-b-2 border-gray-300">
+            <thead className="bg-slate-50 border-b-2 border-slate-100">
               <tr>
-                <th className="px-6 py-4 text-left text-sm font-bold text-gray-800">Patient</th>
-                <th className="px-6 py-4 text-left text-sm font-bold text-gray-800">Age</th>
-                <th className="px-6 py-4 text-left text-sm font-bold text-gray-800">Hemoglobin</th>
-                <th className="px-6 py-4 text-left text-sm font-bold text-gray-800">BP</th>
-                <th className="px-6 py-4 text-left text-sm font-bold text-gray-800">Risk & Status</th>
-                <th className="px-6 py-4 text-left text-sm font-bold text-gray-800">Last Checkup</th>
-                <th className="px-6 py-4 text-left text-sm font-bold text-gray-800">Actions</th>
+                <th className="px-10 py-6 text-left text-[10px] font-black text-slate-400 uppercase tracking-widest">{t('patient')}</th>
+                <th className="px-10 py-6 text-left text-[10px] font-black text-slate-400 uppercase tracking-widest">{t('age')}</th>
+                <th className="px-10 py-6 text-left text-[10px] font-black text-slate-400 uppercase tracking-widest">{t('hemoglobin')}</th>
+                <th className="px-10 py-6 text-left text-[10px] font-black text-slate-400 uppercase tracking-widest">{t('bloodPressure')}</th>
+                <th className="px-10 py-6 text-left text-[10px] font-black text-slate-400 uppercase tracking-widest">{t('riskStatus')}</th>
+                <th className="px-10 py-6 text-left text-[10px] font-black text-slate-400 uppercase tracking-widest">{t('lastCheckup')}</th>
+                <th className="px-10 py-6 text-left text-[10px] font-black text-slate-400 uppercase tracking-widest">{t('actions')}</th>
               </tr>
             </thead>
-            <tbody>
-              {filteredPatients.map((patient, idx) => {
-                const colors = getRiskColor(patient.risk);
-                const isCritical = patient.status === 'critical';
-                
-                return (
-                  <tr 
-                    key={patient.id} 
-                    className={`border-b transition-all duration-300 hover:scale-y-105 hover:shadow-md ${isCritical ? colors.bg + ' ' + colors.border : 'hover:bg-blue-50'}`}
-                    style={{animation: `slide-up 0.5s ease-out ${idx * 0.05}s backwards`}}
-                  >
-                    <td className="px-6 py-4 font-bold text-gray-900 flex items-center gap-2">
-                      <span className="text-xl">{isCritical ? '🔴' : patient.risk === 'HIGH' ? '🟠' : patient.risk === 'MODERATE' ? '🟡' : '🟢'}</span>
-                      <span>{patient.name}</span>
-                    </td>
-                    <td className="px-6 py-4 text-gray-700 font-semibold">{patient.age}</td>
-                    <td className="px-6 py-4 text-gray-700 font-semibold">{patient.hemoglobin} g/dL</td>
-                    <td className="px-6 py-4 text-gray-700 font-mono">{patient.bp}</td>
-                    <td className="px-6 py-4">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <span className={`px-4 py-2 rounded-full text-sm font-bold text-white shadow-md ${patient.risk === 'HIGH' ? 'bg-red-500' : patient.risk === 'MODERATE' ? 'bg-yellow-500' : 'bg-green-500'}`}>
-                          {patient.risk === 'HIGH' && '🔴'} {patient.risk === 'MODERATE' && '🟡'} {patient.risk === 'LOW' && '🟢'} {patient.risk}
-                        </span>
-                        {patient.status === 'critical' && <span className="px-3 py-2 bg-red-600 text-white text-xs font-bold rounded-full animate-pulse float-faster">⚡ CRITICAL</span>}
-                        {patient.trend === 'up' && <span className="px-3 py-2 bg-red-100 text-red-700 text-xs font-bold rounded-full">📈 Worsening</span>}
-                        {patient.trend === 'down' && <span className="px-3 py-2 bg-green-100 text-green-700 text-xs font-bold rounded-full">📉 Improving</span>}
-                        {patient.trend === 'stable' && <span className="px-3 py-2 bg-blue-100 text-blue-700 text-xs font-bold rounded-full">➡️ Stable</span>}
-                      </div>
-                    </td>
-                    <td className="px-6 py-4">
-                      <div className="text-sm text-gray-600">
-                        {patient.checkupDate && <p>📅 {patient.checkupDate}</p>}
-                        {!patient.checkupDate && <p className="text-gray-400 italic">No recent checkup</p>}
-                      </div>
-                    </td>
-                    <td className="px-6 py-4 flex gap-2">
-                      <button
-                        onClick={() => handleViewDetails(patient)}
-                        className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 hover:scale-105 text-sm font-bold transition-all duration-200 shadow-md"
-                      >
-                        👁️ View
-                      </button>
-                      <button
-                        onClick={() => testPrediction(patient.id)}
-                        disabled={loading}
-                        className="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 hover:scale-105 text-sm font-bold disabled:opacity-50 transition-all duration-200 shadow-md"
-                      >
-                        {loading ? '⏳' : '🤖'} AI Test
-                      </button>
-                    </td>
-                  </tr>
-                );
-              })}
+            <tbody className="divide-y divide-slate-50">
+              {filteredPatients.map((p, idx) => (
+                <tr key={p.id} className="hover:bg-blue-50/30 transition-all group">
+                  <td className="px-10 py-8 font-black text-slate-900 text-lg">{p.name}</td>
+                  <td className="px-10 py-8 font-black text-slate-600">{p.age}</td>
+                  <td className="px-10 py-8 font-black text-slate-600">{p.hemoglobin} <span className="text-[10px] text-slate-400">g/dL</span></td>
+                  <td className="px-10 py-8 font-black text-slate-900 tracking-tighter">{p.bp}</td>
+                  <td className="px-10 py-8">
+                    <div className="flex items-center gap-3">
+                      <span className={`px-4 py-1.5 rounded-xl text-[10px] font-black text-white shadow-lg ${p.risk === 'HIGH' ? 'bg-rose-600' : p.risk === 'MODERATE' ? 'bg-amber-500' : 'bg-emerald-500'}`}>
+                        {p.risk}
+                      </span>
+                      {p.trend === 'up' && <span className="text-rose-600 font-black text-[10px] uppercase tracking-widest">📈 {t('worsening')}</span>}
+                      {p.trend === 'down' && <span className="text-emerald-600 font-black text-[10px] uppercase tracking-widest">📉 {t('improving')}</span>}
+                      {p.trend === 'stable' && <span className="text-slate-400 font-black text-[10px] uppercase tracking-widest">➡️ {t('stable')}</span>}
+                    </div>
+                  </td>
+                  <td className="px-10 py-8">
+                    <p className="font-black text-slate-900 text-sm">{p.checkupDate || '—'}</p>
+                    {!p.checkupDate && <p className="text-[10px] font-black text-slate-400 uppercase mt-1 tracking-widest">{t('noRecentCheckup')}</p>}
+                  </td>
+                  <td className="px-10 py-8">
+                    <div className="flex gap-3">
+                      <button onClick={() => handleViewDetails(p)} className="p-4 bg-slate-900 text-white rounded-2xl shadow-xl hover:scale-110 transition-all active:scale-95">👁️</button>
+                      <button onClick={() => testPrediction(p.id)} className="p-4 bg-indigo-600 text-white rounded-2xl shadow-xl hover:scale-110 transition-all active:scale-95">🤖</button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
