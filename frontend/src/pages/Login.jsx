@@ -2,8 +2,10 @@ import React, { useState } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import GoogleLoginButton from '../components/GoogleLoginButton';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function Login() {
+  const { t, language, changeLanguage } = useLanguage();
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -85,6 +87,18 @@ export default function Login() {
       <div className="w-full max-w-md relative z-10">
         {/* Card with animations */}
         <div className="bg-white rounded-3xl shadow-2xl p-10 border border-gray-100 slide-up hover:shadow-2xl transition-all duration-300">
+          {/* Language Toggle */}
+          <div className="absolute top-6 right-6">
+            <select
+              value={language}
+              onChange={(e) => changeLanguage(e.target.value)}
+              className="px-3 py-1.5 text-sm text-gray-700 font-semibold rounded-lg border border-gray-200 hover:border-blue-300 transition-all cursor-pointer"
+            >
+              <option value="en">English</option>
+              <option value="kn">ಕನ್ನಡ</option>
+            </select>
+          </div>
+          
           {/* Animated Logo */}
           <div className="flex justify-center mb-8 relative">
             <div className="absolute inset-0 bg-gradient-to-br from-blue-500 to-indigo-500 rounded-2xl opacity-20 filter blur-xl animate-pulse"></div>
@@ -111,7 +125,7 @@ export default function Login() {
             <div className="alert-danger mb-6 slide-up flex gap-3">
               <span className="text-2xl">⚠️</span>
               <div>
-                <p className="font-semibold text-sm">Authentication Error</p>
+                <p className="font-semibold text-sm">{t('authenticationError')}</p>
                 <p className="text-sm mt-1">{error}</p>
               </div>
             </div>
@@ -122,7 +136,7 @@ export default function Login() {
             <div className="group">
               <label className="block text-sm font-semibold text-gray-800 mb-2 flex items-center gap-2">
                 <span>📧</span>
-                <span>Email Address</span>
+                <span>{t('emailAddress')}</span>
               </label>
               <input
                 type="email"
@@ -137,7 +151,7 @@ export default function Login() {
             <div className="group">
               <label className="block text-sm font-semibold text-gray-800 mb-2 flex items-center gap-2">
                 <span>🔐</span>
-                <span>Password</span>
+                <span>{t('password')}</span>
               </label>
               <div className="relative">
                 <input
@@ -166,13 +180,13 @@ export default function Login() {
                   onChange={(e) => setRememberMe(e.target.checked)}
                   className="w-4 h-4 text-blue-600 rounded accent-blue-600 cursor-pointer"
                 />
-                <span className="text-sm text-gray-700 group-hover:text-gray-900">Remember me</span>
+                <span className="text-sm text-gray-700 group-hover:text-gray-900">{t('rememberMe')}</span>
               </label>
               <a 
                 href="/forgot-password" 
                 className="text-sm text-blue-600 hover:text-blue-700 font-semibold hover:underline transition-colors"
               >
-                Forgot password?
+                {t('forgotPassword')}
               </a>
             </div>
 
@@ -182,14 +196,14 @@ export default function Login() {
               className="w-full btn-primary disabled:opacity-50 disabled:scale-100 flex items-center justify-center gap-2 group"
             >
               <span>{loading ? '⏳' : '✓'}</span>
-              <span>{loading ? 'Signing in...' : 'Sign In Securely'}</span>
+              <span>{loading ? t('signingIn') : t('signInSecurely')}</span>
             </button>
           </form>
 
           {/* Premium Divider */}
           <div className="flex items-center my-6">
             <div className="flex-1 h-px bg-gradient-to-r from-transparent via-gray-300 to-transparent"></div>
-            <span className="px-3 text-gray-600 text-sm font-semibold">OR</span>
+            <span className="px-3 text-gray-600 text-sm font-semibold">{t('or')}</span>
             <div className="flex-1 h-px bg-gradient-to-r from-transparent via-gray-300 to-transparent"></div>
           </div>
 
@@ -202,12 +216,12 @@ export default function Login() {
           {/* Sign Up Link with hover effect */}
           <div className="mt-8 text-center">
             <p className="text-gray-700 text-sm">
-              Don't have an account?{' '}
+              {t('dontHaveAccount')}{' '}
               <a 
                 href="/signup" 
                 className="text-blue-600 font-semibold hover:text-blue-700 hover:underline transition-colors smooth-transition"
               >
-                Sign up here
+                {t('signUpHere')}
               </a>
             </p>
           </div>
@@ -215,12 +229,12 @@ export default function Login() {
           {/* Security Badge */}
           <div className="mt-6 flex items-center justify-center gap-2 text-gray-500 text-xs">
             <span>🔒</span>
-            <p>Your data is encrypted and secure</p>
+            <p>{t('yourDataSecure')}</p>
           </div>
 
           {/* Footer */}
           <p className="text-center text-gray-600 text-xs mt-4">
-            By signing in, you agree to our Terms & Privacy Policy
+            {t('termsPrivacy')}
           </p>
         </div>
 
@@ -228,15 +242,15 @@ export default function Login() {
         <div className="mt-8 flex justify-center gap-6 text-center">
           <div className="text-center">
             <div className="text-2xl mb-1">🏛️</div>
-            <p className="text-xs text-white/80">Government Approved</p>
+            <p className="text-xs text-white/80">{t('governmentApproved')}</p>
           </div>
           <div className="text-center">
             <div className="text-2xl mb-1">🛡️</div>
-            <p className="text-xs text-white/80">Fully Secure</p>
+            <p className="text-xs text-white/80">{t('fullySecure')}</p>
           </div>
           <div className="text-center">
             <div className="text-2xl mb-1">✅</div>
-            <p className="text-xs text-white/80">Trusted by 50K+</p>
+            <p className="text-xs text-white/80">{t('trustedBy')}</p>
           </div>
         </div>
       </div>

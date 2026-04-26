@@ -65,9 +65,9 @@ router.post('/analyze', upload.single('file'), async (req, res) => {
       filename: fileName,
       analysis: {
         extracted_metrics: {
-          hemoglobin: parseFloat((10 + Math.random() * 3).toFixed(1)),
-          blood_pressure: `${110 + Math.floor(Math.random() * 30)}/${70 + Math.floor(Math.random() * 20)}`,
-          blood_sugar: Math.floor(85 + Math.random() * 30),
+          hemoglobin: 12.5,
+          blood_pressure: '120/80',
+          blood_sugar: 95,
           test_date: new Date().toISOString().split('T')[0]
         },
         report_type: reportType.charAt(0).toUpperCase() + reportType.slice(1) + ' Health Report',

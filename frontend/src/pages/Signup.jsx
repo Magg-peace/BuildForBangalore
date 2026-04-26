@@ -2,8 +2,10 @@ import React, { useState } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import GoogleLoginButton from '../components/GoogleLoginButton';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function Signup() {
+  const { t, language, changeLanguage } = useLanguage();
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
     name: '',
@@ -46,12 +48,12 @@ export default function Signup() {
 
     // Validation
     if (formData.password !== formData.confirmPassword) {
-      setError('Passwords do not match');
+      setError(t('passwordsDoNotMatch'));
       return;
     }
 
     if (!formData.agreeToTerms) {
-      setError('Please agree to terms and conditions');
+      setError(t('agreeToTerms'));
       return;
     }
 
@@ -72,7 +74,7 @@ export default function Signup() {
         navigate('/dashboard');
       }
     } catch (err) {
-      setError(err.response?.data?.message || 'Signup failed. Please try again.');
+      setError(err.response?.data?.message || t('signupFailed'));
     }
     setLoading(false);
   };
@@ -91,7 +93,7 @@ export default function Signup() {
         navigate('/dashboard');
       }
     } catch (err) {
-      setError('Google signup failed. Please try again.');
+      setError(t('googleLoginFailed'));
     }
     setLoading(false);
   };
@@ -116,6 +118,18 @@ export default function Signup() {
       <div className="w-full max-w-md relative z-10">
         {/* Card with animations */}
         <div className="bg-white rounded-3xl shadow-2xl p-10 border border-gray-100 slide-up hover:shadow-2xl transition-all duration-300">
+          {/* Language Toggle */}
+          <div className="absolute top-6 right-6">
+            <select
+              value={language}
+              onChange={(e) => changeLanguage(e.target.value)}
+              className="px-3 py-1.5 text-sm text-gray-700 font-semibold rounded-lg border border-gray-200 hover:border-green-300 transition-all cursor-pointer"
+            >
+              <option value="en">English</option>
+              <option value="kn">ಕನ್ನಡ</option>
+            </select>
+          </div>
+          
           {/* Animated Logo */}
           <div className="flex justify-center mb-8 relative">
             <div className="absolute inset-0 bg-gradient-to-br from-green-500 to-teal-500 rounded-2xl opacity-20 filter blur-xl animate-pulse"></div>
@@ -142,7 +156,7 @@ export default function Signup() {
             <div className="alert-danger mb-6 slide-up flex gap-3">
               <span className="text-2xl">⚠️</span>
               <div>
-                <p className="font-semibold text-sm">Signup Error</p>
+                <p className="font-semibold text-sm">{t('signupError')}</p>
                 <p className="text-sm mt-1">{error}</p>
               </div>
             </div>
@@ -154,7 +168,7 @@ export default function Signup() {
             <div className="group">
               <label className="block text-sm font-semibold text-gray-800 mb-2 flex items-center gap-2">
                 <span>👤</span>
-                <span>Full Name</span>
+                <span>{t('fullName')}</span>
               </label>
               <input
                 type="text"
@@ -171,7 +185,7 @@ export default function Signup() {
             <div className="group">
               <label className="block text-sm font-semibold text-gray-800 mb-2 flex items-center gap-2">
                 <span>📧</span>
-                <span>Email Address</span>
+                <span>{t('emailAddress')}</span>
               </label>
               <input
                 type="email"
@@ -188,7 +202,7 @@ export default function Signup() {
             <div className="group">
               <label className="block text-sm font-semibold text-gray-800 mb-2 flex items-center gap-2">
                 <span>🏷️</span>
-                <span>I Am A</span>
+                <span>{t('iAm')}</span>
               </label>
               <select
                 name="userType"
@@ -196,10 +210,10 @@ export default function Signup() {
                 onChange={handleChange}
                 className="input-professional"
               >
-                <option value="mother">👩‍🤰 Expecting Mother</option>
-                <option value="parent">👨‍👩‍👧 Parent / Guardian</option>
-                <option value="healthworker">👩‍⚕️ Health Worker (ASHA)</option>
-                <option value="doctor">👨‍⚕️ Doctor / Healthcare Provider</option>
+                <option value="mother">👩‍🤰 {t('expectingMother')}</option>
+                <option value="parent">👨‍👩‍👧 {t('parentGuardian')}</option>
+                <option value="healthworker">👩‍⚕️ {t('healthWorker')}</option>
+                <option value="doctor">👨‍⚕️ {t('doctorProvider')}</option>
               </select>
             </div>
 
@@ -207,7 +221,7 @@ export default function Signup() {
             <div className="group">
               <label className="block text-sm font-semibold text-gray-800 mb-2 flex items-center gap-2">
                 <span>📱</span>
-                <span>Phone (Optional)</span>
+                <span>{t('phoneOptional')}</span>
               </label>
               <input
                 type="tel"
@@ -223,7 +237,7 @@ export default function Signup() {
             <div className="group">
               <label className="block text-sm font-semibold text-gray-800 mb-2 flex items-center gap-2">
                 <span>🔐</span>
-                <span>Password</span>
+                <span>{t('password')}</span>
               </label>
               <input
                 type="password"
@@ -237,9 +251,9 @@ export default function Signup() {
               {formData.password && (
                 <div className="mt-3 p-3 bg-gray-50 rounded-lg border border-gray-200">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-bold text-gray-700">Password Strength</span>
+                    <span className="text-xs font-bold text-gray-700">{t('passwordStrength')}</span>
                     <span className={`text-xs font-bold px-2 py-1 rounded ${getPasswordStrengthColor()}`}>
-                      {['Weak', 'Fair', 'Good', 'Strong'][Math.min(passwordStrength, 3)]}
+                      {[t('weak'), t('fair'), t('good'), t('strong')][Math.min(passwordStrength, 3)]}
                     </span>
                   </div>
                   <div className="w-full h-2 bg-gray-300 rounded-full overflow-hidden">
@@ -254,7 +268,7 @@ export default function Signup() {
 
             {/* Confirm Password */}
             <div className="group">
-              <label className="block text-sm font-semibold text-gray-800 mb-2">Confirm Password</label>
+              <label className="block text-sm font-semibold text-gray-800 mb-2">{t('confirmPassword')}</label>
               <input
                 type="password"
                 name="confirmPassword"
@@ -277,7 +291,7 @@ export default function Signup() {
                 required
               />
               <span className="text-sm text-gray-700">
-                I agree to the <a href="#" className="text-green-600 font-bold hover:underline">Terms and Conditions</a> & <a href="#" className="text-green-600 font-bold hover:underline">Privacy Policy</a>
+                {t('agreeTermsCheckbox')}
               </span>
             </div>
 
@@ -288,14 +302,14 @@ export default function Signup() {
               className="w-full px-6 py-3 bg-gradient-to-r from-green-600 to-teal-600 text-white font-bold rounded-xl hover:shadow-lg hover:scale-105 disabled:opacity-50 disabled:scale-100 transition-all duration-300 flex items-center justify-center gap-2 group"
             >
               <span>{loading ? '⏳' : '✨'}</span>
-              <span>{loading ? 'Creating Account...' : 'Create Account'}</span>
+              <span>{loading ? t('creatingAccount') : t('createAccount')}</span>
             </button>
           </form>
 
           {/* Premium Divider */}
           <div className="flex items-center my-6">
             <div className="flex-1 h-px bg-gradient-to-r from-transparent via-gray-300 to-transparent"></div>
-            <span className="px-3 text-gray-600 text-sm font-semibold">OR</span>
+            <span className="px-3 text-gray-600 text-sm font-semibold">{t('or')}</span>
             <div className="flex-1 h-px bg-gradient-to-r from-transparent via-gray-300 to-transparent"></div>
           </div>
 
@@ -308,9 +322,9 @@ export default function Signup() {
           {/* Login Link */}
           <div className="mt-8 text-center">
             <p className="text-gray-700 text-sm">
-              Already have an account?{' '}
+              {t('alreadyHaveAccount')}{' '}
               <a href="/login" className="text-green-600 font-bold hover:text-green-700 hover:underline transition-colors">
-                Sign in here
+                {t('signUpHere')}
               </a>
             </p>
           </div>
@@ -318,12 +332,12 @@ export default function Signup() {
           {/* Security Badge */}
           <div className="mt-6 flex items-center justify-center gap-2 text-gray-500 text-xs">
             <span>🔒</span>
-            <p>Your data is encrypted and secure</p>
+            <p>{t('yourDataSecure')}</p>
           </div>
 
           {/* Footer */}
           <p className="text-center text-gray-600 text-xs mt-4">
-            By creating an account, you agree to our Terms & Privacy Policy
+            {t('termsPrivacy')}
           </p>
         </div>
 

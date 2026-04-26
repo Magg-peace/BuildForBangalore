@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function ASHAWorker() {
+  const { t } = useLanguage();
   const [selectedTab, setSelectedTab] = useState('today');
   const [visitedToday, setVisitedToday] = useState([]);
   const [filterRisk, setFilterRisk] = useState('all');
@@ -137,11 +139,11 @@ export default function ASHAWorker() {
           
           <div className="grid grid-cols-2 gap-6 mb-6">
             <div>
-              <p className="text-gray-600 text-sm">Age</p>
+              <p className="text-gray-600 text-sm">{t('age')}</p>
               <p className="font-bold text-lg text-gray-800">{patient.age} years</p>
             </div>
             <div>
-              <p className="text-gray-600 text-sm">Risk Level</p>
+              <p className="text-gray-600 text-sm">{t('riskLevel')}</p>
               <p className={`font-bold text-lg px-3 py-1 rounded w-fit ${
                 patient.riskLevel === 'HIGH' ? 'bg-red-100 text-red-800' :
                 patient.riskLevel === 'MODERATE' ? 'bg-yellow-100 text-yellow-800' :
@@ -149,29 +151,29 @@ export default function ASHAWorker() {
               }`}>{patient.riskLevel}</p>
             </div>
             <div className="col-span-2">
-              <p className="text-gray-600 text-sm">Reason for Visit</p>
+              <p className="text-gray-600 text-sm">{t('reasonForVisit')}</p>
               <p className="font-semibold text-gray-800">{patient.reason}</p>
             </div>
             <div className="col-span-2">
-              <p className="text-gray-600 text-sm">Address</p>
+              <p className="text-gray-600 text-sm">{t('address')}</p>
               <p className="font-semibold text-gray-800">{patient.address}</p>
             </div>
             <div>
-              <p className="text-gray-600 text-sm">Phone</p>
+              <p className="text-gray-600 text-sm">{t('phone')}</p>
               <p className="font-semibold text-gray-800">{patient.phone}</p>
             </div>
             <div>
-              <p className="text-gray-600 text-sm">Last Visit</p>
+              <p className="text-gray-600 text-sm">{t('lastVisit')}</p>
               <p className="font-semibold text-gray-800">{patient.lastVisit}</p>
             </div>
           </div>
 
           <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
-            <h3 className="font-bold text-blue-900 mb-2">💡 Visit Notes</h3>
+            <h3 className="font-bold text-blue-900 mb-2">💡 {t('visitNotes')}</h3>
             <p className="text-blue-800 text-sm">
-              {patient.riskLevel === 'HIGH' && '⚠️ This patient requires urgent attention. Prioritize this visit and ensure proper counseling.'}
-              {patient.riskLevel === 'MODERATE' && '📋 Standard visit. Provide routine health checkup and counseling.'}
-              {patient.riskLevel === 'LOW' && '✅ Routine follow-up visit. Provide general wellness advice.'}
+              {patient.riskLevel === 'HIGH' && `⚠️ ${t('thisPatientRequiresUrgent')}`}
+              {patient.riskLevel === 'MODERATE' && `📋 ${t('standardVisit')}`}
+              {patient.riskLevel === 'LOW' && `✅ ${t('routineFollowUp')}`}
             </p>
           </div>
 
@@ -180,13 +182,13 @@ export default function ASHAWorker() {
               href={`tel:${patient.phone}`}
               className="flex-1 px-4 py-2 bg-green-500 text-white rounded-lg font-semibold hover:bg-green-600 transition text-center"
             >
-              📞 Call Patient
+              📞 {t('callPatient')}
             </a>
             <button
               onClick={onClose}
               className="flex-1 px-4 py-2 bg-gray-400 text-white rounded-lg font-semibold hover:bg-gray-500 transition"
             >
-              Close
+              {t('close')}
             </button>
           </div>
         </div>
@@ -243,25 +245,25 @@ export default function ASHAWorker() {
         {/* Performance Metrics */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
           <div className="bg-white rounded-lg shadow-md p-6 border-l-4 border-blue-500">
-            <p className="text-gray-600 text-sm font-semibold">Patients Under Care</p>
+            <p className="text-gray-600 text-sm font-semibold">{t('patientsUnderCare')}</p>
             <p className="text-3xl font-bold text-blue-600 mt-2">{ashaWorkerData.performanceMetrics.patientsUnderCare}</p>
             <p className="text-xs text-gray-500 mt-1">👥 Total beneficiaries</p>
           </div>
 
           <div className="bg-white rounded-lg shadow-md p-6 border-l-4 border-green-500">
-            <p className="text-gray-600 text-sm font-semibold">Visited This Week</p>
+            <p className="text-gray-600 text-sm font-semibold">{t('visitedThisWeek')}</p>
             <p className="text-3xl font-bold text-green-600 mt-2">{ashaWorkerData.performanceMetrics.visitedThisWeek}</p>
             <p className="text-xs text-gray-500 mt-1">📍 Field visits completed</p>
           </div>
 
           <div className="bg-white rounded-lg shadow-md p-6 border-l-4 border-purple-500">
-            <p className="text-gray-600 text-sm font-semibold">Completion Rate</p>
+            <p className="text-gray-600 text-sm font-semibold">{t('completionRate')}</p>
             <p className="text-3xl font-bold text-purple-600 mt-2">{ashaWorkerData.performanceMetrics.completionRate}%</p>
             <p className="text-xs text-gray-500 mt-1">✅ Visit adherence</p>
           </div>
 
           <div className="bg-white rounded-lg shadow-md p-6 border-l-4 border-red-500">
-            <p className="text-gray-600 text-sm font-semibold">Critical Alerts</p>
+            <p className="text-gray-600 text-sm font-semibold">{t('criticalAlerts')}</p>
             <p className="text-3xl font-bold text-red-600 mt-2">{criticalPatients.length}</p>
             <p className="text-xs text-gray-500 mt-1">🚨 Urgent visits needed</p>
           </div>
@@ -272,7 +274,7 @@ export default function ASHAWorker() {
           <div className="bg-red-50 border-l-4 border-red-500 rounded-lg shadow-md p-6 mb-8">
             <div className="flex items-center gap-3 mb-4">
               <span className="text-3xl">🚨</span>
-              <h2 className="text-xl font-bold text-red-900">Critical Alerts - Priority Visits</h2>
+              <h2 className="text-xl font-bold text-red-900">{t('criticalAlertsPriority')}</h2>
             </div>
             <div className="space-y-3">
               {criticalPatients.map((patient) => (

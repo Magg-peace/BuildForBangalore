@@ -1,7 +1,9 @@
 import React, { useState, useMemo } from 'react';
 import axios from 'axios';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function MedicineChecker() {
+  const { t } = useLanguage();
   const [medicineName, setMedicineName] = useState('');
   const [dosage, setDosage] = useState('');
   const [trimester, setTrimester] = useState('0');
@@ -190,13 +192,13 @@ export default function MedicineChecker() {
   // Get trimester name
   const getTrimesterName = (trim) => {
     const names = {
-      '0': 'General / Not Pregnant',
-      '1': '1st Trimester (0-12 weeks)',
-      '2': '2nd Trimester (13-26 weeks)',
-      '3': '3rd Trimester (27-40 weeks)',
-      '4': 'Breastfeeding'
+      '0': t('generalNotPregnant'),
+      '1': t('firstTrimester'),
+      '2': t('secondTrimester'),
+      '3': t('thirdTrimester'),
+      '4': t('breastfeeding')
     };
-    return names[trim] || 'Unknown';
+    return names[trim] || t('unknownTrimester');
   };
 
   // Check medicine in database
@@ -227,11 +229,11 @@ export default function MedicineChecker() {
   // Get safety message
   const getSafetyMessage = (status, med, trim) => {
     const messages = {
-      SAFE: `✅ "${med}" is generally SAFE during ${getTrimesterName(trim)}`,
-      CAUTION: `⚠️ "${med}" requires CAUTION during ${getTrimesterName(trim)}`,
-      CONSULT_DOCTOR: `❌ "${med}" may be UNSAFE during ${getTrimesterName(trim)} - consult doctor`
+      SAFE: `✅ "${med}" ${t('generallyDuring')} ${getTrimesterName(trim)}`,
+      CAUTION: `⚠️ "${med}" ${t('requiresCautionDuring')} ${getTrimesterName(trim)}`,
+      CONSULT_DOCTOR: `❌ "${med}" ${t('mayBeUnsafeDuring')} ${getTrimesterName(trim)}`
     };
-    return messages[status] || 'Unable to determine safety';
+    return messages[status] || t('unableToDetermineSafety');
   };
 
   // Get safety color
@@ -269,7 +271,7 @@ export default function MedicineChecker() {
     e.preventDefault();
     
     if (!medicineName.trim()) {
-      setError('Please enter medicine name');
+      setError(t('pleaseEnterMedicineName'));
       return;
     }
 
@@ -294,7 +296,7 @@ export default function MedicineChecker() {
       });
       setResult(response.data);
     } catch (err) {
-      setError(`"${medicineName}" not found in database. Please consult your doctor or try AI service.`);
+      setError(`${medicineName} ${t('medicineNotFoundMsg')}`);
     }
     setLoading(false);
   };
@@ -326,8 +328,8 @@ export default function MedicineChecker() {
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-800 mb-2">💊 Medicine Safety Checker</h1>
-        <p className="text-gray-600">Check medicine safety during pregnancy, breastfeeding, or for general use</p>
+        <h1 className="text-3xl font-bold text-gray-800 mb-2">💊 {t('medicineSafetyChecker')}</h1>
+        <p className="text-gray-600">{t('medicineCheckerSubtitle')}</p>
       </div>
 
       {/* Tabs */}
@@ -336,13 +338,13 @@ export default function MedicineChecker() {
           onClick={() => setActiveTab('search')}
           className={`px-6 py-3 font-semibold transition ${activeTab === 'search' ? 'border-b-2 border-blue-500 text-blue-600' : 'text-gray-600'}`}
         >
-          Search Medicine
+          {t('searchMedicineTab')}
         </button>
         <button
           onClick={() => setActiveTab('categories')}
           className={`px-6 py-3 font-semibold transition ${activeTab === 'categories' ? 'border-b-2 border-blue-500 text-blue-600' : 'text-gray-600'}`}
         >
-          Browse Categories
+          {t('browseCategoriesTab')}
         </button>
       </div>
 
@@ -353,12 +355,12 @@ export default function MedicineChecker() {
           <div className="bg-white rounded-lg shadow-md p-8 mb-8">
             <form onSubmit={handleSubmit}>
               <div className="mb-4 relative">
-                <label className="block text-sm font-semibold text-gray-800 mb-2">Medicine Name *</label>
+                <label className="block text-sm font-semibold text-gray-800 mb-2">{t('medicineName')} *</label>
                 <input
                   type="text"
                   value={medicineName}
                   onChange={(e) => setMedicineName(e.target.value)}
-                  placeholder="Type medicine name (e.g., Paracetamol, Ibuprofen)"
+                  placeholder={t('typeMedicineName')}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
                 {suggestions.length > 0 && medicineName && (
@@ -382,38 +384,38 @@ export default function MedicineChecker() {
 
               <div className="grid grid-cols-2 gap-4 mb-4">
                 <div>
-                  <label className="block text-sm font-semibold text-gray-800 mb-2">Dosage (Optional)</label>
+                  <label className="block text-sm font-semibold text-gray-800 mb-2">{t('dosageLabel')} ({t('phoneOptional')})</label>
                   <input
                     type="text"
                     value={dosage}
                     onChange={(e) => setDosage(e.target.value)}
-                    placeholder="e.g., 500mg twice daily"
+                    placeholder={t('dosageExample')}
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-gray-800 mb-2">Health Status *</label>
+                  <label className="block text-sm font-semibold text-gray-800 mb-2">{t('healthStatusLabel')} *</label>
                   <select
                     value={trimester}
                     onChange={(e) => setTrimester(e.target.value)}
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                   >
-                    <option value="0">Not Pregnant / General</option>
-                    <option value="1">1st Trimester (0-12 weeks)</option>
-                    <option value="2">2nd Trimester (13-26 weeks)</option>
-                    <option value="3">3rd Trimester (27-40 weeks)</option>
-                    <option value="4">Breastfeeding</option>
+                    <option value="0">{t('notPregnantGeneral')}</option>
+                    <option value="1">{t('firstTrimester')}</option>
+                    <option value="2">{t('secondTrimester')}</option>
+                    <option value="3">{t('thirdTrimester')}</option>
+                    <option value="4">{t('breastfeedingLabel')}</option>
                   </select>
                 </div>
               </div>
 
               <div className="mb-6">
-                <label className="block text-sm font-semibold text-gray-800 mb-2">Allergies (Optional)</label>
+                <label className="block text-sm font-semibold text-gray-800 mb-2">{t('allergiesLabel')} ({t('phoneOptional')})</label>
                 <input
                   type="text"
                   value={allergies}
                   onChange={(e) => setAllergies(e.target.value)}
-                  placeholder="Separate multiple allergies with commas"
+                  placeholder={t('separateAllergies')}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
@@ -429,7 +431,7 @@ export default function MedicineChecker() {
                 disabled={loading}
                 className="w-full px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 disabled:opacity-50 font-semibold transition"
               >
-                {loading ? 'Checking...' : 'Check Safety'}
+                {loading ? t('checking') : t('checkSafety')}
               </button>
             </form>
           </div>

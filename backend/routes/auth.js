@@ -514,7 +514,7 @@ const verifyToken = (req, res, next) => {
 // Update User Profile
 router.put('/profile', verifyToken, async (req, res) => {
   try {
-    const { name, email, phone, user_type } = req.body;
+    const { name, email, phone, user_type, userType } = req.body;
     const userId = req.userId;
 
     if (!name || !email) {
@@ -541,9 +541,11 @@ router.put('/profile', verifyToken, async (req, res) => {
     }
 
     // Update user profile
+    // Frontend sends 'userType' but we can also accept 'user_type'
+    const finalUserType = req.body.userType || user_type || 'mother';
     await connection.execute(
       'UPDATE users SET name = ?, email = ?, phone = ?, user_type = ? WHERE id = ?',
-      [name, email, phone || null, user_type || 'mother', userId]
+      [name, email, phone || null, finalUserType, userId]
     );
 
     // Get updated user
@@ -564,7 +566,7 @@ router.put('/profile', verifyToken, async (req, res) => {
         name: user.name,
         email: user.email,
         phone: user.phone || '',
-        user_type: user.user_type,
+        userType: user.user_type, // Fixed to camelCase
         created_at: user.created_at
       }
     });

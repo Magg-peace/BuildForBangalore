@@ -1,39 +1,41 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function LandingPage() {
+  const { t, language, changeLanguage } = useLanguage();
   const navigate = useNavigate();
 
   const features = [
     {
       icon: '🏥',
-      title: 'Smart Hospital Finder',
-      description: 'Locate maternity hospitals near you with real-time distance tracking and specialized services'
+      title: t('smartHospitalFinder'),
+      description: t('smartHospitalFinderDesc')
     },
     {
       icon: '🤖',
-      title: 'AI Health Chatbot',
-      description: 'Get instant answers to health questions powered by Google Gemini AI'
+      title: t('aiHealthChatbot'),
+      description: t('aiHealthChatbotDesc')
     },
     {
       icon: '💊',
-      title: 'Medicine Safety',
-      description: 'Check medicine safety with AI-powered interaction warnings for pregnancy'
+      title: t('medicineSafety'),
+      description: t('medicineSafetyDesc')
     },
     {
       icon: '📊',
-      title: 'Report Analysis',
-      description: 'Upload health reports and get AI-powered predictions and recommendations'
+      title: t('reportAnalysis'),
+      description: t('reportAnalysisDesc')
     },
     {
       icon: '💰',
-      title: 'Government Schemes',
-      description: 'Discover and apply for maternal welfare schemes with eligibility checker'
+      title: t('governmentSchemes'),
+      description: t('governmentSchemesDesc')
     },
     {
       icon: '👩‍⚕️',
-      title: 'ASHA Worker Support',
-      description: 'Dedicated tools for community health workers with visit tracking'
+      title: t('ashaWorkerSupport'),
+      description: t('ashaWorkerSupportDesc')
     }
   ];
 
@@ -86,18 +88,28 @@ export default function LandingPage() {
             </span>
           </div>
           
-          <div className="flex space-x-3">
+          <div className="flex space-x-3 items-center">
+            {/* Language Toggle */}
+            <select
+              value={language}
+              onChange={(e) => changeLanguage(e.target.value)}
+              className="px-3 py-2 text-gray-700 font-semibold rounded-lg border border-gray-200 hover:border-blue-300 transition-all cursor-pointer"
+            >
+              <option value="en">English</option>
+              <option value="kn">ಕನ್ನಡ</option>
+            </select>
+
             <button
               onClick={() => navigate('/login')}
               className="px-6 py-2.5 text-blue-600 font-semibold hover:bg-blue-50 rounded-lg transition-all duration-200 border border-transparent hover:border-blue-200 smooth-transition"
             >
-              Sign In
+              {t('signIn')}
             </button>
             <button
               onClick={() => navigate('/signup')}
               className="px-6 py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-blue-200 hover:scale-105 transition-all duration-200 flex items-center space-x-2 smooth-transition"
             >
-              <span>Get Started</span>
+              <span>{t('startFreeToday')}</span>
               <span className="text-lg">→</span>
             </button>
           </div>
@@ -115,12 +127,10 @@ export default function LandingPage() {
                   <span className="text-2xl">🇮🇳</span>
                 </div>
                 <h1 className="text-6xl md:text-7xl font-bold text-gray-900 leading-tight mb-6">
-                  Your <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">
-                    Smart Healthcare
-                  </span><br /> Companion
+                  {t('yourSmartHealthcareCompanion')}
                 </h1>
                 <p className="text-xl text-gray-600 leading-relaxed max-w-lg">
-                  🏛️ Government-approved AI-powered maternal and child health care. Get expert advice, find hospitals, check medicines, and access welfare schemes—all in one secure platform.
+                  🏛️ {t('governmentApprovedAI')}
                 </p>
               </div>
 
@@ -129,14 +139,14 @@ export default function LandingPage() {
                   onClick={() => navigate('/signup')}
                   className="btn-primary text-lg hover:scale-105 flex items-center justify-center space-x-2"
                 >
-                  <span>✨ Start Free Trial</span>
+                  <span>✨ {t('startFreeTrial')}</span>
                   <span>→</span>
                 </button>
                 <button
                   onClick={() => navigate('/login')}
                   className="btn-secondary text-lg hover:scale-105"
                 >
-                  Sign In
+                  {t('signIn')}
                 </button>
               </div>
 
@@ -148,8 +158,8 @@ export default function LandingPage() {
                   <div className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-400 to-violet-400 flex items-center justify-center text-white font-bold border-3 border-white bounce-in" style={{animationDelay: '0.2s'}}>👨</div>
                 </div>
                 <div>
-                  <p className="font-bold text-gray-900">50,000+ Users Trust Us</p>
-                  <p className="text-sm text-gray-600">Mothers, doctors & health workers</p>
+                  <p className="font-bold text-gray-900">{t('trustUsersCount')}</p>
+                  <p className="text-sm text-gray-600">{t('mothersAndWorkers')}</p>
                 </div>
               </div>
             </div>
@@ -159,8 +169,8 @@ export default function LandingPage() {
               <div className="absolute inset-0 bg-gradient-to-r from-blue-400 to-indigo-400 rounded-3xl opacity-30 blur-3xl float"></div>
               <div className="relative bg-gradient-to-br from-blue-100 to-indigo-100 rounded-3xl p-16 flex flex-col items-center justify-center min-h-96 shadow-2xl border border-white/50">
                 <div className="text-8xl mb-4 float-faster">🏥</div>
-                <h3 className="text-3xl font-bold text-gray-900 text-center">Healthcare Evolved</h3>
-                <p className="text-gray-700 mt-3 text-center">Smart solutions for maternal & child health</p>
+                <h3 className="text-3xl font-bold text-gray-900 text-center">{t('healthcareEvolved')}</h3>
+                <p className="text-gray-700 mt-3 text-center">{t('smartSolutionsDesc')}</p>
                 <div className="mt-8 flex gap-4 text-2xl opacity-70">
                   <span className="float" style={{animationDelay: '0s'}}>💊</span>
                   <span className="float" style={{animationDelay: '0.2s'}}>🩺</span>
@@ -202,7 +212,7 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16 slide-up">
             <h2 className="text-5xl md:text-6xl font-bold text-gray-900 mb-4">
-              Everything You Need
+              {t('everythingYouNeed')}
             </h2>
             <div className="flex justify-center gap-2 mb-4">
               <span className="text-2xl float" style={{animationDelay: '0s'}}>🔍</span>
@@ -240,7 +250,7 @@ export default function LandingPage() {
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <div className="slide-in-left">
               <h2 className="text-5xl font-bold text-gray-900 mb-8">
-                Why Choose <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">MediNest?</span>
+                {t('whyChooseMediNest').split(' ')[0]} <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">{t('whyChooseMediNest').split(' ').slice(1).join(' ')}</span>
               </h2>
               <div className="space-y-6">
                 {[

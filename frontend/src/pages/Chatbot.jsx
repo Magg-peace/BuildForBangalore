@@ -1,9 +1,11 @@
 import React, { useState, useRef, useEffect } from 'react';
 import axios from 'axios';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function Chatbot() {
+  const { t, language } = useLanguage();
   const [messages, setMessages] = useState([
-    { id: 1, text: 'Hi! 👋 I\'m MediNest AI Assistant. I can help answer questions about pregnancy, child health, nutrition, and general wellness. What would you like to know?', sender: 'bot', timestamp: new Date() }
+    { id: 1, text: `${t('hi')} 👋 ${t('assistantGreeting')}`, sender: 'bot', timestamp: new Date() }
   ]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
@@ -239,8 +241,8 @@ export default function Chatbot() {
     <div className="max-w-3xl mx-auto px-4 py-8 h-screen flex flex-col">
       {/* Header */}
       <div className="mb-4">
-        <h1 className="text-3xl font-bold text-gray-800 mb-2">🤖 Health Assistant</h1>
-        <p className="text-gray-600">Ask questions about pregnancy, nutrition, child health, and wellness</p>
+        <h1 className="text-3xl font-bold text-gray-800 mb-2">🤖 {t('healthAssistant')}</h1>
+        <p className="text-gray-600">{t('chatbotSubtitle')}</p>
       </div>
 
       {/* Category Filter (if not just starting) */}
@@ -269,49 +271,49 @@ export default function Chatbot() {
             onClick={() => handleQuestionClick('What should I eat during pregnancy?')}
             className="bg-gradient-to-br from-green-400 to-green-600 text-white font-semibold py-3 px-3 rounded-lg hover:shadow-lg transition transform hover:scale-105 text-center"
           >
-            🥗 Pregnancy Diet
+            🥗 {t('pregnancyDiet')}
           </button>
           <button
             onClick={() => handleQuestionClick('Is this medicine safe during pregnancy?')}
             className="bg-gradient-to-br from-blue-400 to-blue-600 text-white font-semibold py-3 px-3 rounded-lg hover:shadow-lg transition transform hover:scale-105 text-center"
           >
-            💊 Safe Medicines
+            💊 {t('safeMedicines')}
           </button>
           <button
             onClick={() => handleQuestionClick('What are the emergency signs during pregnancy?')}
             className="bg-gradient-to-br from-red-400 to-red-600 text-white font-semibold py-3 px-3 rounded-lg hover:shadow-lg transition transform hover:scale-105 text-center"
           >
-            🚨 Emergency Signs
+            🚨 {t('emergencySigns')}
           </button>
           <button
             onClick={() => handleQuestionClick('How much exercise is safe during pregnancy?')}
             className="bg-gradient-to-br from-purple-400 to-purple-600 text-white font-semibold py-3 px-3 rounded-lg hover:shadow-lg transition transform hover:scale-105 text-center"
           >
-            🏃 Safe Exercise
+            🏃 {t('safeExercise')}
           </button>
           <button
             onClick={() => handleQuestionClick('How do I manage morning sickness?')}
             className="bg-gradient-to-br from-yellow-400 to-yellow-600 text-white font-semibold py-3 px-3 rounded-lg hover:shadow-lg transition transform hover:scale-105 text-center"
           >
-            🤢 Morning Sickness
+            🤢 {t('morningSickness')}
           </button>
           <button
             onClick={() => handleQuestionClick('What is postpartum depression?')}
             className="bg-gradient-to-br from-pink-400 to-pink-600 text-white font-semibold py-3 px-3 rounded-lg hover:shadow-lg transition transform hover:scale-105 text-center"
           >
-            💕 Mental Health
+            💕 {t('mentalHealthLabel')}
           </button>
           <button
             onClick={() => handleQuestionClick('How do I care for my newborn baby?')}
             className="bg-gradient-to-br from-cyan-400 to-cyan-600 text-white font-semibold py-3 px-3 rounded-lg hover:shadow-lg transition transform hover:scale-105 text-center"
           >
-            👶 Baby Care
+            👶 {t('babyCare')}
           </button>
           <button
             onClick={() => handleQuestionClick('What immunizations does my baby need?')}
             className="bg-gradient-to-br from-indigo-400 to-indigo-600 text-white font-semibold py-3 px-3 rounded-lg hover:shadow-lg transition transform hover:scale-105 text-center"
           >
-            💉 Vaccines
+            💉 {t('vaccines')}
           </button>
         </div>
       )}
@@ -375,7 +377,7 @@ export default function Chatbot() {
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Ask a health question..."
+          placeholder={t('askHealthQuestion')}
           className="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
           disabled={loading}
         />
@@ -384,13 +386,13 @@ export default function Chatbot() {
           disabled={loading || !input.trim()}
           className="px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 disabled:opacity-50 transition font-semibold"
         >
-          {loading ? '...' : 'Send'}
+          {loading ? '...' : t('send')}
         </button>
       </form>
 
       {/* Footer Note */}
       <p className="text-xs text-gray-500 mt-3 text-center">
-        💬 Disclaimer: This chatbot provides general information. Always consult healthcare professionals for medical advice.
+        💬 {t('chatbotDisclaimer')}
       </p>
     </div>
   );

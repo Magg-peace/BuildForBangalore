@@ -1,8 +1,11 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import axios from 'axios';
+import { useLanguage } from '../i18n/LanguageContext';
+
+import { useNavigate } from 'react-router-dom';
 
 // Simple Chart Component (no external library)
-const SimpleChart = ({ data }) => {
+const SimpleChart = ({ data, t }) => {
   const total = data.reduce((sum, item) => sum + item.value, 0);
   const colors = ['#ef4444', '#f59e0b', '#10b981'];
   
@@ -24,14 +27,14 @@ const SimpleChart = ({ data }) => {
 };
 
 // Alert Panel Component
-const AlertPanel = ({ alerts }) => {
+const AlertPanel = ({ alerts, t }) => {
   if (alerts.length === 0) return null;
   
   return (
     <div className="bg-gradient-to-r from-red-50 to-pink-50 border-l-4 border-red-500 rounded-2xl shadow-lg p-6 mb-8 slide-up hover:shadow-xl transition-all duration-300 glow-red">
       <div className="flex items-center gap-3 mb-4">
         <div className="text-3xl float-faster">🚨</div>
-        <h3 className="text-xl font-bold text-red-900">{alerts.length} Critical Alert{alerts.length !== 1 ? 's' : ''} Today</h3>
+        <h3 className="text-xl font-bold text-red-900">{alerts.length} {t('criticalAlertsToday')}</h3>
       </div>
       <ul className="space-y-3">
         {alerts.map((alert, i) => (
@@ -46,7 +49,7 @@ const AlertPanel = ({ alerts }) => {
 };
 
 // Patient Details Drawer Component
-const PatientDetailsDrawer = ({ patient, isOpen, onClose, aiExplanation }) => {
+const PatientDetailsDrawer = ({ patient, isOpen, onClose, aiExplanation, t }) => {
   if (!isOpen || !patient) return null;
 
   return (
@@ -59,7 +62,7 @@ const PatientDetailsDrawer = ({ patient, isOpen, onClose, aiExplanation }) => {
         <div className="sticky top-0 bg-gradient-to-r from-blue-600 to-indigo-600 text-white border-b-4 border-blue-700 p-6 flex justify-between items-center shadow-lg">
           <h2 className="text-2xl font-bold flex items-center gap-2">
             <span className="text-3xl float-faster">👤</span>
-            Patient Details
+{t('patientDetails')}
           </h2>
           <button onClick={onClose} className="text-3xl hover:scale-125 hover:rotate-90 transition-all">✕</button>
         </div>
@@ -68,19 +71,19 @@ const PatientDetailsDrawer = ({ patient, isOpen, onClose, aiExplanation }) => {
           {/* Basic Info */}
           <div className="professional-card p-4 border-l-4 border-blue-500">
             <h3 className="font-bold text-gray-900 mb-4 flex items-center gap-2 text-lg">
-              <span>👤</span> Personal Information
+              <span>👤</span> {t('personalInformation')}
             </h3>
             <div className="space-y-3 text-gray-700">
               <div className="flex justify-between items-center p-2 hover:bg-gray-50 rounded transition">
-                <span className="font-semibold">Name:</span>
+                <span className="font-semibold">{t('name')}:</span>
                 <span>{patient.name}</span>
               </div>
               <div className="flex justify-between items-center p-2 hover:bg-gray-50 rounded transition">
-                <span className="font-semibold">Age:</span>
+                <span className="font-semibold">{t('age')}:</span>
                 <span>{patient.age} years</span>
               </div>
               <div className="flex justify-between items-center p-2 hover:bg-gray-50 rounded transition">
-                <span className="font-semibold">ID:</span>
+                <span className="font-semibold">{t('id')}:</span>
                 <span className="font-mono text-blue-600">PAT-{String(patient.id).padStart(4, '0')}</span>
               </div>
             </div>
@@ -89,15 +92,15 @@ const PatientDetailsDrawer = ({ patient, isOpen, onClose, aiExplanation }) => {
           {/* Health Metrics */}
           <div className="professional-card p-4 border-l-4 border-green-500">
             <h3 className="font-bold text-gray-900 mb-4 flex items-center gap-2 text-lg">
-              <span>📊</span> Health Metrics
+              <span>📊</span> {t('healthMetrics')}
             </h3>
             <div className="space-y-3 text-gray-700">
               <div className="flex justify-between items-center p-2 hover:bg-gray-50 rounded transition">
-                <span className="font-semibold">Hemoglobin:</span>
+                <span className="font-semibold">{t('hemoglobin')}:</span>
                 <span className="text-red-600 font-bold">{patient.hemoglobin} g/dL</span>
               </div>
               <div className="flex justify-between items-center p-2 hover:bg-gray-50 rounded transition">
-                <span className="font-semibold">Blood Pressure:</span>
+                <span className="font-semibold">{t('bloodPressure')}:</span>
                 <span className="font-mono">{patient.bp} mmHg</span>
               </div>
               <div className="p-3 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border-2 border-blue-200">
@@ -157,6 +160,16 @@ const PatientDetailsDrawer = ({ patient, isOpen, onClose, aiExplanation }) => {
 };
 
 export default function Dashboard() {
+  const { t } = useLanguage();
+  const navigate = useNavigate();
+  
+  // Get current user role
+  const userData = localStorage.getItem('user');
+  const currentUser = userData ? JSON.parse(userData) : null;
+  const isDoctor = currentUser?.userType === 'doctor' || currentUser?.user_type === 'doctor';
+  const isAsha = currentUser?.userType === 'healthworker' || currentUser?.user_type === 'healthworker';
+  const isMother = currentUser?.userType === 'mother' || currentUser?.user_type === 'parent' || !isDoctor && !isAsha;
+
   const [patients, setPatients] = useState([
     { 
       id: 1, 
@@ -316,6 +329,56 @@ export default function Dashboard() {
     setLoading(false);
   };
 
+  // If user is a mother, show the Mother Dashboard
+  if (isMother) {
+    return (
+      <div className="max-w-7xl mx-auto px-4 py-8 bg-gradient-to-br from-pink-50 via-purple-50 to-pink-100 min-h-screen font-sans">
+        <h1 className="text-4xl font-extrabold text-pink-700 text-center mb-8 drop-shadow-sm">{t('expectingMother') || 'Mother Dashboard'}</h1>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {[
+            { path: '/health-timeline', icon: '📅', title: t('healthTimeline') || 'Health Timeline', desc: 'Track your pregnancy milestones & reports' },
+            { path: '/report-analyzer', icon: '📊', title: t('reportAnalysis') || 'Report Analyzer', desc: 'AI-driven analysis of your medical records' },
+            { path: '/medicine-checker', icon: '💊', title: t('medicineSafety') || 'Medicine Safety', desc: 'Check if your medicines are safe during pregnancy' },
+            { path: '/schemes', icon: '🏛️', title: t('governmentSchemes') || 'Govt Schemes', desc: 'Benefits & schemes available for you' },
+            { path: '/hospitals', icon: '🏥', title: t('smartHospitalFinder') || 'Find Hospitals', desc: 'Locate maternity hospitals near you' },
+            { path: '/chatbot', icon: '🤖', title: t('aiHealthChatbot') || 'AI Chatbot', desc: '24/7 instant health tips' }
+          ].map((item, idx) => (
+            <div 
+              key={idx} 
+              onClick={() => navigate(item.path)} 
+              className="bg-white rounded-3xl p-8 shadow-xl cursor-pointer hover:scale-105 hover:shadow-2xl transition hover:bg-pink-50"
+            >
+              <div className="text-6xl mb-4 text-center">{item.icon}</div>
+              <h2 className="text-2xl font-bold text-gray-800 text-center mb-2">{item.title}</h2>
+              <p className="text-gray-500 text-center">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  // If user is ASHA worker, show the tracker or redirect to /asha-worker
+  if (isAsha) {
+    return (
+      <div className="max-w-7xl mx-auto px-4 py-8 bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50 min-h-screen text-center">
+        <h1 className="text-4xl font-extrabold text-green-700 mb-8">{t('ashaWorkerSupport') || 'ASHA Worker Portal'}</h1>
+        <p className="text-gray-600 mb-8 max-w-2xl mx-auto text-lg">Manage your community's health, track expecting mothers, and ensure they receive proper care.</p>
+        
+        <div className="flex flex-wrap justify-center gap-6">
+          <button onClick={() => navigate('/asha-worker')} className="bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-8 rounded-full shadow-lg transition-transform hover:scale-105 text-xl flex items-center gap-3">
+             📋 Open Patient Tracker
+          </button>
+          <button onClick={() => navigate('/schemes')} className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 px-8 rounded-full shadow-lg transition-transform hover:scale-105 text-xl flex items-center gap-3">
+             🏛️ Check Govt Schemes
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // End of Mother/Asha code, fallback to Doctor Dashboard for doctors.
   return (
     <div className="max-w-7xl mx-auto px-4 py-8 bg-gradient-to-br from-white via-blue-50 to-indigo-50 min-h-screen">
       {/* Animated Background Elements */}
@@ -337,7 +400,7 @@ export default function Dashboard() {
       </div>
 
       {/* Critical Alerts Panel */}
-      <AlertPanel alerts={criticalAlerts} />
+      <AlertPanel alerts={criticalAlerts} t={t} />
 
       {/* Stats Cards - Staggered Animation */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12 stagger-children">
@@ -399,7 +462,7 @@ export default function Dashboard() {
           <h2 className="text-3xl font-bold text-gray-800">Risk Distribution</h2>
         </div>
         <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-8">
-          <SimpleChart data={riskDistribution} />
+          <SimpleChart data={riskDistribution} t={t} />
         </div>
       </div>
 
@@ -530,6 +593,7 @@ export default function Dashboard() {
         isOpen={showDetailsDrawer}
         onClose={() => setShowDetailsDrawer(false)}
         aiExplanation={selectedPatient ? getAIExplanation(selectedPatient) : []}
+        t={t}
       />
     </div>
   );

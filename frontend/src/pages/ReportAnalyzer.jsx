@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import axios from 'axios';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function ReportAnalyzer() {
+  const { t } = useLanguage();
   const [file, setFile] = useState(null);
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
@@ -278,8 +280,8 @@ export default function ReportAnalyzer() {
     <div className="max-w-5xl mx-auto px-4 py-8">
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-800 mb-2">📊 Medical Report Analyzer</h1>
-        <p className="text-gray-600">Upload health reports to get AI-powered analysis and recommendations</p>
+        <h1 className="text-3xl font-bold text-gray-800 mb-2">📊 {t('medicalReportAnalyzer')}</h1>
+        <p className="text-gray-600">{t('reportAnalyzerSubtitle')}</p>
       </div>
 
       {/* Two Column Layout */}
@@ -287,7 +289,7 @@ export default function ReportAnalyzer() {
         {/* Upload Section - Left Column */}
         <div className="lg:col-span-1">
           <div className="bg-white rounded-lg shadow-md p-6 sticky top-20">
-            <h3 className="text-lg font-bold text-gray-800 mb-4">Upload Report</h3>
+            <h3 className="text-lg font-bold text-gray-800 mb-4">{t('clickToUpload')}</h3>
             
             <form onSubmit={handleUpload} className="space-y-4">
               <div className="border-2 border-dashed border-blue-300 rounded-lg p-6 text-center hover:border-blue-500 transition cursor-pointer">
@@ -301,9 +303,9 @@ export default function ReportAnalyzer() {
                 <label htmlFor="file-input" className="cursor-pointer block">
                   <div className="text-3xl mb-2">📄</div>
                   <p className="text-sm font-semibold text-gray-800 mb-1">
-                    {file ? file.name : 'Click to upload'}
+                    {file ? file.name : t('clickToUpload')}
                   </p>
-                  <p className="text-xs text-gray-600">PDF, PNG, JPG</p>
+                  <p className="text-xs text-gray-600">{t('pdfPngJpg')}</p>
                 </label>
               </div>
 
@@ -318,33 +320,33 @@ export default function ReportAnalyzer() {
                 disabled={loading || !file}
                 className="w-full px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 disabled:opacity-50 font-semibold transition text-sm"
               >
-                {loading ? 'Analyzing...' : 'Analyze'}
+                {loading ? t('analyzing') : t('analyze')}
               </button>
 
               {/* Sample Reports Section */}
               <div className="border-t pt-4">
-                <p className="text-xs font-semibold text-gray-800 mb-3">Try Sample Data:</p>
+                <p className="text-xs font-semibold text-gray-800 mb-3">{t('uploadOrTrySample')}:</p>
                 <div className="space-y-2">
                   <button
                     type="button"
                     onClick={() => showTestData('pregnancy')}
                     className="w-full px-3 py-2 bg-pink-400 text-white rounded-lg hover:bg-pink-500 font-semibold transition text-xs"
                   >
-                    👶 Pregnancy Report
+                    👶 {t('pregnancyReportSample')}
                   </button>
                   <button
                     type="button"
                     onClick={() => showTestData('child')}
                     className="w-full px-3 py-2 bg-yellow-400 text-white rounded-lg hover:bg-yellow-500 font-semibold transition text-xs"
                   >
-                    👧 Child Health Report
+                    👧 {t('childHealthReportSample')}
                   </button>
                   <button
                     type="button"
                     onClick={() => showTestData('general')}
                     className="w-full px-3 py-2 bg-green-400 text-white rounded-lg hover:bg-green-500 font-semibold transition text-xs"
                   >
-                    👤 General Health Report
+                    👤 {t('generalHealthReportSample')}
                   </button>
                 </div>
               </div>
@@ -353,7 +355,7 @@ export default function ReportAnalyzer() {
             {/* Report History */}
             {reportHistory.length > 0 && (
               <div className="mt-6 pt-6 border-t">
-                <p className="text-sm font-semibold text-gray-800 mb-3">Recent Reports</p>
+                <p className="text-sm font-semibold text-gray-800 mb-3">{t('recentReports')}</p>
                 <div className="space-y-2">
                   {reportHistory.slice(-3).map((report, i) => (
                     <button
@@ -379,11 +381,11 @@ export default function ReportAnalyzer() {
                 <div className="flex items-start gap-4">
                   <div className="text-3xl">🧠</div>
                   <div className="flex-1">
-                    <h3 className="text-lg font-bold mb-2">AI Insight Summary</h3>
+                    <h3 className="text-lg font-bold mb-2">{t('aiInsightSummary')}</h3>
                     <p className="text-blue-100 text-sm leading-relaxed">
-                      {result.risk_level === 'low' && `Your health metrics show excellent results overall. Continue current healthy lifestyle habits and maintain regular check-ups.`}
-                      {result.risk_level === 'moderate' && `Some metrics require attention. Follow the recommendations carefully and schedule a follow-up appointment with your healthcare provider.`}
-                      {result.risk_level === 'high' && `Your report shows concerning findings. Please consult your healthcare provider immediately for proper diagnosis and treatment planning.`}
+                      {result.risk_level === 'low' && `${t('excellentResults')}. ${t('importantHealthcareTips')}.`}
+                      {result.risk_level === 'moderate' && `${t('attentionNeeded')}. ${t('importantHealthcareTips')}.`}
+                      {result.risk_level === 'high' && `${t('concerningFindings')}. ${t('importantHealthcareTips')}.`}
                     </p>
                   </div>
                 </div>
@@ -394,7 +396,7 @@ export default function ReportAnalyzer() {
                 <h2 className="text-2xl font-bold text-gray-800 mb-2">{result.overview}</h2>
                 <div className={`p-4 rounded-lg border-2 flex items-center justify-between ${getRiskColor(result.risk_level)}`}>
                   <div>
-                    <p className="font-semibold text-sm">Overall Risk Level</p>
+                    <p className="font-semibold text-sm">{t('overallRiskLevel')}</p>
                     <p className="text-lg font-bold uppercase">{result.risk_level}</p>
                   </div>
                   <div className="text-4xl">
@@ -408,7 +410,7 @@ export default function ReportAnalyzer() {
               {/* Key Findings */}
               {Array.isArray(result.analysis) && (
                 <div className="bg-white rounded-lg shadow-md p-6">
-                  <h3 className="text-lg font-bold text-gray-800 mb-4">🔍 Key Findings</h3>
+                  <h3 className="text-lg font-bold text-gray-800 mb-4">🔍 {t('keyFindings')}</h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     {result.analysis.slice(0, 4).map((item, i) => (
                       <div key={i} className={`p-4 rounded-lg border-l-4 ${
@@ -440,7 +442,7 @@ export default function ReportAnalyzer() {
 
               {/* Metrics Analysis */}
               <div className="bg-white rounded-lg shadow-md p-6">
-                <h3 className="text-lg font-bold text-gray-800 mb-4">📊 Detailed Metrics</h3>
+                <h3 className="text-lg font-bold text-gray-800 mb-4">📊 {t('detailedMetrics')}</h3>
                 <div className="space-y-3">
                   {Array.isArray(result.analysis) && result.analysis.map((item, i) => (
                     <div key={i} className="border rounded-lg p-4 hover:shadow-md transition">

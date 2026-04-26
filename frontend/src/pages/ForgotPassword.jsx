@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function ForgotPassword() {
+  const { t, language, changeLanguage } = useLanguage();
   const navigate = useNavigate();
   const [step, setStep] = useState(1); // 1: email, 2: otp, 3: reset password
   const [email, setEmail] = useState('');
@@ -27,7 +29,7 @@ export default function ForgotPassword() {
       });
 
       if (response.data.success) {
-        setSuccess('OTP sent to your email');
+        setSuccess(t('otpSentSuccess'));
         setStep(2);
         setTimer(300); // 5 minutes
         
@@ -43,7 +45,7 @@ export default function ForgotPassword() {
         }, 1000);
       }
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to send OTP');
+      setError(err.response?.data?.message || t('failedToSendOTP'));
     }
     setLoading(false);
   };
@@ -61,11 +63,11 @@ export default function ForgotPassword() {
       });
 
       if (response.data.success) {
-        setSuccess('OTP verified successfully');
+        setSuccess(t('otpVerifiedSuccess'));
         setStep(3);
       }
     } catch (err) {
-      setError(err.response?.data?.message || 'Invalid OTP');
+      setError(err.response?.data?.message || t('invalidOTP'));
     }
     setLoading(false);
   };
@@ -76,7 +78,7 @@ export default function ForgotPassword() {
     setError('');
 
     if (newPassword !== confirmPassword) {
-      setError('Passwords do not match');
+      setError(t('passwordsDoNotMatch'));
       return;
     }
 
@@ -90,11 +92,11 @@ export default function ForgotPassword() {
       });
 
       if (response.data.success) {
-        setSuccess('Password reset successfully! Redirecting to login...');
+        setSuccess(t('passwordResetSuccess'));
         setTimeout(() => navigate('/login'), 2000);
       }
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to reset password');
+      setError(err.response?.data?.message || t('failedToResetPassword'));
     }
     setLoading(false);
   };
@@ -109,7 +111,19 @@ export default function ForgotPassword() {
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center px-4">
       <div className="w-full max-w-md">
         {/* Card */}
-        <div className="bg-white rounded-xl shadow-lg p-8">
+        <div className="bg-white rounded-xl shadow-lg p-8 relative">
+          {/* Language Toggle */}
+          <div className="absolute top-6 right-6">
+            <select
+              value={language}
+              onChange={(e) => changeLanguage(e.target.value)}
+              className="px-3 py-1.5 text-sm text-gray-700 font-semibold rounded-lg border border-gray-200 hover:border-blue-300 transition-all cursor-pointer"
+            >
+              <option value="en">English</option>
+              <option value="kn">ಕನ್ನಡ</option>
+            </select>
+          </div>
+          
           {/* Logo */}
           <div className="flex justify-center mb-8">
             <div className="w-14 h-14 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg flex items-center justify-center text-white font-bold text-xl">
@@ -117,8 +131,8 @@ export default function ForgotPassword() {
             </div>
           </div>
 
-          <h1 className="text-3xl font-bold text-center text-gray-800 mb-2">Reset Password</h1>
-          <p className="text-center text-gray-600 mb-8">Recover your MediNest account</p>
+          <h1 className="text-3xl font-bold text-center text-gray-800 mb-2">{t('resetPassword')}</h1>
+          <p className="text-center text-gray-600 mb-8">{t('recoverAccount')}</p>
 
           {/* Step Indicator */}
           <div className="flex items-center justify-between mb-8">
@@ -143,7 +157,7 @@ export default function ForgotPassword() {
           {step === 1 && (
             <form onSubmit={handleRequestOTP} className="space-y-4">
               <div>
-                <label className="block text-sm font-semibold text-gray-800 mb-2">EMAIL ADDRESS</label>
+                <label className="block text-sm font-semibold text-gray-800 mb-2">{t('emailAddress')}</label>
                 <input
                   type="email"
                   value={email}
@@ -154,14 +168,14 @@ export default function ForgotPassword() {
                 />
               </div>
               <p className="text-sm text-gray-600">
-                We'll send a one-time password (OTP) to this email address
+                {t('otpSentMessage')}
               </p>
               <button
                 type="submit"
                 disabled={loading}
                 className="w-full bg-blue-500 text-white font-semibold py-3 rounded-lg hover:bg-blue-600 disabled:opacity-50 transition"
               >
-                {loading ? 'Sending OTP...' : 'Send OTP'}
+                {loading ? t('sendingOTP') : t('sendOTP')}
               </button>
             </form>
           )}
@@ -170,7 +184,7 @@ export default function ForgotPassword() {
           {step === 2 && (
             <form onSubmit={handleVerifyOTP} className="space-y-4">
               <div>
-                <label className="block text-sm font-semibold text-gray-800 mb-2">ENTER OTP</label>
+                <label className="block text-sm font-semibold text-gray-800 mb-2">{t('enterOTP')}</label>
                 <input
                   type="text"
                   value={otp}
@@ -182,7 +196,7 @@ export default function ForgotPassword() {
                 />
               </div>
               <p className="text-sm text-gray-600">
-                Check your email for the 6-digit code. It expires in {formatTime(timer)}
+                {t('otpExpiryMessage')} {formatTime(timer)}
               </p>
               {timer === 0 && (
                 <button
@@ -190,7 +204,7 @@ export default function ForgotPassword() {
                   onClick={handleRequestOTP}
                   className="text-blue-600 text-sm font-semibold hover:underline"
                 >
-                  Resend OTP
+                  {t('resendOTP')}
                 </button>
               )}
               <button
@@ -198,7 +212,7 @@ export default function ForgotPassword() {
                 disabled={loading || otp.length !== 6}
                 className="w-full bg-blue-500 text-white font-semibold py-3 rounded-lg hover:bg-blue-600 disabled:opacity-50 transition"
               >
-                {loading ? 'Verifying...' : 'Verify OTP'}
+                {loading ? t('verifying') : t('verifyOTP')}
               </button>
             </form>
           )}
@@ -207,7 +221,7 @@ export default function ForgotPassword() {
           {step === 3 && (
             <form onSubmit={handleResetPassword} className="space-y-4">
               <div>
-                <label className="block text-sm font-semibold text-gray-800 mb-2">NEW PASSWORD</label>
+                <label className="block text-sm font-semibold text-gray-800 mb-2">{t('newPassword')}</label>
                 <input
                   type="password"
                   value={newPassword}
@@ -218,7 +232,7 @@ export default function ForgotPassword() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-semibold text-gray-800 mb-2">CONFIRM PASSWORD</label>
+                <label className="block text-sm font-semibold text-gray-800 mb-2">{t('confirmPassword')}</label>
                 <input
                   type="password"
                   value={confirmPassword}
@@ -229,14 +243,14 @@ export default function ForgotPassword() {
                 />
               </div>
               <p className="text-sm text-gray-600">
-                Password must be at least 8 characters long
+                {t('passwordMinLength')}
               </p>
               <button
                 type="submit"
                 disabled={loading || newPassword.length < 8 || newPassword !== confirmPassword}
                 className="w-full bg-blue-500 text-white font-semibold py-3 rounded-lg hover:bg-blue-600 disabled:opacity-50 transition"
               >
-                {loading ? 'Resetting...' : 'Reset Password'}
+                {loading ? t('resettingPassword') : t('resetPassword')}
               </button>
             </form>
           )}
@@ -244,15 +258,7 @@ export default function ForgotPassword() {
           {/* Back to Login */}
           <div className="mt-6 text-center">
             <a href="/login" className="text-blue-600 font-semibold hover:underline text-sm">
-              Back to Login
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-              ← Back to Login
+              {t('backToLogin')}
             </a>
           </div>
         </div>

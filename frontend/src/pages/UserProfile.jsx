@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function UserProfile({ user, setUser }) {
+  const { t } = useLanguage();
   const [profile, setProfile] = useState(user || {});
   const [editing, setEditing] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -25,6 +27,14 @@ export default function UserProfile({ user, setUser }) {
       // Load additional profile data
       loadProfileData();
     }
+    // Load persisted data from localStorage
+    const savedMedicalHistory = localStorage.getItem(`medicalHistory_${user?.id}`);
+    const savedFamilyMembers = localStorage.getItem(`familyMembers_${user?.id}`);
+    const savedEmergencyContacts = localStorage.getItem(`emergencyContacts_${user?.id}`);
+    
+    if (savedMedicalHistory) setMedicalHistory(JSON.parse(savedMedicalHistory));
+    if (savedFamilyMembers) setFamilyMembers(JSON.parse(savedFamilyMembers));
+    if (savedEmergencyContacts) setEmergencyContacts(JSON.parse(savedEmergencyContacts));
   }, [user]);
 
   const loadProfileData = async () => {
@@ -124,7 +134,10 @@ export default function UserProfile({ user, setUser }) {
         text: newMedicalEntry,
         date: new Date().toLocaleDateString()
       };
-      setMedicalHistory([...medicalHistory, entry]);
+      const updatedHistory = [...medicalHistory, entry];
+      setMedicalHistory(updatedHistory);
+      // Save to localStorage
+      localStorage.setItem(`medicalHistory_${profile.id}`, JSON.stringify(updatedHistory));
       setNewMedicalEntry('');
       setSuccess('✅ Medical history entry added');
       setTimeout(() => setSuccess(''), 2000);
@@ -132,7 +145,10 @@ export default function UserProfile({ user, setUser }) {
   };
 
   const removeMedicalEntry = (id) => {
-    setMedicalHistory(medicalHistory.filter(entry => entry.id !== id));
+    const updatedHistory = medicalHistory.filter(entry => entry.id !== id);
+    setMedicalHistory(updatedHistory);
+    // Save to localStorage
+    localStorage.setItem(`medicalHistory_${profile.id}`, JSON.stringify(updatedHistory));
   };
 
   const addFamilyMember = () => {
@@ -141,7 +157,10 @@ export default function UserProfile({ user, setUser }) {
         id: Date.now(),
         ...newFamilyMember
       };
-      setFamilyMembers([...familyMembers, member]);
+      const updatedMembers = [...familyMembers, member];
+      setFamilyMembers(updatedMembers);
+      // Save to localStorage
+      localStorage.setItem(`familyMembers_${profile.id}`, JSON.stringify(updatedMembers));
       setNewFamilyMember({ name: '', relation: '', age: '', health_notes: '' });
       setSuccess('✅ Family member added');
       setTimeout(() => setSuccess(''), 2000);
@@ -149,7 +168,10 @@ export default function UserProfile({ user, setUser }) {
   };
 
   const removeFamilyMember = (id) => {
-    setFamilyMembers(familyMembers.filter(member => member.id !== id));
+    const updatedMembers = familyMembers.filter(member => member.id !== id);
+    setFamilyMembers(updatedMembers);
+    // Save to localStorage
+    localStorage.setItem(`familyMembers_${profile.id}`, JSON.stringify(updatedMembers));
   };
 
   const addEmergencyContact = () => {
@@ -158,7 +180,10 @@ export default function UserProfile({ user, setUser }) {
         id: Date.now(),
         ...newEmergencyContact
       };
-      setEmergencyContacts([...emergencyContacts, contact]);
+      const updatedContacts = [...emergencyContacts, contact];
+      setEmergencyContacts(updatedContacts);
+      // Save to localStorage
+      localStorage.setItem(`emergencyContacts_${profile.id}`, JSON.stringify(updatedContacts));
       setNewEmergencyContact({ name: '', relationship: '', phone: '' });
       setSuccess('✅ Emergency contact added');
       setTimeout(() => setSuccess(''), 2000);
@@ -166,7 +191,10 @@ export default function UserProfile({ user, setUser }) {
   };
 
   const removeEmergencyContact = (id) => {
-    setEmergencyContacts(emergencyContacts.filter(contact => contact.id !== id));
+    const updatedContacts = emergencyContacts.filter(contact => contact.id !== id);
+    setEmergencyContacts(updatedContacts);
+    // Save to localStorage
+    localStorage.setItem(`emergencyContacts_${profile.id}`, JSON.stringify(updatedContacts));
   };
 
   return (
@@ -189,7 +217,7 @@ export default function UserProfile({ user, setUser }) {
               onClick={() => setEditing(!editing)}
               className="px-6 py-3 bg-blue-500 text-white rounded-lg font-semibold hover:bg-blue-600 transition shadow-md"
             >
-              {editing ? '❌ Cancel' : '✏️ Edit Profile'}
+              {editing ? '❌ ' + t('cancel') : '✏️ ' + t('editProfile')}
             </button>
           </div>
         </div>
@@ -219,7 +247,7 @@ export default function UserProfile({ user, setUser }) {
                   : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
               }`}
             >
-              👤 Basic Info
+              👤 {t('basicInfo')}
             </button>
             <button
               onClick={() => { setActiveTab('medical'); setEditing(false); }}
@@ -229,7 +257,7 @@ export default function UserProfile({ user, setUser }) {
                   : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
               }`}
             >
-              🏥 Medical
+              🏥 {t('medical')}
             </button>
             <button
               onClick={() => { setActiveTab('family'); setEditing(false); }}
@@ -239,7 +267,7 @@ export default function UserProfile({ user, setUser }) {
                   : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
               }`}
             >
-              👨‍👩‍👧 Family
+              👨‍👩‍👧 {t('family')}
             </button>
             <button
               onClick={() => { setActiveTab('emergency'); setEditing(false); }}
@@ -249,7 +277,7 @@ export default function UserProfile({ user, setUser }) {
                   : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
               }`}
             >
-              🚨 Emergency
+              🚨 {t('emergency')}
             </button>
             <button
               onClick={() => { setActiveTab('settings'); setEditing(false); }}
@@ -259,7 +287,7 @@ export default function UserProfile({ user, setUser }) {
                   : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
               }`}
             >
-              ⚙️ Settings
+              ⚙️ {t('settings')}
             </button>
           </div>
 
@@ -272,19 +300,19 @@ export default function UserProfile({ user, setUser }) {
                   <div className="space-y-6">
                     <div className="grid md:grid-cols-2 gap-6">
                       <div>
-                        <label className="block text-sm font-semibold text-gray-700 mb-2">Full Name</label>
+                        <label className="block text-sm font-semibold text-gray-700 mb-2">{t('fullName')}</label>
                         <p className="text-gray-600 p-3 bg-gray-50 rounded-lg">{profile.name || '-'}</p>
                       </div>
                       <div>
-                        <label className="block text-sm font-semibold text-gray-700 mb-2">Email</label>
+                        <label className="block text-sm font-semibold text-gray-700 mb-2">{t('email')}</label>
                         <p className="text-gray-600 p-3 bg-gray-50 rounded-lg">{profile.email || '-'}</p>
                       </div>
                       <div>
-                        <label className="block text-sm font-semibold text-gray-700 mb-2">Phone</label>
-                        <p className="text-gray-600 p-3 bg-gray-50 rounded-lg">{profile.phone || 'Not provided'}</p>
+                        <label className="block text-sm font-semibold text-gray-700 mb-2">{t('phone')}</label>
+                        <p className="text-gray-600 p-3 bg-gray-50 rounded-lg">{profile.phone || t('noData')}</p>
                       </div>
                       <div>
-                        <label className="block text-sm font-semibold text-gray-700 mb-2">User Type</label>
+                        <label className="block text-sm font-semibold text-gray-700 mb-2">{t('bloodGroup')}</label>
                         <p className="text-gray-600 p-3 bg-gray-50 rounded-lg capitalize">
                           {profile.user_type?.charAt(0).toUpperCase() + profile.user_type?.slice(1) || '-'}
                         </p>
@@ -295,7 +323,7 @@ export default function UserProfile({ user, setUser }) {
                   <form onSubmit={handleSaveProfile} className="space-y-6">
                     <div className="grid md:grid-cols-2 gap-6">
                       <div>
-                        <label className="block text-sm font-semibold text-gray-700 mb-2">Full Name *</label>
+                        <label className="block text-sm font-semibold text-gray-700 mb-2">{t('fullName')} *</label>
                         <input
                           type="text"
                           name="name"
@@ -306,7 +334,7 @@ export default function UserProfile({ user, setUser }) {
                         />
                       </div>
                       <div>
-                        <label className="block text-sm font-semibold text-gray-700 mb-2">Email *</label>
+                        <label className="block text-sm font-semibold text-gray-700 mb-2">{t('email')} *</label>
                         <input
                           type="email"
                           name="email"
@@ -317,7 +345,7 @@ export default function UserProfile({ user, setUser }) {
                         />
                       </div>
                       <div>
-                        <label className="block text-sm font-semibold text-gray-700 mb-2">Phone</label>
+                        <label className="block text-sm font-semibold text-gray-700 mb-2">{t('phone')}</label>
                         <input
                           type="tel"
                           name="phone"
@@ -328,17 +356,17 @@ export default function UserProfile({ user, setUser }) {
                         />
                       </div>
                       <div>
-                        <label className="block text-sm font-semibold text-gray-700 mb-2">User Type</label>
+                        <label className="block text-sm font-semibold text-gray-700 mb-2">{t('bloodGroup')}</label>
                         <select
                           name="user_type"
                           value={formData.user_type || 'mother'}
                           onChange={handleInputChange}
                           className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                         >
-                          <option value="mother">Mother</option>
-                          <option value="parent">Parent (Father)</option>
-                          <option value="healthworker">Health Worker (ASHA)</option>
-                          <option value="doctor">Doctor</option>
+                          <option value="mother">{t('expectingMother')}</option>
+                          <option value="parent">{t('parentGuardian')}</option>
+                          <option value="healthworker">{t('healthWorker')}</option>
+                          <option value="doctor">{t('doctorProvider')}</option>
                           <option value="other">Other</option>
                         </select>
                       </div>
@@ -348,7 +376,7 @@ export default function UserProfile({ user, setUser }) {
                       disabled={loading}
                       className="w-full bg-blue-500 text-white font-semibold py-3 rounded-lg hover:bg-blue-600 disabled:opacity-50 transition"
                     >
-                      {loading ? '💾 Saving...' : '💾 Save Changes'}
+                      {loading ? '💾 ' + t('savingProfile') : '💾 ' + t('saveChanges')}
                     </button>
                   </form>
                 )}
@@ -359,7 +387,7 @@ export default function UserProfile({ user, setUser }) {
             {activeTab === 'medical' && (
               <div className="space-y-6">
                 <div>
-                  <h3 className="text-xl font-bold text-gray-800 mb-4">📋 Medical History</h3>
+                  <h3 className="text-xl font-bold text-gray-800 mb-4">📋 {t('medicalHistory')}</h3>
                   <div className="flex gap-2 mb-4">
                     <input
                       type="text"
@@ -373,7 +401,7 @@ export default function UserProfile({ user, setUser }) {
                       onClick={addMedicalEntry}
                       className="px-6 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 font-semibold transition"
                     >
-                      ➕ Add
+                      ➡️ {t('add')}
                     </button>
                   </div>
 
@@ -389,13 +417,13 @@ export default function UserProfile({ user, setUser }) {
                             onClick={() => removeMedicalEntry(entry.id)}
                             className="px-3 py-1 bg-red-500 text-white rounded hover:bg-red-600 transition text-sm"
                           >
-                            🗑️ Remove
+                            🗑️ {t('delete')}
                           </button>
                         </div>
                       ))}
                     </div>
                   ) : (
-                    <p className="text-gray-500 text-center py-6">No medical history added yet</p>
+                    <p className="text-gray-500 text-center py-6">{t('noData')}</p>
                   )}
                 </div>
               </div>
@@ -468,7 +496,7 @@ export default function UserProfile({ user, setUser }) {
                       ))}
                     </div>
                   ) : (
-                    <p className="text-gray-500 text-center py-6">No family members added yet</p>
+                    <p className="text-gray-500 text-center py-6">{t('noData')}</p>
                   )}
                 </div>
               </div>
@@ -478,7 +506,7 @@ export default function UserProfile({ user, setUser }) {
             {activeTab === 'emergency' && (
               <div className="space-y-6">
                 <div>
-                  <h3 className="text-xl font-bold text-gray-800 mb-4">🚨 Emergency Contacts</h3>
+                  <h3 className="text-xl font-bold text-gray-800 mb-4">🚨 {t('emergencyContacts')}</h3>
                   <div className="grid md:grid-cols-3 gap-4 mb-6 p-4 bg-gray-50 rounded-lg">
                     <input
                       type="text"
@@ -545,7 +573,7 @@ export default function UserProfile({ user, setUser }) {
             {activeTab === 'settings' && (
               <div className="space-y-6">
                 <div className="p-6 bg-blue-50 rounded-lg border border-blue-200">
-                  <h3 className="text-lg font-bold text-blue-900 mb-4">🔐 Change Password</h3>
+                  <h3 className="text-lg font-bold text-blue-900 mb-4">🔐 {t('changePassword')}</h3>
                   {!showPasswordChange ? (
                     <button
                       onClick={() => setShowPasswordChange(true)}
@@ -603,30 +631,30 @@ export default function UserProfile({ user, setUser }) {
                 </div>
 
                 <div className="p-6 bg-yellow-50 rounded-lg border border-yellow-200">
-                  <h3 className="text-lg font-bold text-yellow-900 mb-4">⚠️ Account Preferences</h3>
+                  <h3 className="text-lg font-bold text-yellow-900 mb-4">⚠️ {t('accountPreferences')}</h3>
                   <div className="space-y-3">
                     <label className="flex items-center gap-3 cursor-pointer">
                       <input type="checkbox" className="w-5 h-5" defaultChecked />
-                      <span>🔔 Receive health notifications</span>
+                      <span>🔔 {t('receiveHealthNotifications')}</span>
                     </label>
                     <label className="flex items-center gap-3 cursor-pointer">
                       <input type="checkbox" className="w-5 h-5" defaultChecked />
-                      <span>📧 Email reminders for appointments</span>
+                      <span>📧 {t('emailRemindersAppointments')}</span>
                     </label>
                     <label className="flex items-center gap-3 cursor-pointer">
                       <input type="checkbox" className="w-5 h-5" />
-                      <span>📱 SMS notifications</span>
+                      <span>📱 {t('smsNotifications')}</span>
                     </label>
                   </div>
                 </div>
 
                 <div className="p-6 bg-red-50 rounded-lg border border-red-200">
-                  <h3 className="text-lg font-bold text-red-900 mb-4">🗑️ Danger Zone</h3>
-                  <p className="text-red-800 mb-4">Once you delete your account, there is no going back. Please be certain.</p>
+                  <h3 className="text-lg font-bold text-red-900 mb-4">🗑️ {t('dangerZone')}</h3>
+                  <p className="text-red-800 mb-4">{t('deleteAccountWarning')}</p>
                   <button
                     className="px-6 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 font-semibold transition"
                   >
-                    🗑️ Delete Account
+                    🗑️ {t('deleteAccount')}
                   </button>
                 </div>
               </div>

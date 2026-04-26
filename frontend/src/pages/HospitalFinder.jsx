@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function HospitalFinder() {
+  const { t } = useLanguage();
   const [hospitals, setHospitals] = useState([]);
   const [filteredHospitals, setFilteredHospitals] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -433,8 +435,8 @@ export default function HospitalFinder() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-purple-50 py-8">
       <div className="max-w-7xl mx-auto px-4">
-        <h1 className="text-4xl font-bold text-gray-800 mb-2">🏥 Find Nearby Hospitals</h1>
-        <p className="text-gray-600 mb-8">Real-time hospital finder with instant notifications</p>
+        <h1 className="text-4xl font-bold text-gray-800 mb-2">🏥 {t('findNearbyHospitals')}</h1>
+        <p className="text-gray-600 mb-8">{t('hospitalFinderSubtitle')}</p>
 
         {/* Real-Time Notification Popup */}
         {showNotification && notificationHospitals.length > 0 && (
@@ -444,7 +446,7 @@ export default function HospitalFinder() {
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-2">
                     <span className="text-2xl">🔔</span>
-                    <h2 className="text-xl font-bold">Found {notificationHospitals.length} Nearby Hospitals!</h2>
+                    <h2 className="text-xl font-bold">{t('foundNearbyHospitals').replace('{count}', notificationHospitals.length)}</h2>
                   </div>
                   <button
                     onClick={() => setShowNotification(false)}
@@ -469,7 +471,7 @@ export default function HospitalFinder() {
                       <div className="mt-2 space-y-1 text-sm">
                         <p className="flex items-center gap-1">
                           <span>📏</span>
-                          {typeof h.dist === 'number' ? `${h.dist} km away` : h.dist}
+                          {typeof h.dist === 'number' ? t('kmAway').replace('{distance}', h.dist) : h.dist}
                         </p>
                         <p className="flex items-center gap-1">
                           <span>⭐</span>
@@ -484,7 +486,7 @@ export default function HospitalFinder() {
                         <p className="flex items-center gap-1 text-xs">
                           <span>🌐</span>
                           <a href={h.website} target="_blank" rel="noopener noreferrer" className="underline hover:opacity-80 truncate">
-                            Visit website
+                            {t('visitWebsite')}
                           </a>
                         </p>
                       </div>
@@ -497,7 +499,7 @@ export default function HospitalFinder() {
                     onClick={() => setShowNotification(false)}
                     className="px-6 py-2 bg-white text-blue-600 rounded-lg font-semibold hover:bg-gray-100 transition"
                   >
-                    View All Hospitals
+                    {t('viewAllHospitals')}
                   </button>
                 </div>
               </div>
@@ -512,33 +514,33 @@ export default function HospitalFinder() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search by city..."
+              placeholder={t('searchByCity')}
               className="flex-1 px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
             />
             <button
               type="submit"
               className="px-6 py-3 bg-blue-500 text-white rounded-lg font-semibold hover:bg-blue-600 transition whitespace-nowrap"
             >
-              🔍 Search
+              🔍 {t('search')}
             </button>
             <button
               type="button"
               onClick={handleClear}
               className="px-6 py-3 bg-gray-500 text-white rounded-lg font-semibold hover:bg-gray-600 transition whitespace-nowrap"
             >
-              Clear
+              {t('clear')}
             </button>
           </form>
 
           {locationLoading && (
             <div className="mt-4 flex items-center gap-2 text-blue-600">
               <div className="animate-spin h-4 w-4 border-2 border-blue-600 border-t-transparent rounded-full"></div>
-              <span>Getting your location...</span>
+              <span>{t('gettingYourLocation')}</span>
             </div>
           )}
           {!locationLoading && userLocation && (
             <div className="mt-4 p-2 bg-green-50 text-green-700 rounded text-sm">
-              ✅ Using location: {userLocation.name}
+              ✅ {t('usingLocation')} {userLocation.name}
             </div>
           )}
           {locationError && (
@@ -909,13 +911,18 @@ export default function HospitalFinder() {
                       </div>
                     </div>
 
-                    {/* Services */}
+    {/* Services */}
                     <div className="flex flex-wrap gap-1">
-                      {(Array.isArray(h.services) ? h.services : h.services.split(',')).slice(0, 2).map((s, i) => (
-                        <span key={i} className={`px-2 py-1 rounded text-xs font-medium ${isRecommended ? 'bg-green-100 text-green-700' : 'bg-blue-100 text-blue-700'}`}>
-                          {typeof s === 'string' ? s.trim() : s}
-                        </span>
-                      ))}
+                      {(Array.isArray(h.services) ? h.services : h.services.split(',')).slice(0, 2).map((s, i) => {
+                        const serviceName = typeof s === 'string' ? s.trim() : s;
+                        const serviceKey = serviceName.toLowerCase().replace(/\s+/g, '').replace(/-/g, '');
+                        const translatedService = t(serviceName.toLowerCase().replace(/\s+/g, '').replace(/\-/g, '') || serviceName);
+                        return (
+                          <span key={i} className={`px-2 py-1 rounded text-xs font-medium ${isRecommended ? 'bg-green-100 text-green-700' : 'bg-blue-100 text-blue-700'}`}>
+                            {translatedService}
+                          </span>
+                        );
+                      })}
                     </div>
                   </div>
                 </div>
@@ -1078,11 +1085,16 @@ export default function HospitalFinder() {
               <div>
                 <h3 className="font-bold text-gray-800 mb-3">🏥 Services</h3>
                 <div className="flex flex-wrap gap-2">
-                  {(Array.isArray(selectedHospital.services) ? selectedHospital.services : selectedHospital.services.split(',')).map((s, i) => (
-                    <span key={i} className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">
-                      {typeof s === 'string' ? s.trim() : s}
-                    </span>
-                  ))}
+                  {(Array.isArray(selectedHospital.services) ? selectedHospital.services : selectedHospital.services.split(',')).map((s, i) => {
+                    const serviceName = typeof s === 'string' ? s.trim() : s;
+                    const serviceKey = serviceName.toLowerCase().replace(/\s+/g, '').replace(/\-/g, '');
+                    const translatedService = t(serviceKey) || serviceName;
+                    return (
+                      <span key={i} className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">
+                        {translatedService}
+                      </span>
+                    );
+                  })}
                 </div>
               </div>
             </div>
