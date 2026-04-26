@@ -12,7 +12,6 @@ export default function MedicineChecker() {
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
   const [activeTab, setActiveTab] = useState('search');
-  const [suggestedMedicines, setSuggestedMedicines] = useState([]);
 
   // Comprehensive Medicine Database
   const medicineDatabase = {
@@ -246,26 +245,6 @@ export default function MedicineChecker() {
     }
   };
 
-  // Check for drug interactions
-  const checkInteractions = (medicines) => {
-    const interactions = [];
-    const meds = medicines.map(m => 
-      Object.keys(medicineDatabase).find(med => med.toLowerCase() === m.toLowerCase())
-    ).filter(Boolean);
-
-    for (let i = 0; i < meds.length; i++) {
-      for (let j = i + 1; j < meds.length; j++) {
-        const med1 = medicineDatabase[meds[i]];
-        const med2 = medicineDatabase[meds[j]];
-        
-        if (med1.interactions.includes(meds[j]) || med2.interactions.includes(meds[i])) {
-          interactions.push(`${meds[i]} & ${meds[j]}`);
-        }
-      }
-    }
-    return interactions;
-  };
-
   // Handle form submission
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -314,15 +293,11 @@ export default function MedicineChecker() {
   }, []);
 
   // Filter medicines by search
-  const searchMedicines = (query) => {
-    if (!query) return [];
-    return Object.keys(medicineDatabase).filter(name =>
-      name.toLowerCase().includes(query.toLowerCase())
-    );
-  };
-
   const suggestions = useMemo(() => {
-    return searchMedicines(medicineName);
+    if (!medicineName) return [];
+    return Object.keys(medicineDatabase).filter(name =>
+      name.toLowerCase().includes(medicineName.toLowerCase())
+    );
   }, [medicineName]);
 
   return (
@@ -369,10 +344,7 @@ export default function MedicineChecker() {
                       <button
                         key={med}
                         type="button"
-                        onClick={() => {
-                          setMedicineName(med);
-                          setSuggestedMedicines([]);
-                        }}
+                        onClick={() => setMedicineName(med)}
                         className="w-full text-left px-4 py-2 hover:bg-blue-50 text-gray-700"
                       >
                         {med}
@@ -446,39 +418,39 @@ export default function MedicineChecker() {
 
               <div className="grid grid-cols-2 gap-4 mb-6">
                 <div className="bg-white bg-opacity-50 p-4 rounded-lg">
-                  <p className="text-xs text-gray-600 font-semibold">CATEGORY</p>
+                  <p className="text-xs text-gray-600 font-semibold uppercase">{t('category')}</p>
                   <p className="text-lg font-bold text-gray-800">{result.category}</p>
                 </div>
                 <div className="bg-white bg-opacity-50 p-4 rounded-lg">
-                  <p className="text-xs text-gray-600 font-semibold">STATUS</p>
+                  <p className="text-xs text-gray-600 font-semibold uppercase">{t('status')}</p>
                   <p className="text-lg font-bold text-gray-800">{result.trimester}</p>
                 </div>
               </div>
 
               {result.dosage && (
                 <div className="bg-white bg-opacity-50 p-4 rounded-lg mb-4">
-                  <p className="font-semibold mb-1">Recommended Dosage:</p>
+                  <p className="font-semibold mb-1">{t('recommendedDosage')}:</p>
                   <p className="text-gray-700">{result.dosage}</p>
                 </div>
               )}
 
               {result.warnings && (
                 <div className="bg-yellow-50 border border-yellow-200 p-4 rounded-lg mb-4">
-                  <p className="font-semibold mb-1">⚠️ Important Warnings:</p>
+                  <p className="font-semibold mb-1">⚠️ {t('importantWarnings')}:</p>
                   <p className="text-gray-700">{result.warnings}</p>
                 </div>
               )}
 
               {result.interactions && result.interactions.length > 0 && (
                 <div className="bg-orange-50 border border-orange-200 p-4 rounded-lg mb-4">
-                  <p className="font-semibold mb-1">⚠️ Known Interactions:</p>
+                  <p className="font-semibold mb-1">⚠️ {t('interactions')}:</p>
                   <p className="text-gray-700">{result.interactions.join(', ')}</p>
                 </div>
               )}
 
               {result.alternatives && result.alternatives.length > 0 && (result.safety_status === 'CAUTION' || result.safety_status === 'CONSULT_DOCTOR') && (
                 <div className="bg-blue-50 border border-blue-200 p-4 rounded-lg mb-4">
-                  <p className="font-semibold mb-2">✅ Safe Alternatives:</p>
+                  <p className="font-semibold mb-2">✅ {t('safeAlternatives')}:</p>
                   <div className="space-y-2">
                     {result.alternatives.map((alt, idx) => (
                       <div key={idx} className="flex items-center gap-2">
@@ -487,13 +459,12 @@ export default function MedicineChecker() {
                       </div>
                     ))}
                   </div>
-                  <p className="text-xs text-gray-600 mt-3 italic">Ask your doctor if these alternatives are suitable for your condition.</p>
                 </div>
               )}
 
               <div className="bg-white bg-opacity-50 p-4 rounded-lg">
                 <p className="text-sm text-gray-600">
-                  <strong>📋 Disclaimer:</strong> This information is for educational purposes only. Always consult with your doctor or healthcare provider before taking any medicine, especially during pregnancy or breastfeeding.
+                  <strong>📋 {t('disclaimerLabel')}:</strong> {t('disclaimerText')}
                 </p>
               </div>
             </div>
@@ -528,14 +499,11 @@ export default function MedicineChecker() {
 
       {/* Safety Guidelines */}
       <div className="mt-8 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg shadow-md p-6 border border-blue-200">
-        <h3 className="text-lg font-bold text-gray-800 mb-4">📚 Safety Guidelines</h3>
+        <h3 className="text-lg font-bold text-gray-800 mb-4">📚 {t('safetyGuidelines')}</h3>
         <ul className="space-y-2 text-gray-700 text-sm">
-          <li>✓ <strong>First Trimester</strong> is most critical for fetal development - avoid unnecessary medicines</li>
-          <li>✓ Always inform your doctor about <strong>all medicines</strong> you're taking</li>
-          <li>✓ Use the <strong>lowest effective dose</strong> for the shortest time period</li>
-          <li>✓ <strong>Over-the-counter medicines</strong> are not always safe in pregnancy</li>
-          <li>✓ Some antibiotics are safe; others are not - never assume</li>
-          <li>✓ <strong>Food and drug interactions</strong> matter - ask your pharmacist</li>
+          {t('safetyGuidelinesList').map((item, i) => (
+            <li key={i}>✓ {item}</li>
+          ))}
         </ul>
       </div>
     </div>

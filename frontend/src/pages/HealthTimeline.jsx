@@ -29,30 +29,21 @@ export default function HealthTimeline() {
       const mockReports = [
         {
           id: 1,
-          date: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+          uploadedAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
           hemoglobin: 12.5,
-          bloodPressure: '118/78',
+          bp: '118/78',
           weight: 68.5,
-          notes: 'Fetal heart rate is strong. Continue prenatal yoga.',
-          doctor: 'Dr. Sarah Smith'
+          riskLevel: 'LOW',
+          title: 'Routine Check-up'
         },
         {
           id: 2,
-          date: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString(),
+          uploadedAt: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString(),
           hemoglobin: 11.2,
-          bloodPressure: '120/80',
+          bp: '120/80',
           weight: 66.2,
-          notes: 'Anatomy scan normal. Prescribed iron supplements.',
-          doctor: 'Dr. Sarah Smith'
-        },
-        {
-          id: 3,
-          date: new Date(Date.now() - 60 * 24 * 60 * 60 * 1000).toISOString(),
-          hemoglobin: 12.8,
-          bloodPressure: '122/82',
-          weight: 64.0,
-          notes: 'First trimester screening complete. All parameters normal.',
-          doctor: 'Dr. Emily Chen'
+          riskLevel: 'MEDIUM',
+          title: 'Month 5 Ultrasound'
         }
       ];
       
@@ -95,40 +86,40 @@ export default function HealthTimeline() {
     <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 p-6">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
-        <div className="mb-8 text-center">
-          <h1 className="text-4xl font-bold bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent mb-2">
+        <div className="mb-8 text-center slide-down">
+          <h1 className="text-4xl font-black bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent mb-2">
             {t('healthTimeline')}
           </h1>
-          <p className="text-gray-600">{t('pregnancyProgress')} • {t('reportHistory')} • {t('milestones')}</p>
+          <p className="text-gray-500 font-bold uppercase tracking-widest text-[10px]">{t('pregnancyProgress')} • {t('reportHistory')} • {t('milestones')}</p>
         </div>
 
         {/* Pregnancy Progress */}
         {pregnancyData && (
-          <div className="bg-white rounded-3xl shadow-xl p-8 mb-8 border-l-8 border-purple-500 slide-up">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="text-center">
-                <div className="text-4xl font-bold text-purple-600 mb-2">{currentWeeks}</div>
-                <div className="text-gray-600">{t('weeksPregnant')}</div>
+          <div className="bg-white rounded-[2.5rem] shadow-xl p-10 mb-8 border-l-[12px] border-purple-500 animate-slide-up">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <div className="text-center group">
+                <div className="text-5xl font-black text-purple-600 mb-2 group-hover:scale-110 transition-transform">{currentWeeks}</div>
+                <div className="text-gray-400 font-bold text-xs uppercase tracking-widest">{t('weeksPregnant')}</div>
               </div>
-              <div className="text-center">
-                <div className="text-4xl font-bold text-pink-600 mb-2">{trimesterInfo.label}</div>
-                <div className="text-gray-600">Current {t('trimester')}</div>
+              <div className="text-center group">
+                <div className="text-3xl font-black text-pink-600 mb-2 group-hover:scale-110 transition-transform">{trimesterInfo.label}</div>
+                <div className="text-gray-400 font-bold text-xs uppercase tracking-widest">{t('trimester')}</div>
               </div>
-              <div className="text-center">
-                <div className="text-4xl font-bold text-blue-600 mb-2">{40 - currentWeeks}</div>
-                <div className="text-gray-600">Weeks Remaining</div>
+              <div className="text-center group">
+                <div className="text-5xl font-black text-blue-600 mb-2 group-hover:scale-110 transition-transform">{40 - currentWeeks}</div>
+                <div className="text-gray-400 font-bold text-xs uppercase tracking-widest">{t('weeksRemaining')}</div>
               </div>
             </div>
 
             {/* Progress Bar */}
-            <div className="mt-6">
-              <div className="w-full bg-gray-200 rounded-full h-4">
+            <div className="mt-10">
+              <div className="w-full bg-gray-100 rounded-full h-4 overflow-hidden shadow-inner">
                 <div
-                  className="bg-gradient-to-r from-pink-600 to-purple-600 h-4 rounded-full transition-all duration-500"
+                  className="bg-gradient-to-r from-pink-500 to-purple-600 h-full rounded-full transition-all duration-1000 ease-out shadow-lg"
                   style={{ width: `${(currentWeeks / 40) * 100}%` }}
                 ></div>
               </div>
-              <div className="flex justify-between text-sm text-gray-600 mt-2">
+              <div className="flex justify-between text-[10px] font-black text-gray-400 uppercase tracking-widest mt-3">
                 <span>{t('conception')}</span>
                 <span>{t('dueDate')}</span>
               </div>
@@ -137,45 +128,48 @@ export default function HealthTimeline() {
         )}
 
         {/* Milestones Timeline */}
-        <div className="bg-white rounded-3xl shadow-xl p-8 mb-8 slide-up" style={{ animationDelay: '0.1s' }}>
-          <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
-            <span className="text-3xl">🎯</span> {t('milestones')}
+        <div className="bg-white rounded-[2.5rem] shadow-xl p-10 mb-8 animate-slide-up" style={{ animationDelay: '0.1s' }}>
+          <h2 className="text-2xl font-black text-slate-900 mb-10 flex items-center gap-4 uppercase tracking-tight">
+            <span className="w-12 h-12 bg-pink-100 rounded-2xl flex items-center justify-center text-2xl shadow-inner">🎯</span> 
+            {t('milestones')}
           </h2>
 
           <div className="relative">
             {/* Timeline line */}
-            <div className="absolute left-8 top-0 bottom-0 w-1 bg-gradient-to-b from-pink-400 via-purple-400 to-blue-400"></div>
+            <div className="absolute left-6 top-0 bottom-0 w-1 bg-gradient-to-b from-pink-200 via-purple-200 to-blue-200 rounded-full"></div>
 
             {/* Milestones */}
-            <div className="space-y-6 pl-24">
+            <div className="space-y-10 pl-16">
               {milestones.map((milestone, idx) => {
                 const isCompleted = currentWeeks >= milestone.week;
                 return (
                   <div
                     key={idx}
-                    className={`relative p-4 rounded-xl transition-all ${
+                    className={`relative p-6 rounded-[2rem] transition-all border-2 ${
                       isCompleted
-                        ? 'bg-gradient-to-r from-green-50 to-green-100 border-l-4 border-green-500'
-                        : 'bg-gray-50 border-l-4 border-gray-300'
-                    } hover:shadow-lg`}
+                        ? 'bg-gradient-to-br from-green-50/50 to-emerald-50/50 border-emerald-100'
+                        : 'bg-slate-50/50 border-slate-100 opacity-60'
+                    } hover:shadow-2xl hover:scale-[1.02] group`}
                   >
                     {/* Timeline circle */}
                     <div
-                      className={`absolute -left-20 top-4 w-8 h-8 rounded-full border-4 flex items-center justify-center text-sm font-bold transition-all ${
+                      className={`absolute -left-[3.25rem] top-6 w-8 h-8 rounded-full border-4 flex items-center justify-center text-xs font-black transition-all shadow-lg ${
                         isCompleted
-                          ? 'bg-green-500 text-white border-green-600'
-                          : 'bg-white border-gray-400'
+                          ? 'bg-emerald-500 text-white border-emerald-100'
+                          : 'bg-white border-slate-200 text-slate-300'
                       }`}
                     >
-                      {isCompleted ? '✓' : ' '}
+                      {isCompleted ? '✓' : idx + 1}
                     </div>
 
-                    <div className="text-sm font-semibold text-gray-500 mb-1">
-                      {t('week')} {milestone.week}
+                    <div className="flex justify-between items-start mb-2">
+                      <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                        {t('week')} {milestone.week}
+                      </div>
+                      <span className="text-2xl group-hover:rotate-12 transition-transform">{milestone.icon}</span>
                     </div>
-                    <div className="text-lg font-bold text-gray-900 mb-1">{milestone.title}</div>
-                    <div className="text-gray-600">{milestone.description}</div>
-                    <div className="text-2xl mt-2">{milestone.icon}</div>
+                    <div className="text-lg font-black text-slate-900 mb-1">{milestone.title}</div>
+                    <div className="text-sm text-slate-500 font-medium leading-relaxed">{milestone.description}</div>
                   </div>
                 );
               })}
@@ -184,36 +178,53 @@ export default function HealthTimeline() {
         </div>
 
         {/* Recent Reports */}
-        <div className="bg-white rounded-3xl shadow-xl p-8 slide-up" style={{ animationDelay: '0.2s' }}>
-          <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
-            <span className="text-3xl">📄</span> {t('reportHistory')}
+        <div className="bg-white rounded-[2.5rem] shadow-xl p-10 animate-slide-up" style={{ animationDelay: '0.2s' }}>
+          <h2 className="text-2xl font-black text-slate-900 mb-8 flex items-center gap-4 uppercase tracking-tight">
+            <span className="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center text-2xl shadow-inner">📄</span> 
+            {t('reportHistory')}
           </h2>
 
           {reports.length === 0 ? (
-            <div className="text-center py-12 text-gray-500">
-              <p className="text-lg">{t('noData')}</p>
-              <p className="text-sm mt-2">{t('noReportsUploaded')}</p>
+            <div className="text-center py-20 bg-slate-50 rounded-[2rem] border-2 border-dashed border-slate-200">
+              <div className="text-6xl mb-4">📭</div>
+              <p className="text-lg font-black text-slate-400">{t('noData')}</p>
+              <p className="text-xs font-bold text-slate-400 mt-1 uppercase tracking-widest">{t('noReportsUploaded')}</p>
             </div>
           ) : (
-            <div className="space-y-4">
+            <div className="space-y-6">
               {reports.map((report, idx) => (
                 <div
                   key={idx}
-                  className="p-4 bg-gray-50 rounded-xl border-l-4 border-blue-500 hover:shadow-lg transition-all group cursor-pointer"
+                  className="p-8 bg-slate-50/50 rounded-[2rem] border-2 border-slate-100 hover:border-blue-200 hover:bg-blue-50/30 transition-all group cursor-pointer relative overflow-hidden"
                 >
-                  <div className="flex justify-between items-start">
-                    <div>
-                      <div className="font-semibold text-gray-900 group-hover:text-blue-600 transition">
-                        {report.title || 'Health Report'}
+                  <div className="absolute right-0 top-0 w-32 h-32 bg-blue-100/20 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+                  <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 relative">
+                    <div className="flex-1">
+                      <div className="inline-block px-4 py-1.5 rounded-full bg-blue-600 text-white text-[10px] font-black uppercase tracking-widest mb-4 shadow-lg shadow-blue-100">
+                        {t('healthReport')}
                       </div>
-                      <div className="text-sm text-gray-500 mt-1">
+                      <div className="font-black text-slate-900 text-xl mb-2 group-hover:text-blue-600 transition">
+                        {report.title}
+                      </div>
+                      <div className="flex flex-wrap gap-4 text-sm">
+                        <div className="flex items-center gap-2">
+                          <span className="w-2 h-2 rounded-full bg-rose-500"></span>
+                          <span className="font-black text-slate-600 uppercase tracking-tighter text-xs">Hb: {report.hemoglobin} g/dL</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span className="w-2 h-2 rounded-full bg-blue-500"></span>
+                          <span className="font-black text-slate-600 uppercase tracking-tighter text-xs">BP: {report.bp}</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span className={`w-2 h-2 rounded-full ${report.riskLevel === 'LOW' ? 'bg-emerald-500' : 'bg-rose-500'}`}></span>
+                          <span className="font-black text-slate-600 uppercase tracking-tighter text-xs">Risk: {report.riskLevel}</span>
+                        </div>
+                      </div>
+                      <div className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-6">
                         {t('uploadedOn')}: {new Date(report.uploadedAt).toLocaleDateString()}
                       </div>
-                      <div className="text-sm text-gray-600 mt-2 max-w-md">
-                        Hemoglobin: {report.hemoglobin}g/dL | BP: {report.bp} | Risk: {report.riskLevel}
-                      </div>
                     </div>
-                    <button className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition">
+                    <button className="bg-slate-900 text-white px-8 py-4 rounded-2xl font-black text-sm hover:bg-black transition-all shadow-xl active:scale-95 whitespace-nowrap">
                       {t('viewReport')}
                     </button>
                   </div>

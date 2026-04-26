@@ -37,7 +37,7 @@ export default function Login({ setUser }) {
         navigate('/dashboard');
       }
     } catch (err) {
-      setError(err.response?.data?.message || 'Login failed. Please try again.');
+      setError(err.response?.data?.message || t('loginFailed'));
     }
     setLoading(false);
   };
@@ -48,7 +48,7 @@ export default function Login({ setUser }) {
       setError('');
       
       if (!credentialResponse.credential) {
-        setError('Google authentication failed. No token received.');
+        setError(t('googleAuthFailed'));
         setLoading(false);
         return;
       }
@@ -63,18 +63,11 @@ export default function Login({ setUser }) {
         if (setUser) setUser(response.data.user);
         navigate('/dashboard');
       } else {
-        setError(response.data.message || 'Google login failed. Please try again.');
+        setError(response.data.message || t('loginFailed'));
       }
     } catch (err) {
       console.error('Google login error:', err);
-      
-      if (err.response?.status === 401) {
-        setError('Invalid credentials. Please login with email/password.');
-      } else if (err.response?.data?.message) {
-        setError(err.response.data.message);
-      } else {
-        setError('Google login failed. Check browser console for details.');
-      }
+      setError(t('googleLocalhostError'));
     }
     setLoading(false);
   };
@@ -88,7 +81,7 @@ export default function Login({ setUser }) {
 
       <div className="w-full max-w-md relative z-10">
         {/* Card with animations */}
-        <div className="bg-white rounded-3xl shadow-2xl p-10 border border-gray-100 slide-up hover:shadow-2xl transition-all duration-300">
+        <div className="bg-white rounded-3xl shadow-2xl p-10 border border-gray-100 animate-slide-up hover:shadow-2xl transition-all duration-300">
           {/* Language Toggle */}
           <div className="absolute top-6 right-6">
             <select
@@ -114,7 +107,7 @@ export default function Login({ setUser }) {
             <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent mb-2">
               MediNest
             </h1>
-            <p className="text-gray-600 font-medium">Government Maternal & Child Health Care</p>
+            <p className="text-gray-600 font-medium">{t('maternalHealthCare')}</p>
             <div className="flex justify-center gap-1 mt-3">
               <span className="text-xl animate-bounce" style={{ animationDelay: '0s' }}>🏥</span>
               <span className="text-xl animate-bounce" style={{ animationDelay: '0.2s' }}>💊</span>
@@ -124,11 +117,11 @@ export default function Login({ setUser }) {
 
           {/* Error Alert with animation */}
           {error && (
-            <div className="alert-danger mb-6 slide-up flex gap-3">
+            <div className="bg-red-50 border border-red-100 text-red-600 p-4 rounded-xl mb-6 animate-shake flex gap-3">
               <span className="text-2xl">⚠️</span>
               <div>
                 <p className="font-semibold text-sm">{t('authenticationError')}</p>
-                <p className="text-sm mt-1">{error}</p>
+                <p className="text-xs mt-1">{error}</p>
               </div>
             </div>
           )}
@@ -145,7 +138,7 @@ export default function Login({ setUser }) {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="your@email.com"
-                className="input-professional"
+                className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all font-medium"
                 required
               />
             </div>
@@ -161,7 +154,7 @@ export default function Login({ setUser }) {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="input-professional"
+                  className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all font-medium"
                   required
                 />
                 <button
@@ -195,7 +188,7 @@ export default function Login({ setUser }) {
             <button
               type="submit"
               disabled={loading}
-              className="w-full btn-primary disabled:opacity-50 disabled:scale-100 flex items-center justify-center gap-2 group"
+              className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-4 rounded-xl font-bold shadow-lg shadow-blue-200 hover:shadow-blue-300 hover:scale-[1.02] active:scale-95 disabled:opacity-50 disabled:scale-100 transition-all flex items-center justify-center gap-2 group"
             >
               <span>{loading ? '⏳' : '✓'}</span>
               <span>{loading ? t('signingIn') : t('signInSecurely')}</span>
@@ -212,7 +205,7 @@ export default function Login({ setUser }) {
           {/* Google Sign In */}
           <GoogleLoginButton
             onSuccess={handleGoogleSuccess}
-            onError={() => setError('Google login failed. Please ensure localhost is added to Google Cloud Console.')} 
+            onError={() => setError(t('googleLocalhostError'))} 
           />
 
           {/* Sign Up Link with hover effect */}
@@ -221,7 +214,7 @@ export default function Login({ setUser }) {
               {t('dontHaveAccount')}{' '}
               <a 
                 href="/signup" 
-                className="text-blue-600 font-semibold hover:text-blue-700 hover:underline transition-colors smooth-transition"
+                className="text-blue-600 font-semibold hover:text-blue-700 hover:underline transition-colors"
               >
                 {t('signUpHere')}
               </a>
@@ -229,30 +222,30 @@ export default function Login({ setUser }) {
           </div>
 
           {/* Security Badge */}
-          <div className="mt-6 flex items-center justify-center gap-2 text-gray-500 text-xs">
+          <div className="mt-6 flex items-center justify-center gap-2 text-gray-500 text-[10px] font-bold uppercase tracking-wider">
             <span>🔒</span>
             <p>{t('yourDataSecure')}</p>
           </div>
 
           {/* Footer */}
-          <p className="text-center text-gray-600 text-xs mt-4">
+          <p className="text-center text-gray-400 text-[10px] mt-4 leading-tight">
             {t('termsPrivacy')}
           </p>
         </div>
 
         {/* Trust indicators below card */}
         <div className="mt-8 flex justify-center gap-6 text-center">
-          <div className="text-center">
-            <div className="text-2xl mb-1">🏛️</div>
-            <p className="text-xs text-white/80">{t('governmentApproved')}</p>
+          <div className="text-center group">
+            <div className="text-2xl mb-1 group-hover:scale-125 transition-transform">🏛️</div>
+            <p className="text-[10px] font-black text-white/80 uppercase tracking-widest">{t('governmentApproved')}</p>
           </div>
-          <div className="text-center">
-            <div className="text-2xl mb-1">🛡️</div>
-            <p className="text-xs text-white/80">{t('fullySecure')}</p>
+          <div className="text-center group">
+            <div className="text-2xl mb-1 group-hover:scale-125 transition-transform">🛡️</div>
+            <p className="text-[10px] font-black text-white/80 uppercase tracking-widest">{t('fullySecure')}</p>
           </div>
-          <div className="text-center">
-            <div className="text-2xl mb-1">✅</div>
-            <p className="text-xs text-white/80">{t('trustedBy')}</p>
+          <div className="text-center group">
+            <div className="text-2xl mb-1 group-hover:scale-125 transition-transform">✅</div>
+            <p className="text-[10px] font-black text-white/80 uppercase tracking-widest">{t('trustedBy')}</p>
           </div>
         </div>
       </div>

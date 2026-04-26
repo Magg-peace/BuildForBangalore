@@ -6,6 +6,7 @@ import LanguageToggle from '../i18n/LanguageToggle';
 export default function Navbar({ user, setUser }) {
   const navigate = useNavigate();
   const location = useLocation();
+  const { t } = useLanguage();
 
   const handleLogout = async () => {
     try {
@@ -27,91 +28,93 @@ export default function Navbar({ user, setUser }) {
   };
 
   return (
-    <nav className="bg-white/80 backdrop-blur-xl shadow-lg sticky top-0 z-50 border-b border-gray-200/50">
+    <nav className="bg-white/80 backdrop-blur-xl shadow-lg sticky top-0 z-[1000] border-b border-gray-200/50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
+        <div className="flex justify-between items-center h-20">
           
           {/* Logo - Animated */}
-          <Link to={user ? "/dashboard" : "/landing"} className="flex items-center space-x-2 group hover:scale-110 transition-transform duration-300">
-            <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-xl flex items-center justify-center text-white font-bold text-lg shadow-lg group-hover:shadow-blue-300 group-hover:shadow-lg float-faster">
+          <Link to={user ? "/dashboard" : "/landing"} className="flex items-center space-x-3 group hover:scale-105 transition-all duration-300">
+            <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-indigo-700 rounded-2xl flex items-center justify-center text-white font-bold text-2xl shadow-xl shadow-blue-100 group-hover:shadow-blue-200 group-hover:rotate-12 transition-all">
               ⚕️
             </div>
-            <span className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent group-hover:scale-105 transition-transform">MediNest</span>
+            <span className="text-2xl font-black bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent uppercase tracking-tighter">MediNest</span>
           </Link>
 
           {/* Nav Links - Role Based Separation */}
           <div className="hidden lg:flex space-x-2 items-center">
             {/* Demo Role Switcher */}
-            <div className="flex bg-slate-100 p-1 rounded-xl mr-4 border border-slate-200">
+            <div className="flex bg-slate-50 p-1 rounded-2xl mr-6 border-2 border-slate-100 shadow-inner">
               <button 
                 onClick={() => navigate('/asha/dashboard')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-black transition-all ${location.pathname.includes('/asha') ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-500 hover:text-slate-700'}`}
+                className={`px-4 py-2 rounded-xl text-[10px] font-black transition-all uppercase tracking-widest ${location.pathname.includes('/asha') ? 'bg-slate-900 text-white shadow-lg' : 'text-slate-400 hover:text-slate-600'}`}
               >
-                ASHA PORTAL
+                {t('ashaRole')}
               </button>
               <button 
                 onClick={() => navigate('/mother/home')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-black transition-all ${location.pathname.includes('/mother') ? 'bg-rose-500 text-white shadow-md' : 'text-slate-500 hover:text-slate-700'}`}
+                className={`px-4 py-2 rounded-xl text-[10px] font-black transition-all uppercase tracking-widest ${location.pathname.includes('/mother') ? 'bg-rose-600 text-white shadow-lg' : 'text-slate-400 hover:text-slate-600'}`}
               >
-                MOTHER APP
+                {t('motherRole')}
               </button>
             </div>
 
             {location.pathname.includes('/asha') ? (
               <>
-                <NavLink to="/asha/dashboard" label="Dashboard" icon="📊" />
-                <NavLink to="/asha/plan" label="Visit Plan" icon="📋" />
-                <NavLink to="/asha/route" label="Route Map" icon="📍" />
+                <NavLink to="/asha/dashboard" label={t('dashboard')} icon="📊" />
+                <NavLink to="/asha/plan" label={t('visitPlan')} icon="📋" />
+                <NavLink to="/asha/route" label={t('routeMap')} icon="📍" />
                 <NavLink to="/asha-voice-dashboard" label="Voice Register" icon="🎙️" />
               </>
             ) : location.pathname.includes('/mother') ? (
               <>
-                <NavLink to="/mother/home" label="My Home" icon="🏠" />
-                <NavLink to="/mother/nutrition" label="Nutrition" icon="🥗" />
-                <NavLink to="/mother/analyze" label="AI Reports" icon="📄" />
+                <NavLink to="/mother/home" label={t('myHome')} icon="🏠" />
+                <NavLink to="/mother/nutrition" label={t('nutrition')} icon="🥗" />
+                <NavLink to="/mother/analyze" label={t('aiReports')} icon="📄" />
                 <NavLink to="/mother-dashboard" label="Maternal Hub" icon="🤰" />
-                <NavLink to="/hospitals" label="Hospitals" icon="🏥" />
+                <NavLink to="/hospitals" label={t('hospitals')} icon="🏥" />
               </>
             ) : (
               <>
-                <NavLink to="/" label="Home" icon="🏠" />
-                <NavLink to="/asha/dashboard" label="ASHA Portal" icon="👩‍⚕️" />
-                <NavLink to="/mother/home" label="Mother App" icon="🤰" />
+                <NavLink to="/" label={t('home')} icon="🏠" />
+                <NavLink to="/asha/dashboard" label={t('ashaPortal')} icon="👩‍⚕️" />
+                <NavLink to="/mother/home" label={t('motherApp')} icon="🤰" />
                 <NavLink to="/schemes" label="Schemes" icon="📜" />
                 <NavLink to="/medicine-checker" label="Medicine" icon="💊" />
               </>
             )}
             
-            <div className="h-6 w-px bg-gray-200 mx-2"></div>
-            <NavLink to="/chatbot" label="AI Assistant" icon="💬" />
+            <div className="h-8 w-0.5 bg-slate-100 mx-4 rounded-full"></div>
+            <NavLink to="/chatbot" label={t('aiAssistant')} icon="💬" />
           </div>
 
           {/* User Menu - Enhanced */}
-          <div className="flex items-center space-x-4">
+          <div className="flex items-center space-x-6">
             {/* Language Toggle */}
             <LanguageToggle />
             
             {user && (
               <Link
                 to="/profile"
-                className="text-sm font-bold text-gray-700 hover:text-blue-600 transition duration-200 flex items-center gap-2 px-3 py-2 hover:bg-blue-50 rounded-lg"
+                className="text-[10px] font-black text-slate-400 uppercase tracking-widest hover:text-blue-600 transition-all flex items-center gap-3 px-4 py-2.5 bg-slate-50 rounded-2xl border-2 border-slate-100 hover:border-blue-200"
               >
-                <span className="text-lg">👤</span> {typeof user.name === 'string' ? user.name : typeof user.email === 'string' ? user.email : 'User'}
+                <span className="text-xl">👤</span> 
+                {typeof user.name === 'string' ? user.name : typeof user.email === 'string' ? user.email : 'User'}
               </Link>
             )}
+            
             {user ? (
               <button
                 onClick={handleLogout}
-                className="px-4 py-2 bg-gradient-to-r from-red-500 to-pink-600 text-white rounded-lg hover:shadow-lg hover:scale-105 transition-all duration-200 font-bold flex items-center gap-2 shadow-md"
+                className="px-6 py-3 bg-slate-900 text-white rounded-2xl hover:bg-black hover:shadow-2xl hover:scale-105 transition-all duration-300 font-black text-[10px] uppercase tracking-widest flex items-center gap-3 shadow-xl active:scale-95"
               >
-                <span>🚪</span> Logout
+                🚪 {t('logout')}
               </button>
             ) : (
               <Link
                 to="/login"
-                className="px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-lg hover:shadow-lg hover:scale-105 transition-all duration-200 font-bold shadow-md"
+                className="px-8 py-3 bg-blue-600 text-white rounded-2xl hover:bg-blue-700 hover:shadow-2xl hover:scale-105 transition-all duration-300 font-black text-[10px] uppercase tracking-widest shadow-xl shadow-blue-100 active:scale-95"
               >
-                Login
+                {t('login')}
               </Link>
             )}
           </div>
@@ -126,10 +129,11 @@ function NavLink({ to, label, icon }) {
   return (
     <Link
       to={to}
-      className="px-4 py-2 text-gray-700 font-semibold hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all duration-200 flex items-center gap-1.5 group smooth-transition"
+      className="px-4 py-2 text-slate-400 font-black text-[10px] uppercase tracking-widest hover:text-slate-900 transition-all flex items-center gap-2 group relative"
     >
-      <span className="text-lg group-hover:scale-125 transition-transform">{icon}</span>
-      <span className="group-hover:translate-x-1 transition-transform">{label}</span>
+      <span className="text-xl group-hover:scale-125 group-hover:rotate-12 transition-all">{icon}</span>
+      <span className="group-hover:translate-x-1 transition-all">{label}</span>
+      <div className="absolute bottom-0 left-4 right-4 h-1 bg-blue-600 scale-x-0 group-hover:scale-x-100 transition-transform origin-left rounded-full"></div>
     </Link>
   );
 }

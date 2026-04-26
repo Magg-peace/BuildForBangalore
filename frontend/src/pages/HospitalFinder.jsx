@@ -483,7 +483,7 @@ export default function HospitalFinder() {
                             {h.phone}
                           </a>
                         </p>
-                        <p className="flex items-center gap-1 text-xs">
+                        <p className="flex items-center gap-1 text-sm">
                           <span>🌐</span>
                           <a href={h.website} target="_blank" rel="noopener noreferrer" className="underline hover:opacity-80 truncate">
                             {t('visitWebsite')}
@@ -562,7 +562,7 @@ export default function HospitalFinder() {
               }`}
             >
               <span>🗺️</span>
-              {showMap ? 'Hide Map' : 'View Map'}
+              {showMap ? t('hideMap') : t('viewMap')}
             </button>
             <a
               href={`https://www.google.com/maps/search/hospitals+in+bangalore/@13.0050,77.5850,12z`}
@@ -571,7 +571,7 @@ export default function HospitalFinder() {
               className="px-6 py-3 bg-blue-500 text-white rounded-lg font-semibold hover:bg-blue-600 transition text-center flex items-center justify-center gap-2"
             >
               <span>🌍</span>
-              Open in Google Maps
+              {t('openInGoogleMaps')}
             </a>
             {userLocation && (
               <a
@@ -581,7 +581,7 @@ export default function HospitalFinder() {
                 className="px-6 py-3 bg-purple-500 text-white rounded-lg font-semibold hover:bg-purple-600 transition text-center flex items-center justify-center gap-2"
               >
                 <span>📍</span>
-                View From My Location
+                {t('viewFromMyLocation')}
               </a>
             )}
           </div>
@@ -592,7 +592,7 @@ export default function HospitalFinder() {
           <div className="mb-8 rounded-xl overflow-hidden shadow-2xl border-4 border-blue-500">
             <div className="bg-gradient-to-r from-blue-500 to-purple-600 text-white p-4 font-bold flex items-center gap-2">
               <span>🗺️</span>
-              Real-Time Hospital Locations Map ({hospitals.length} Hospitals)
+              {t('hospitalLocationsMap')} ({hospitals.length} {t('hospitals')})
               {userLocation && <span className="ml-auto text-sm">📍 {userLocation.name}</span>}
             </div>
             
@@ -689,7 +689,7 @@ export default function HospitalFinder() {
                       className="text-xs fill-red-700 font-bold pointer-events-none"
                       fontSize="10"
                     >
-                      YOU
+                      {t('you')}
                     </text>
                   </g>
                 )}
@@ -700,15 +700,15 @@ export default function HospitalFinder() {
                 <div className="space-y-2">
                   <div className="flex items-center gap-2">
                     <div className="w-3 h-3 rounded-full bg-red-500"></div>
-                    <span>Your Location</span>
+                    <span>{t('yourLocation')}</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <div className="w-3 h-3 rounded-full bg-green-500"></div>
-                    <span>Recommended</span>
+                    <span>{t('recommended')}</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <div className="w-3 h-3 rounded-full bg-blue-500"></div>
-                    <span>Hospitals</span>
+                    <span>{t('hospitals')}</span>
                   </div>
                 </div>
               </div>
@@ -716,7 +716,7 @@ export default function HospitalFinder() {
 
             {/* Hospital Markers Info */}
             <div className="bg-white p-4 border-t max-h-48 overflow-y-auto">
-              <h3 className="font-bold text-gray-800 mb-3">📍 Hospital Locations on Map:</h3>
+              <h3 className="font-bold text-gray-800 mb-3">📍 {t('hospitalLocationsMap')}:</h3>
               <div className="space-y-2 text-sm">
                 {hospitals.map((h, idx) => (
                   <div
@@ -730,9 +730,9 @@ export default function HospitalFinder() {
                     <span className="font-bold text-blue-600 min-w-6">{idx + 1}.</span>
                     <div className="flex-1">
                       <p className="font-semibold">{h.name}</p>
-                      <p className="text-gray-600 text-xs">{h.city}, {h.state}</p>
-                      {typeof h.distance === 'number' && (
-                        <p className="text-blue-600 font-bold text-xs">📏 {h.distance} km away</p>
+                      <p className="text-gray-600 text-xs">{h.address}</p>
+                      {typeof h.dist === 'number' && (
+                        <p className="text-blue-600 font-bold text-xs">📏 {h.dist} km {t('away')}</p>
                       )}
                     </div>
                   </div>
@@ -745,12 +745,12 @@ export default function HospitalFinder() {
         {/* Filter Controls */}
         {hospitals.length > 0 && (
           <div className="mb-6 bg-white rounded-xl shadow-lg p-6">
-            <h3 className="text-lg font-bold text-gray-800 mb-4">🔍 Filter & Sort Hospitals</h3>
+            <h3 className="text-lg font-bold text-gray-800 mb-4">🔍 {t('filterSortHospitals')}</h3>
             <div className="grid md:grid-cols-4 gap-6">
               {/* Distance Filter */}
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-3">
-                  📏 Distance: Up to {filterDistance} km
+                  📏 {t('distanceLabel')}: {t('upTo')} {filterDistance} km
                 </label>
                 <input
                   type="range"
@@ -769,54 +769,54 @@ export default function HospitalFinder() {
               {/* Area Filter */}
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-2">
-                  📍 Area Filter
+                  📍 {t('areaFilter')}
                 </label>
                 <select
                   value={filterArea}
                   onChange={(e) => setFilterArea(e.target.value)}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                 >
-                  <option value="all">All Areas</option>
-                  <option value="North Bangalore">North Bangalore</option>
-                  <option value="South Bangalore">South Bangalore</option>
-                  <option value="East Bangalore">East Bangalore</option>
-                  <option value="Central Bangalore">Central Bangalore</option>
+                  <option value="all">{t('allAreas')}</option>
+                  <option value="North Bangalore">{t('northBangalore')}</option>
+                  <option value="South Bangalore">{t('southBangalore')}</option>
+                  <option value="East Bangalore">{t('eastBangalore')}</option>
+                  <option value="Central Bangalore">{t('centralBangalore')}</option>
                 </select>
               </div>
 
               {/* Hospital Type Filter */}
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-2">
-                  🏢 Hospital Type
+                  🏢 {t('hospitalType')}
                 </label>
                 <select
                   value={filterType}
                   onChange={(e) => setFilterType(e.target.value)}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                 >
-                  <option value="all">All Types</option>
-                  <option value="Private">Private Hospitals</option>
-                  <option value="Government">Government Hospitals</option>
+                  <option value="all">{t('allTypes')}</option>
+                  <option value="Private">{t('privateHospitals')}</option>
+                  <option value="Government">{t('governmentHospitals')}</option>
                 </select>
               </div>
 
               {/* Service Filter */}
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-2">
-                  🏥 Specialized Services
+                  🏥 {t('specializedServicesLabel')}
                 </label>
                 <select
                   value={filterService}
                   onChange={(e) => setFilterService(e.target.value)}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
                 >
-                  <option value="all">All Services</option>
-                  <option value="pregnancy">👶 Pregnancy Care</option>
-                  <option value="delivery">👶 Delivery</option>
-                  <option value="ivf">🔬 IVF</option>
-                  <option value="fertility">🔬 Fertility Treatment</option>
-                  <option value="nicu">🍼 NICU</option>
-                  <option value="gynecology">👩‍⚕️ Gynecology</option>
+                  <option value="all">{t('allServices')}</option>
+                  <option value="pregnancy">👶 {t('pregnancycare')}</option>
+                  <option value="delivery">👶 {t('delivery')}</option>
+                  <option value="ivf">🔬 {t('ivf')}</option>
+                  <option value="fertility">🔬 {t('fertilitytreatment')}</option>
+                  <option value="nicu">🍼 {t('nicu')}</option>
+                  <option value="gynecology">👩‍⚕️ {t('gynecology')}</option>
                 </select>
               </div>
             </div>
@@ -824,7 +824,7 @@ export default function HospitalFinder() {
             {/* Active Filters Info */}
             <div className="mt-4 pt-4 border-t flex items-center justify-between">
               <div className="text-sm text-gray-600">
-                Showing <span className="font-bold text-blue-600">{filteredHospitals.length}</span> of <span className="font-bold">{hospitals.length}</span> hospitals
+                {t('showing')} <span className="font-bold text-blue-600">{filteredHospitals.length}</span> {t('of')} <span className="font-bold">{hospitals.length}</span> {t('hospitals')}
               </div>
               <button
                 onClick={() => {
@@ -835,7 +835,7 @@ export default function HospitalFinder() {
                 }}
                 className="px-4 py-2 text-sm bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition font-semibold"
               >
-                🔄 Reset Filters
+                🔄 {t('resetFilters')}
               </button>
             </div>
           </div>
@@ -861,7 +861,7 @@ export default function HospitalFinder() {
                 {/* Recommended Badge */}
                 {isRecommended && (
                   <div className="absolute top-4 right-4 bg-gradient-to-r from-green-400 to-green-600 text-white px-3 py-1 rounded-full text-xs font-bold shadow-lg z-10">
-                    ✅ Recommended
+                    ✅ {t('recommended')}
                   </div>
                 )}
 
@@ -896,7 +896,7 @@ export default function HospitalFinder() {
                     <div className={`flex gap-2 text-sm p-3 rounded-lg border ${isRecommended ? 'bg-green-50 border-green-200' : 'bg-blue-50 border-blue-200'}`}>
                       <span className="text-lg">📞</span>
                       <div className="flex-1">
-                        <p className="text-gray-600 text-xs">Call Now</p>
+                        <p className="text-gray-600 text-xs">{t('callNow')}</p>
                         <a href={`tel:${h.phone}`} className={`font-bold hover:underline block ${isRecommended ? 'text-green-600' : 'text-blue-600'}`}>
                           {h.phone}
                         </a>
@@ -915,8 +915,8 @@ export default function HospitalFinder() {
                     <div className="flex flex-wrap gap-1">
                       {(Array.isArray(h.services) ? h.services : h.services.split(',')).slice(0, 2).map((s, i) => {
                         const serviceName = typeof s === 'string' ? s.trim() : s;
-                        const serviceKey = serviceName.toLowerCase().replace(/\s+/g, '').replace(/-/g, '');
-                        const translatedService = t(serviceName.toLowerCase().replace(/\s+/g, '').replace(/\-/g, '') || serviceName);
+                        const serviceKey = serviceName.toLowerCase().replace(/\s+/g, '').replace(/\-/g, '');
+                        const translatedService = t(serviceKey) || serviceName;
                         return (
                           <span key={i} className={`px-2 py-1 rounded text-xs font-medium ${isRecommended ? 'bg-green-100 text-green-700' : 'bg-blue-100 text-blue-700'}`}>
                             {translatedService}
@@ -937,7 +937,7 @@ export default function HospitalFinder() {
                     onClick={(e) => e.stopPropagation()}
                     className={`block px-3 py-2 text-white rounded-lg font-semibold transition text-center text-sm bg-purple-500 hover:bg-purple-600`}
                   >
-                    🌐 Visit Website
+                    🌐 {t('visitWebsite')}
                   </a>
                   
                   <div className="grid grid-cols-2 gap-2">
@@ -948,7 +948,7 @@ export default function HospitalFinder() {
                         isRecommended ? 'bg-green-500 hover:bg-green-600' : 'bg-blue-500 hover:bg-blue-600'
                       }`}
                     >
-                      📞 Call
+                      📞 {t('call')}
                     </a>
                     <a
                       href={h.bookingUrl}
@@ -959,7 +959,7 @@ export default function HospitalFinder() {
                         isRecommended ? 'bg-emerald-500' : 'bg-green-500'
                       }`}
                     >
-                      💻 Book
+                      💻 {t('book')}
                     </a>
                   </div>
                 </div>
@@ -970,17 +970,17 @@ export default function HospitalFinder() {
         ) : loading ? (
           <div className="text-center py-16">
             <div className="inline-block w-12 h-12 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
-            <p className="mt-4 text-gray-600">Finding nearby hospitals...</p>
+            <p className="mt-4 text-gray-600">{t('findingNearbyHospitals')}</p>
           </div>
         ) : hospitals.length === 0 ? (
           <div className="text-center py-16 bg-white rounded-xl shadow">
-            <p className="text-2xl text-gray-600">🏥 No hospitals found</p>
-            <p className="text-gray-500 mt-2">Enable location or search by city name</p>
+            <p className="text-2xl text-gray-600">🏥 {t('noHospitalsFound')}</p>
+            <p className="text-gray-500 mt-2">{t('enableLocationOrSearch')}</p>
           </div>
         ) : (
           <div className="text-center py-16 bg-white rounded-xl shadow">
-            <p className="text-2xl text-gray-600">🔎 No hospitals match your filters</p>
-            <p className="text-gray-500 mt-2">Try adjusting your distance, area, or hospital type filters</p>
+            <p className="text-2xl text-gray-600">🔎 {t('noMatchFilters')}</p>
+            <p className="text-gray-500 mt-2">{t('tryAdjustFilters')}</p>
             <button
               onClick={() => {
                 setFilterArea('all');
@@ -990,7 +990,7 @@ export default function HospitalFinder() {
               }}
               className="mt-4 px-6 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 font-semibold transition"
             >
-              🔄 Reset Filters
+              🔄 {t('resetFilters')}
             </button>
           </div>
         )}
@@ -1012,10 +1012,10 @@ export default function HospitalFinder() {
                 <div className="flex-1">
                   <h2 className="text-3xl font-bold">{selectedHospital.name}</h2>
                   {selectedHospital.type && (
-                    <span className="inline-block mt-1 px-3 py-1 bg-white/20 rounded text-sm font-semibold">🏢 {selectedHospital.type}</span>
+                    <span className="inline-block mt-1 px-3 py-1 bg-white/20 rounded text-sm font-semibold">🏢 {t(selectedHospital.type.toLowerCase()) || selectedHospital.type}</span>
                   )}
                   {selectedHospital.area && (
-                    <span className="inline-block mt-1 ml-2 px-3 py-1 bg-white/20 rounded text-sm font-semibold">📍 {selectedHospital.area}</span>
+                    <span className="inline-block mt-1 ml-2 px-3 py-1 bg-white/20 rounded text-sm font-semibold">📍 {t(selectedHospital.area.toLowerCase().replace(/\s+/g, '')) || selectedHospital.area}</span>
                   )}
                   <div className="flex items-center gap-3 mt-3">
                     <span className="flex items-center gap-1">
@@ -1040,22 +1040,22 @@ export default function HospitalFinder() {
             <div className="p-6 space-y-6">
               {/* Contact Section */}
               <div className="bg-blue-50 rounded-lg p-4 border border-blue-200">
-                <h3 className="font-bold text-gray-800 mb-3">📋 Contact Information</h3>
+                <h3 className="font-bold text-gray-800 mb-3">📋 {t('contactInformation')}</h3>
                 <div className="space-y-2 text-sm">
                   <div>
-                    <p className="text-gray-600">Phone</p>
+                    <p className="text-gray-600">{t('phone')}</p>
                     <a href={`tel:${selectedHospital.phone}`} className="text-blue-600 font-bold text-lg hover:underline">
                       {selectedHospital.phone}
                     </a>
                   </div>
                   <div>
-                    <p className="text-gray-600">Email</p>
+                    <p className="text-gray-600">{t('email')}</p>
                     <a href={`mailto:${selectedHospital.email}`} className="text-blue-600 hover:underline">
                       {selectedHospital.email}
                     </a>
                   </div>
                   <div>
-                    <p className="text-gray-600">Website</p>
+                    <p className="text-gray-600">{t('website')}</p>
                     <a href={selectedHospital.website} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
                       {selectedHospital.website}
                     </a>
@@ -1065,25 +1065,25 @@ export default function HospitalFinder() {
 
               {/* Location */}
               <div>
-                <h3 className="font-bold text-gray-800 mb-2">📍 Location</h3>
+                <h3 className="font-bold text-gray-800 mb-2">📍 {t('location')}</h3>
                 <p className="text-gray-700">{selectedHospital.address}</p>
                 {selectedHospital.area && (
-                  <p className="text-sm text-gray-600 mt-1">📌 Area: <span className="font-semibold">{selectedHospital.area}</span></p>
+                  <p className="text-sm text-gray-600 mt-1">📌 {t('area')}: <span className="font-semibold">{t(selectedHospital.area.toLowerCase().replace(/\s+/g, '')) || selectedHospital.area}</span></p>
                 )}
                 {selectedHospital.type && (
-                  <p className="text-sm text-gray-600">🏢 Type: <span className="font-semibold">{selectedHospital.type}</span></p>
+                  <p className="text-sm text-gray-600">🏢 {t('type')}: <span className="font-semibold">{t(selectedHospital.type.toLowerCase()) || selectedHospital.type}</span></p>
                 )}
               </div>
 
               {/* Timings */}
               <div>
-                <h3 className="font-bold text-gray-800 mb-2">🕐 Timings</h3>
+                <h3 className="font-bold text-gray-800 mb-2">🕐 {t('timings')}</h3>
                 <p className="text-gray-700">{selectedHospital.timings}</p>
               </div>
 
               {/* Services */}
               <div>
-                <h3 className="font-bold text-gray-800 mb-3">🏥 Services</h3>
+                <h3 className="font-bold text-gray-800 mb-3">🏥 {t('hospitals')}</h3>
                 <div className="flex flex-wrap gap-2">
                   {(Array.isArray(selectedHospital.services) ? selectedHospital.services : selectedHospital.services.split(',')).map((s, i) => {
                     const serviceName = typeof s === 'string' ? s.trim() : s;
@@ -1105,7 +1105,7 @@ export default function HospitalFinder() {
                 href={`tel:${selectedHospital.phone}`}
                 className="flex-1 px-4 py-3 bg-blue-500 text-white rounded-lg font-bold hover:bg-blue-600 transition text-center text-lg"
               >
-                📞 Call Now
+                📞 {t('callNow')}
               </a>
               <a
                 href={selectedHospital.bookingUrl}
@@ -1113,7 +1113,7 @@ export default function HospitalFinder() {
                 rel="noopener noreferrer"
                 className="flex-1 px-4 py-3 bg-green-500 text-white rounded-lg font-bold hover:bg-green-600 transition text-center text-lg"
               >
-                💻 Book Appointment
+                💻 {t('bookAppointment')}
               </a>
             </div>
           </div>

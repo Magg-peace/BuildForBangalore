@@ -23,9 +23,9 @@ export default function EmergencyActions() {
     } else {
       // Default emergency contacts
       setEmergencyContacts([
-        { name: 'Emergency', phone: '911/108', type: 'emergency' },
-        { name: 'Local Hospital', phone: 'Add your hospital contact', type: 'hospital' },
-        { name: 'Doctor', phone: 'Add your doctor contact', type: 'doctor' }
+        { name: 'Emergency Services', phone: '108', type: 'emergency' },
+        { name: 'Police Help', phone: '100', type: 'emergency' },
+        { name: 'Women Helpline', phone: '1091', type: 'emergency' }
       ]);
     }
   };
@@ -53,14 +53,13 @@ export default function EmergencyActions() {
   };
 
   const getDirections = () => {
-    if (userLocation && nearbyHospitals.length > 0) {
-      const hospital = nearbyHospitals[0];
+    if (userLocation) {
       window.open(
-        `https://www.google.com/maps/dir/?api=1&origin=${userLocation.lat},${userLocation.lng}&destination=${hospital.lat},${hospital.lng}`,
+        `https://www.google.com/maps/search/hospital/@${userLocation.lat},${userLocation.lng},14z`,
         '_blank'
       );
     } else {
-      alert('Could not find nearby hospital or location');
+      window.open(`https://www.google.com/maps/search/hospital+near+me`, '_blank');
     }
   };
 
@@ -79,101 +78,97 @@ export default function EmergencyActions() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-red-50 via-pink-50 to-orange-50 p-6">
-      <div className="max-w-6xl mx-auto">
+    <div className="min-h-screen bg-[#fef2f2] pb-20 font-sans">
+      <div className="max-w-4xl mx-auto px-6 pt-10">
         {/* Critical Alert Header */}
-        <div className="bg-gradient-to-r from-red-600 to-red-700 rounded-3xl shadow-2xl p-8 mb-8 text-white slide-up">
-          <h1 className="text-4xl font-bold mb-2 flex items-center gap-3">
-            <span className="text-5xl animate-pulse">🚨</span> {t('emergencyActions')}
-          </h1>
-          <p className="text-red-100">Immediate help when you need it most</p>
+        <div className="bg-gradient-to-br from-red-600 to-rose-700 rounded-[3rem] shadow-2xl p-10 mb-10 text-white relative overflow-hidden animate-slide-down">
+          <div className="absolute right-0 top-0 w-64 h-64 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"></div>
+          <div className="relative z-10">
+            <div className="flex items-center gap-4 mb-4">
+              <div className="w-16 h-16 bg-white/20 backdrop-blur-md rounded-2xl flex items-center justify-center text-4xl animate-pulse shadow-lg">🚨</div>
+              <h1 className="text-4xl font-black tracking-tight uppercase">
+                {t('emergencyActions')}
+              </h1>
+            </div>
+            <p className="text-red-100 font-bold text-lg">{t('immediateHelp')}</p>
+          </div>
         </div>
 
         {/* Main Emergency Buttons */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
           {/* Call Emergency */}
           <button
-            onClick={() => callEmergency('911')}
-            className="group relative overflow-hidden rounded-3xl p-8 bg-gradient-to-br from-red-500 to-red-700 text-white shadow-2xl hover:scale-105 transition-transform duration-300 slide-up"
+            onClick={() => callEmergency('108')}
+            className="group relative overflow-hidden rounded-[2.5rem] p-8 bg-white border-2 border-red-100 text-slate-900 shadow-xl hover:shadow-2xl hover:scale-[1.02] transition-all duration-300 animate-slide-up"
           >
-            <div className="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 transition"></div>
-            <div className="relative text-center">
-              <div className="text-6xl mb-4 group-hover:scale-125 transition-transform">📞</div>
-              <h3 className="text-2xl font-bold mb-2">{t('callEmergency')}</h3>
-              <p className="text-sm text-red-100 mb-4">Immediate ambulance</p>
-              <div className="text-3xl font-bold">911/108</div>
+            <div className="text-center">
+              <div className="w-20 h-20 bg-red-100 rounded-3xl flex items-center justify-center text-5xl mx-auto mb-6 group-hover:rotate-12 transition-transform">📞</div>
+              <h3 className="text-xl font-black mb-2 uppercase tracking-tight">{t('callEmergency')}</h3>
+              <p className="text-xs text-slate-400 font-bold mb-6 uppercase tracking-widest">{t('immediateAmbulance')}</p>
+              <div className="text-3xl font-black text-red-600 tracking-tighter">108 / 112</div>
             </div>
           </button>
 
           {/* Get Directions */}
           <button
             onClick={getDirections}
-            className="group relative overflow-hidden rounded-3xl p-8 bg-gradient-to-br from-blue-500 to-blue-700 text-white shadow-2xl hover:scale-105 transition-transform duration-300 slide-up"
+            className="group relative overflow-hidden rounded-[2.5rem] p-8 bg-white border-2 border-blue-100 text-slate-900 shadow-xl hover:shadow-2xl hover:scale-[1.02] transition-all duration-300 animate-slide-up"
             style={{ animationDelay: '0.1s' }}
           >
-            <div className="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 transition"></div>
-            <div className="relative text-center">
-              <div className="text-6xl mb-4 group-hover:scale-125 transition-transform">🗺️</div>
-              <h3 className="text-2xl font-bold mb-2">{t('getEmergencyDirections')}</h3>
-              <p className="text-sm text-blue-100 mb-4">Nearest hospital</p>
-              <div className="text-sm font-bold">GPS Enabled</div>
+            <div className="text-center">
+              <div className="w-20 h-20 bg-blue-100 rounded-3xl flex items-center justify-center text-5xl mx-auto mb-6 group-hover:rotate-12 transition-transform">🗺️</div>
+              <h3 className="text-xl font-black mb-2 uppercase tracking-tight">{t('getEmergencyDirections')}</h3>
+              <p className="text-xs text-slate-400 font-bold mb-6 uppercase tracking-widest">{t('nearestHospital')}</p>
+              <div className="text-[10px] font-black bg-blue-600 text-white px-4 py-2 rounded-full inline-block shadow-lg shadow-blue-100 uppercase tracking-[0.2em]">
+                {t('gpsEnabled')}
+              </div>
             </div>
           </button>
 
           {/* SOS Signal */}
           <button
             onClick={sendSOS}
-            className="group relative overflow-hidden rounded-3xl p-8 bg-gradient-to-br from-orange-500 to-orange-700 text-white shadow-2xl hover:scale-105 transition-transform duration-300 slide-up"
+            className="group relative overflow-hidden rounded-[2.5rem] p-8 bg-white border-2 border-amber-100 text-slate-900 shadow-xl hover:shadow-2xl hover:scale-[1.02] transition-all duration-300 animate-slide-up"
             style={{ animationDelay: '0.2s' }}
           >
-            <div className="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 transition"></div>
-            <div className="relative text-center">
-              <div className="text-6xl mb-4 group-hover:scale-125 transition-transform">🆘</div>
-              <h3 className="text-2xl font-bold mb-2">{t('sosSignal')}</h3>
-              <p className="text-sm text-orange-100 mb-4">{t('alertEmergency')}</p>
-              <div className="text-sm font-bold">{t('shareAlert')}</div>
+            <div className="text-center">
+              <div className="w-20 h-20 bg-amber-100 rounded-3xl flex items-center justify-center text-5xl mx-auto mb-6 group-hover:rotate-12 transition-transform">🆘</div>
+              <h3 className="text-xl font-black mb-2 uppercase tracking-tight">{t('sosSignal')}</h3>
+              <p className="text-xs text-slate-400 font-bold mb-6 uppercase tracking-widest">{t('alertEmergency')}</p>
+              <div className="text-[10px] font-black bg-amber-500 text-white px-4 py-2 rounded-full inline-block shadow-lg shadow-amber-100 uppercase tracking-[0.2em]">
+                {t('shareAlert')}
+              </div>
             </div>
           </button>
         </div>
 
         {/* Emergency Contacts */}
-        <div className="bg-white rounded-3xl shadow-xl p-8 mb-8 slide-up" style={{ animationDelay: '0.3s' }}>
-          <h2 className="text-3xl font-bold mb-6 flex items-center gap-3">
-            <span className="text-4xl">📱</span> {t('emergencyContacts')}
+        <div className="bg-white rounded-[3rem] shadow-xl p-10 mb-10 animate-slide-up" style={{ animationDelay: '0.3s' }}>
+          <h2 className="text-2xl font-black text-slate-900 mb-8 flex items-center gap-4 uppercase tracking-tight">
+            <span className="w-12 h-12 bg-rose-100 rounded-2xl flex items-center justify-center text-2xl shadow-inner">📱</span> 
+            {t('emergencyContacts')}
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {emergencyContacts.map((contact, idx) => (
               <div
                 key={idx}
-                className={`p-4 rounded-2xl border-l-4 hover:shadow-lg transition-all cursor-pointer group ${
-                  contact.type === 'emergency'
-                    ? 'bg-red-50 border-red-500'
-                    : contact.type === 'hospital'
-                    ? 'bg-blue-50 border-blue-500'
-                    : 'bg-green-50 border-green-500'
-                }`}
+                className="p-6 rounded-[2rem] bg-slate-50 border-2 border-slate-100 hover:border-red-200 transition-all group flex items-center justify-between gap-6"
               >
-                <div className="flex justify-between items-start mb-3">
-                  <div>
-                    <h3 className="font-bold text-gray-900">{contact.name}</h3>
-                    <p className="text-sm text-gray-600 font-mono">{contact.phone}</p>
+                <div className="flex items-center gap-4">
+                  <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-2xl shadow-sm border border-slate-100">
+                    {contact.type === 'emergency' ? '🚨' : contact.type === 'hospital' ? '🏥' : '👨‍⚕️'}
                   </div>
-                  {contact.type === 'emergency' && <span className="text-2xl">🚨</span>}
-                  {contact.type === 'hospital' && <span className="text-2xl">🏥</span>}
-                  {contact.type === 'doctor' && <span className="text-2xl">👨‍⚕️</span>}
+                  <div>
+                    <h3 className="font-black text-slate-900">{contact.name}</h3>
+                    <p className="text-xs font-black text-red-600 tracking-wider mt-1">{contact.phone}</p>
+                  </div>
                 </div>
                 <button
                   onClick={() => callEmergency(contact.phone)}
-                  className={`w-full py-2 rounded-lg font-semibold transition-all group-hover:scale-105 ${
-                    contact.type === 'emergency'
-                      ? 'bg-red-500 hover:bg-red-600 text-white'
-                      : contact.type === 'hospital'
-                      ? 'bg-blue-500 hover:bg-blue-600 text-white'
-                      : 'bg-green-500 hover:bg-green-600 text-white'
-                  }`}
+                  className="w-12 h-12 bg-red-600 text-white rounded-2xl flex items-center justify-center shadow-lg shadow-red-100 hover:scale-110 active:scale-95 transition-all"
                 >
-                  {t('callNow')}
+                  📞
                 </button>
               </div>
             ))}
@@ -181,90 +176,93 @@ export default function EmergencyActions() {
         </div>
 
         {/* Emergency Signs - Warning */}
-        <div className="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-3xl shadow-xl p-8 mb-8 border-l-8 border-yellow-600 slide-up" style={{ animationDelay: '0.4s' }}>
-          <h2 className="text-3xl font-bold mb-6 flex items-center gap-3 text-yellow-900">
-            <span className="text-4xl">⚠️</span> {t('emergencyWarning')}
-          </h2>
+        <div className="bg-white rounded-[3rem] shadow-xl p-10 mb-10 border-l-[12px] border-amber-500 animate-slide-up relative overflow-hidden" style={{ animationDelay: '0.4s' }}>
+          <div className="absolute right-0 top-0 w-64 h-64 bg-amber-50 rounded-full -translate-y-1/2 translate-x-1/2 -z-0"></div>
+          <div className="relative z-10">
+            <h2 className="text-2xl font-black text-amber-900 mb-8 flex items-center gap-4 uppercase tracking-tight">
+              <span className="w-12 h-12 bg-amber-100 rounded-2xl flex items-center justify-center text-2xl shadow-inner">⚠️</span> 
+              {t('emergencyWarning')}
+            </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {[
-              '🩸 Heavy vaginal bleeding (soaking more than one pad per hour)',
-              '🤕 Severe headache with visual changes or dizziness',
-              '🫀 Chest pain or difficulty breathing',
-              '🔥 High fever (>101°F / 38.3°C)',
-              '💔 Severe abdominal pain or cramping',
-              '👂 Ringing in ears or sudden hearing loss',
-              '🚫 Loss of consciousness or seizures',
-              '⏱️ Signs of preterm labor before 37 weeks',
-              '🌬️ Water breaking (even if painless)',
-              '🎯 Severe swelling in face, hands, or legs'
-            ].map((sign, idx) => (
-              <div key={idx} className="flex items-center gap-3 p-3 bg-white rounded-lg hover:bg-red-50 transition">
-                <span className="text-2xl flex-shrink-0">{sign.split(' ')[0]}</span>
-                <span className="text-gray-800 text-sm">{sign.substring(2)}</span>
-              </div>
-            ))}
-          </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {[
+                { icon: '🩸', label: t('heavyBleeding') },
+                { icon: '🤕', label: t('severeHeadache') },
+                { icon: '🫀', label: t('chestPain') },
+                { icon: '🔥', label: t('highFever') },
+                { icon: '💔', label: t('severeAbdominalPain') },
+                { icon: '👂', label: t('visionChanges') },
+                { icon: '🚫', label: t('lossOfConsciousness') },
+                { icon: '🌬️', label: t('waterBreaking') },
+                { icon: '🎯', label: t('severeSwelling') }
+              ].map((sign, idx) => (
+                <div key={idx} className="flex items-center gap-4 p-4 bg-slate-50/50 rounded-2xl hover:bg-red-50 transition-all border border-slate-100">
+                  <span className="text-3xl flex-shrink-0">{sign.icon}</span>
+                  <span className="text-slate-800 text-xs font-black uppercase tracking-tight leading-tight">{sign.label}</span>
+                </div>
+              ))}
+            </div>
 
-          <div className="mt-6 p-4 bg-red-100 border-2 border-red-500 rounded-xl">
-            <p className="text-red-900 font-bold">
-              ⚠️ If you experience any of these signs, DO NOT WAIT. Call emergency immediately: 911 or 108
-            </p>
+            <div className="mt-10 p-6 bg-red-600 rounded-3xl shadow-xl shadow-red-100">
+              <p className="text-white font-black text-center text-sm uppercase tracking-widest leading-relaxed">
+                {t('doNotWait')}
+              </p>
+            </div>
           </div>
         </div>
 
         {/* First Aid Quick Guide */}
-        <div className="bg-white rounded-3xl shadow-xl p-8 slide-up" style={{ animationDelay: '0.5s' }}>
-          <h2 className="text-3xl font-bold mb-6 flex items-center gap-3">
-            <span className="text-4xl">🏥</span> {t('firstAidGuide')}
+        <div className="bg-white rounded-[3rem] shadow-xl p-10 animate-slide-up" style={{ animationDelay: '0.5s' }}>
+          <h2 className="text-2xl font-black text-slate-900 mb-10 flex items-center gap-4 uppercase tracking-tight">
+            <span className="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center text-2xl shadow-inner">🏥</span> 
+            {t('firstAidGuide')}
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {[
               {
-                title: 'Severe Bleeding',
+                title: t('heavyBleeding'),
                 steps: [
-                  'Call 911/108 immediately',
-                  'Lie down and keep legs elevated',
-                  'Apply pressure with clean cloth',
-                  'Note color and amount for medical team'
+                  t('call911'),
+                  t('lieDownElevate'),
+                  t('applyPressure')
                 ]
               },
               {
-                title: 'Chest Pain',
+                title: t('highFever'),
                 steps: [
-                  'Stop all activity immediately',
-                  'Call 911/108',
-                  'Sit or lie down in comfortable position',
-                  'Loosen tight clothing'
+                  t('stayHydrated'),
+                  t('applyPressure'),
+                  t('call911')
                 ]
               },
               {
-                title: 'High Fever',
+                title: t('severeHeadache'),
                 steps: [
-                  'Take temperature',
-                  'Drink water to stay hydrated',
-                  'Cool compress on forehead',
-                  'Call doctor if >101°F'
+                  t('restDarkRoom'),
+                  t('applyPressure'),
+                  t('visionChanges')
                 ]
               },
               {
-                title: 'Severe Headache',
+                title: t('chestPain'),
                 steps: [
-                  'Rest in dark, quiet room',
-                  'Apply cold compress',
-                  'Stay hydrated',
-                  'Call doctor if vision changes'
+                  t('call911'),
+                  t('lieDownElevate'),
+                  t('stayHydrated')
                 ]
               }
             ].map((guide, idx) => (
-              <div key={idx} className="p-6 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl border-l-4 border-blue-500">
-                <h3 className="text-lg font-bold text-gray-900 mb-4">{guide.title}</h3>
-                <ol className="space-y-2">
+              <div key={idx} className="p-8 bg-blue-50/50 rounded-[2.5rem] border-2 border-blue-100 hover:border-blue-300 transition-all">
+                <h3 className="text-lg font-black text-slate-900 mb-6 uppercase tracking-tight flex items-center gap-3">
+                  <span className="w-2 h-8 bg-blue-600 rounded-full"></span>
+                  {guide.title}
+                </h3>
+                <ol className="space-y-4">
                   {guide.steps.map((step, stepIdx) => (
-                    <li key={stepIdx} className="flex gap-3">
-                      <span className="flex-shrink-0 font-bold text-blue-600">{stepIdx + 1}.</span>
-                      <span className="text-gray-700">{step}</span>
+                    <li key={stepIdx} className="flex gap-4 items-start">
+                      <span className="w-6 h-6 bg-white rounded-full flex-shrink-0 flex items-center justify-center text-[10px] font-black text-blue-600 shadow-sm border border-blue-100">{stepIdx + 1}</span>
+                      <span className="text-slate-600 font-bold text-xs uppercase tracking-tight">{step}</span>
                     </li>
                   ))}
                 </ol>

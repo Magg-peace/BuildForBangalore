@@ -40,141 +40,151 @@ export default function LandingPage() {
   ];
 
   const stats = [
-    { number: '12+', label: 'Top Hospitals', icon: '🏥' },
-    { number: '100+', label: 'AI Q&A Pairs', icon: '🤖' },
-    { number: '10+', label: 'Government Schemes', icon: '💰' },
-    { number: '24/7', label: 'Smart Support', icon: '🆘' }
+    { number: '12+', label: t('topHospitals'), icon: '🏥' },
+    { number: '100+', label: t('aiQAPairs'), icon: '🤖' },
+    { number: '10+', label: t('govSchemesStat'), icon: '💰' },
+    { number: '24/7', label: t('smartSupport'), icon: '🆘' }
   ];
 
   const testimonials = [
     {
-      name: 'Priya Sharma',
-      role: 'Expectant Mother',
+      name: t('priyaName'),
+      role: t('priyaRole'),
       image: '👩‍🦰',
-      quote: 'MediNest has been a lifesaver! From finding hospitals to checking medicine safety, everything is in one place.'
+      quote: t('priyaQuote')
     },
     {
-      name: 'Dr. Rajesh Kumar',
-      role: 'Pediatrician',
+      name: t('rajeshName'),
+      role: t('rajeshRole'),
       image: '👨‍⚕️',
-      quote: 'The AI chatbot provides accurate health information. Highly recommend for maternal healthcare.'
+      quote: t('rajeshQuote')
     },
     {
-      name: 'Asha Kumari',
-      role: 'ASHA Worker',
+      name: t('ashaName'),
+      role: t('ashaRole'),
       image: '👩‍⚕️',
-      quote: 'The ASHA worker module has made tracking patient visits so much easier and organized.'
+      quote: t('ashaQuote')
     }
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-white via-blue-50 to-indigo-50">
+    <div className="min-h-screen bg-[#f8fafc] font-sans">
       {/* Background floaters */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 left-10 w-40 h-40 bg-blue-400 rounded-full opacity-5 filter blur-3xl float"></div>
-        <div className="absolute bottom-32 right-20 w-52 h-52 bg-indigo-400 rounded-full opacity-5 filter blur-3xl float-slow"></div>
-        <div className="absolute top-1/2 -left-20 w-64 h-64 bg-purple-300 rounded-full opacity-3 filter blur-3xl float-slower"></div>
+      <div className="fixed inset-0 overflow-hidden pointer-events-none -z-10">
+        <div className="absolute top-20 left-10 w-96 h-96 bg-blue-100/50 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-32 right-20 w-96 h-96 bg-indigo-100/50 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '2s' }}></div>
       </div>
 
       {/* Navigation */}
-      <nav className="fixed top-0 w-full bg-white/80 backdrop-blur-xl z-50 border-b border-gray-200/50 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+      <nav className="fixed top-0 w-full bg-white/80 backdrop-blur-2xl z-50 border-b border-slate-100 shadow-sm">
+        <div className="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
           <div className="flex items-center space-x-3 group">
-            <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-2xl flex items-center justify-center text-white font-bold text-xl shadow-lg float-faster">
+            <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-indigo-700 rounded-2xl flex items-center justify-center text-white font-bold text-2xl shadow-xl shadow-blue-100 group-hover:rotate-12 transition-all">
               ⚕️
             </div>
-            <span className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent hover:scale-105 transition-transform">
+            <span className="text-2xl font-black bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent uppercase tracking-tighter">
               MediNest
             </span>
           </div>
           
-          <div className="flex space-x-3 items-center">
+          <div className="flex space-x-6 items-center">
             {/* Language Toggle */}
-            <select
-              value={language}
-              onChange={(e) => changeLanguage(e.target.value)}
-              className="px-3 py-2 text-gray-700 font-semibold rounded-lg border border-gray-200 hover:border-blue-300 transition-all cursor-pointer"
-            >
-              <option value="en">English</option>
-              <option value="kn">ಕನ್ನಡ</option>
-            </select>
+            <div className="relative group">
+              <select
+                value={language}
+                onChange={(e) => changeLanguage(e.target.value)}
+                className="appearance-none px-6 py-3 bg-slate-50 text-[10px] font-black uppercase tracking-widest text-slate-900 rounded-2xl border-2 border-slate-100 focus:border-blue-500 outline-none cursor-pointer hover:bg-white transition-all shadow-sm"
+              >
+                <option value="en">English</option>
+                <option value="kn">ಕನ್ನಡ</option>
+              </select>
+              <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400">▼</div>
+            </div>
 
             <button
               onClick={() => navigate('/login')}
-              className="px-6 py-2.5 text-blue-600 font-semibold hover:bg-blue-50 rounded-lg transition-all duration-200 border border-transparent hover:border-blue-200 smooth-transition"
+              className="px-6 py-3 text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-blue-600 transition-all"
             >
               {t('signIn')}
             </button>
             <button
               onClick={() => navigate('/signup')}
-              className="px-6 py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-blue-200 hover:scale-105 transition-all duration-200 flex items-center space-x-2 smooth-transition"
+              className="px-8 py-3 bg-slate-900 text-white rounded-2xl font-black text-[10px] uppercase tracking-[0.2em] shadow-2xl hover:bg-black hover:scale-105 transition-all active:scale-95 flex items-center gap-3"
             >
               <span>{t('startFreeToday')}</span>
-              <span className="text-lg">→</span>
+              <span className="text-xl">→</span>
             </button>
           </div>
         </div>
       </nav>
 
       {/* Hero Section */}
-      <section className="pt-40 pb-24 px-4 sm:px-6 lg:px-8 relative">
+      <section className="pt-48 pb-32 px-6 relative">
         <div className="max-w-7xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
+          <div className="grid lg:grid-cols-2 gap-20 items-center">
             {/* Left Side */}
-            <div className="space-y-8 slide-in-left">
+            <div className="space-y-10 animate-slide-in-left">
               <div>
-                <div className="inline-block mb-4 p-3 bg-blue-100 rounded-full">
-                  <span className="text-2xl">🇮🇳</span>
+                <div className="inline-flex items-center gap-3 mb-8 px-6 py-2.5 bg-blue-50 rounded-full border border-blue-100">
+                  <span className="text-xl animate-bounce">🇮🇳</span>
+                  <span className="text-[10px] font-black text-blue-600 uppercase tracking-widest">{t('governmentApprovedAI')}</span>
                 </div>
-                <h1 className="text-6xl md:text-7xl font-bold text-gray-900 leading-tight mb-6">
+                <h1 className="text-7xl md:text-8xl font-black text-slate-900 leading-[0.9] tracking-tighter mb-8">
                   {t('yourSmartHealthcareCompanion')}
                 </h1>
-                <p className="text-xl text-gray-600 leading-relaxed max-w-lg">
-                  🏛️ {t('governmentApprovedAI')}
+                <p className="text-lg text-slate-500 font-bold max-w-lg leading-relaxed uppercase tracking-tight">
+                  {t('smartSolutionsDesc')}
                 </p>
               </div>
 
-              <div className="flex flex-col sm:flex-row gap-4">
+              <div className="flex flex-col sm:flex-row gap-6">
                 <button
                   onClick={() => navigate('/signup')}
-                  className="btn-primary text-lg hover:scale-105 flex items-center justify-center space-x-2"
+                  className="px-10 py-6 bg-blue-600 text-white rounded-[2rem] font-black text-sm uppercase tracking-[0.2em] shadow-2xl shadow-blue-200 hover:bg-blue-700 hover:scale-105 transition-all active:scale-95 flex items-center justify-center gap-4 group"
                 >
-                  <span>✨ {t('startFreeTrial')}</span>
-                  <span>→</span>
+                  <span>{t('startFreeTrial')}</span>
+                  <span className="text-2xl group-hover:translate-x-2 transition-transform">→</span>
                 </button>
                 <button
                   onClick={() => navigate('/login')}
-                  className="btn-secondary text-lg hover:scale-105"
+                  className="px-10 py-6 bg-white text-slate-900 rounded-[2rem] font-black text-sm uppercase tracking-[0.2em] border-2 border-slate-100 shadow-xl hover:bg-slate-50 transition-all active:scale-95"
                 >
                   {t('signIn')}
                 </button>
               </div>
 
               {/* Trust Signals */}
-              <div className="flex items-center space-x-6 pt-4">
-                <div className="flex -space-x-3">
-                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-400 to-indigo-400 flex items-center justify-center text-white font-bold border-3 border-white bounce-in" style={{animationDelay: '0s'}}>👩</div>
-                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-pink-400 to-rose-400 flex items-center justify-center text-white font-bold border-3 border-white bounce-in" style={{animationDelay: '0.1s'}}>👩</div>
-                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-400 to-violet-400 flex items-center justify-center text-white font-bold border-3 border-white bounce-in" style={{animationDelay: '0.2s'}}>👨</div>
+              <div className="flex items-center gap-8 pt-8">
+                <div className="flex -space-x-4">
+                  {[1, 2, 3].map((i) => (
+                    <div key={i} className="w-14 h-14 rounded-2xl bg-white p-1 shadow-lg">
+                      <div className={`w-full h-full rounded-xl bg-gradient-to-br ${i === 1 ? 'from-blue-400 to-blue-600' : i === 2 ? 'from-rose-400 to-rose-600' : 'from-indigo-400 to-indigo-600'} flex items-center justify-center text-2xl shadow-inner`}>
+                        {i === 1 ? '👩' : i === 2 ? '👩‍⚕️' : '👨‍⚕️'}
+                      </div>
+                    </div>
+                  ))}
                 </div>
                 <div>
-                  <p className="font-bold text-gray-900">{t('trustUsersCount')}</p>
-                  <p className="text-sm text-gray-600">{t('mothersAndWorkers')}</p>
+                  <p className="font-black text-slate-900 text-lg uppercase tracking-tight">{t('trustUsersCount')}</p>
+                  <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-1">{t('mothersAndWorkers')}</p>
                 </div>
               </div>
             </div>
 
-            {/* Right Side - Hero Image */}
-            <div className="relative hidden md:block slide-in-right">
-              <div className="absolute inset-0 bg-gradient-to-r from-blue-400 to-indigo-400 rounded-3xl opacity-30 blur-3xl float"></div>
-              <div className="relative bg-gradient-to-br from-blue-100 to-indigo-100 rounded-3xl p-16 flex flex-col items-center justify-center min-h-96 shadow-2xl border border-white/50">
-                <div className="text-8xl mb-4 float-faster">🏥</div>
-                <h3 className="text-3xl font-bold text-gray-900 text-center">{t('healthcareEvolved')}</h3>
-                <p className="text-gray-700 mt-3 text-center">{t('smartSolutionsDesc')}</p>
-                <div className="mt-8 flex gap-4 text-2xl opacity-70">
-                  <span className="float" style={{animationDelay: '0s'}}>💊</span>
-                  <span className="float" style={{animationDelay: '0.2s'}}>🩺</span>
-                  <span className="float" style={{animationDelay: '0.4s'}}>👶</span>
+            {/* Right Side - Premium Card */}
+            <div className="relative hidden lg:block animate-slide-in-right">
+              <div className="absolute inset-0 bg-blue-600/20 rounded-[4rem] rotate-6 scale-95 blur-2xl"></div>
+              <div className="relative bg-white rounded-[4rem] p-20 text-center shadow-2xl border-2 border-slate-50 overflow-hidden">
+                <div className="absolute right-0 top-0 w-64 h-64 bg-slate-50 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+                <div className="relative z-10">
+                  <div className="w-24 h-24 bg-blue-50 rounded-[2rem] flex items-center justify-center text-6xl mx-auto mb-10 shadow-inner group-hover:rotate-12 transition-transform">🏥</div>
+                  <h3 className="text-4xl font-black text-slate-900 uppercase tracking-tighter mb-4">{t('healthcareEvolved')}</h3>
+                  <p className="text-slate-400 font-bold uppercase tracking-widest text-xs leading-loose max-w-sm mx-auto">{t('smartSolutionsDesc')}</p>
+                  <div className="mt-12 flex justify-center gap-6 text-4xl">
+                    <span className="animate-bounce" style={{ animationDuration: '3s' }}>💊</span>
+                    <span className="animate-bounce" style={{ animationDuration: '2.5s', animationDelay: '0.2s' }}>🩺</span>
+                    <span className="animate-bounce" style={{ animationDuration: '3.5s', animationDelay: '0.4s' }}>👶</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -182,61 +192,54 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Stats Section - Animated */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-blue-600 to-indigo-600 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-0 left-0 w-32 h-32 bg-white rounded-full filter blur-3xl float"></div>
-          <div className="absolute bottom-0 right-0 w-40 h-40 bg-white rounded-full filter blur-3xl float-slower"></div>
+      {/* Stats Section */}
+      <section className="py-24 px-6 bg-slate-900 relative overflow-hidden">
+        <div className="absolute inset-0 opacity-20">
+          <div className="absolute top-0 left-0 w-96 h-96 bg-blue-600 rounded-full blur-[120px]"></div>
+          <div className="absolute bottom-0 right-0 w-96 h-96 bg-indigo-600 rounded-full blur-[120px]"></div>
         </div>
         <div className="max-w-7xl mx-auto relative z-10">
-          <div className="grid md:grid-cols-4 gap-8">
+          <div className="grid md:grid-cols-4 gap-12">
             {stats.map((stat, i) => (
               <div 
                 key={i} 
-                className="text-center p-8 rounded-2xl bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-all duration-300 border border-white/20 float"
-                style={{animationDelay: `${i * 0.15}s`}}
+                className="text-center group"
               >
-                <div className="text-6xl mb-3 inline-block float-faster">{stat.icon}</div>
-                <div className="text-5xl font-bold text-white mb-2">
+                <div className="text-5xl mb-6 group-hover:scale-125 transition-transform">{stat.icon}</div>
+                <div className="text-6xl font-black text-white mb-3 tracking-tighter">
                   {stat.number}
                 </div>
-                <p className="text-white/90 font-semibold text-lg">{stat.label}</p>
+                <p className="text-[10px] font-black text-blue-400 uppercase tracking-[0.2em]">{stat.label}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Features Section - Staggered Animation */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-white relative">
+      {/* Features Section */}
+      <section className="py-32 px-6 bg-white">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16 slide-up">
-            <h2 className="text-5xl md:text-6xl font-bold text-gray-900 mb-4">
+          <div className="text-center mb-24 animate-slide-up">
+            <h2 className="text-6xl md:text-7xl font-black text-slate-900 uppercase tracking-tighter mb-8 leading-[0.9]">
               {t('everythingYouNeed')}
             </h2>
-            <div className="flex justify-center gap-2 mb-4">
-              <span className="text-2xl float" style={{animationDelay: '0s'}}>🔍</span>
-              <span className="text-2xl float" style={{animationDelay: '0.2s'}}>📱</span>
-              <span className="text-2xl float" style={{animationDelay: '0.4s'}}>✅</span>
-            </div>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              From AI-powered diagnosis to hospital finding, we handle every aspect of maternal and child healthcare
+            <p className="text-lg text-slate-400 font-bold uppercase tracking-widest max-w-2xl mx-auto">
+              {t('everythingYouNeedDesc')}
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8 stagger-children">
+          <div className="grid md:grid-cols-3 gap-10 stagger-children">
             {features.map((feature, i) => (
               <div 
                 key={i} 
-                className="group professional-card-hover p-8 hover:translate-y-[-8px] cursor-pointer"
-                style={{animationDelay: `${i * 0.1}s`}}
+                className="bg-slate-50 rounded-[3rem] p-12 border-2 border-slate-50 hover:border-blue-100 hover:bg-white hover:shadow-2xl transition-all duration-500 group"
               >
-                <div className="text-6xl mb-4 group-hover:float transition-all">{feature.icon}</div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-3">{feature.title}</h3>
-                <p className="text-gray-600 leading-relaxed mb-4">{feature.description}</p>
-                <div className="flex items-center text-blue-600 font-semibold group-hover:translate-x-2 transition-transform">
-                  <span>Explore</span>
-                  <span className="ml-2">→</span>
+                <div className="w-20 h-20 bg-white rounded-3xl flex items-center justify-center text-5xl mb-10 shadow-sm group-hover:scale-110 group-hover:rotate-6 transition-all">{feature.icon}</div>
+                <h3 className="text-2xl font-black text-slate-900 uppercase tracking-tight mb-4">{feature.title}</h3>
+                <p className="text-slate-500 font-bold text-sm leading-relaxed uppercase tracking-tight mb-8">{feature.description}</p>
+                <div className="flex items-center gap-3 text-blue-600 font-black text-[10px] uppercase tracking-widest group-hover:translate-x-3 transition-transform">
+                  <span>{t('explore')}</span>
+                  <span className="text-xl">→</span>
                 </div>
               </div>
             ))}
@@ -244,50 +247,48 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Why Choose Us - Enhanced */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 to-indigo-50">
+      {/* Why Choose Us */}
+      <section className="py-32 px-6 bg-slate-50">
         <div className="max-w-7xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-16 items-center">
-            <div className="slide-in-left">
-              <h2 className="text-5xl font-bold text-gray-900 mb-8">
-                {t('whyChooseMediNest').split(' ')[0]} <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">{t('whyChooseMediNest').split(' ').slice(1).join(' ')}</span>
+          <div className="grid lg:grid-cols-2 gap-24 items-center">
+            <div className="animate-slide-in-left">
+              <h2 className="text-6xl font-black text-slate-900 uppercase tracking-tighter mb-12 leading-[0.9]">
+                {t('whyChooseMediNest')}
               </h2>
-              <div className="space-y-6">
+              <div className="space-y-10">
                 {[
-                  { icon: '🔒', title: 'Bank-Level Security', desc: 'Hospital-grade encryption for your health data' },
-                  { icon: '🤖', title: 'AI-Powered Insights', desc: 'Google Gemini AI provides accurate health guidance'},
-                  { icon: '📱', title: 'Available Everywhere', desc: 'Access healthcare on any device, anytime' },
-                  { icon: '🏥', title: 'Official Data', desc: '12+ verified hospitals with live information' }
+                  { icon: '🔒', title: t('bankLevelSecurity'), desc: t('securityDesc') },
+                  { icon: '🤖', title: t('aiPoweredInsights'), desc: t('aiInsightsDesc')},
+                  { icon: '📱', title: t('availableEverywhere'), desc: t('accessEverywhereDesc') },
+                  { icon: '🏥', title: t('officialData'), desc: t('officialDataDesc') }
                 ].map((item, i) => (
-                  <div key={i} className="flex space-x-4 group hover:translate-x-2 transition-transform" style={{animation: `slide-in-left 0.6s ease-out ${i * 0.1}s backwards`}}>
-                    <div className="text-4xl flex-shrink-0 group-hover:float">{item.icon}</div>
+                  <div key={i} className="flex gap-6 group">
+                    <div className="w-16 h-16 bg-white rounded-2xl flex-shrink-0 flex items-center justify-center text-3xl shadow-sm group-hover:scale-110 transition-all">{item.icon}</div>
                     <div>
-                      <h3 className="font-bold text-gray-900 text-lg">{item.title}</h3>
-                      <p className="text-gray-600">{item.desc}</p>
+                      <h3 className="text-lg font-black text-slate-900 uppercase tracking-tight mb-2">{item.title}</h3>
+                      <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-loose">{item.desc}</p>
                     </div>
                   </div>
                 ))}
               </div>
             </div>
-            <div className="relative hidden md:block slide-in-right">
-              <div className="absolute inset-0 bg-gradient-to-r from-blue-400 to-indigo-400 rounded-3xl opacity-20 blur-3xl float"></div>
-              <div className="relative bg-white rounded-3xl p-12 text-center shadow-xl border border-blue-100">
-                <div className="text-8xl mb-6 float-faster">✨</div>
-                <h3 className="text-3xl font-bold text-gray-900 mb-3">Trusted by 50,000+</h3>
-                <p className="text-gray-600 text-lg">Healthcare professionals & mothers</p>
-                <div className="mt-8 flex justify-center gap-4">
-                  <div className="text-center">
-                    <div className="text-3xl">👩‍⚕️</div>
-                    <p className="text-sm text-gray-600 mt-1">Doctors</p>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-3xl">👩‍🦰</div>
-                    <p className="text-sm text-gray-600 mt-1">Mothers</p>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-3xl">👩‍⚕️</div>
-                    <p className="text-sm text-gray-600 mt-1">ASHA Workers</p>
-                  </div>
+            <div className="relative hidden lg:block animate-slide-in-right">
+              <div className="bg-slate-900 rounded-[4rem] p-16 text-center shadow-2xl relative overflow-hidden">
+                <div className="absolute right-0 top-0 w-64 h-64 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+                <div className="text-8xl mb-10">✨</div>
+                <h3 className="text-4xl font-black text-white uppercase tracking-tighter mb-4">{t('trustedBy50k')}</h3>
+                <p className="text-blue-400 font-black uppercase tracking-[0.2em] text-[10px]">{t('professionalsAndMothers')}</p>
+                <div className="mt-16 grid grid-cols-3 gap-6">
+                  {[
+                    { icon: '👩‍⚕️', label: t('doctors') },
+                    { icon: '👩‍🦰', label: t('mothers') },
+                    { icon: '👩‍⚕️', label: t('ashaWorkers') }
+                  ].map((stat, i) => (
+                    <div key={i} className="text-center p-4 bg-white/5 rounded-2xl">
+                      <div className="text-3xl mb-2">{stat.icon}</div>
+                      <p className="text-[10px] font-black text-white uppercase tracking-widest">{stat.label}</p>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
@@ -295,77 +296,69 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Testimonials - Enhanced */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-white">
+      {/* Testimonials */}
+      <section className="py-32 px-6 bg-white">
         <div className="max-w-7xl mx-auto">
-          <h2 className="text-5xl font-bold text-gray-900 mb-4 text-center">Loved by Users</h2>
-          <div className="flex justify-center gap-2 mb-12">
-            <span className="text-2xl float" style={{animationDelay: '0s'}}>⭐</span>
-            <span className="text-2xl float" style={{animationDelay: '0.2s'}}>💬</span>
-            <span className="text-2xl float" style={{animationDelay: '0.4s'}}>❤️</span>
+          <div className="text-center mb-24">
+            <h2 className="text-6xl font-black text-slate-900 uppercase tracking-tighter mb-4">{t('lovedByUsers')}</h2>
+            <div className="flex justify-center gap-4 text-3xl">
+              <span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span>
+            </div>
           </div>
           
-          <div className="grid md:grid-cols-3 gap-8 stagger-children">
+          <div className="grid md:grid-cols-3 gap-10">
             {testimonials.map((testimonial, i) => (
               <div 
                 key={i} 
-                className="professional-card p-8 hover:shadow-2xl hover:translate-y-[-4px]"
-                style={{animationDelay: `${i * 0.1}s`}}
+                className="bg-slate-50 rounded-[3rem] p-12 border-2 border-slate-50 hover:border-indigo-100 transition-all group"
               >
-                <div className="flex items-center space-x-4 mb-6">
-                  <div className="text-6xl float">{testimonial.image}</div>
+                <div className="flex items-center gap-6 mb-10">
+                  <div className="w-20 h-20 bg-white rounded-3xl flex items-center justify-center text-5xl shadow-sm group-hover:scale-110 transition-all">{testimonial.image}</div>
                   <div>
-                    <h3 className="font-bold text-gray-900 text-lg">{testimonial.name}</h3>
-                    <p className="text-sm text-gray-600">{testimonial.role}</p>
+                    <h3 className="text-lg font-black text-slate-900 uppercase tracking-tight">{testimonial.name}</h3>
+                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-1">{testimonial.role}</p>
                   </div>
                 </div>
-                <div className="flex text-yellow-400 mb-4 gap-1">
-                  {[...Array(5)].map((_, i) => <span key={i}>⭐</span>)}
-                </div>
-                <p className="text-gray-700 italic leading-relaxed">"{testimonial.quote}"</p>
+                <p className="text-slate-600 font-black text-sm uppercase leading-relaxed tracking-tight italic">"{testimonial.quote}"</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA Section - Premium */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-gray-50 to-white">
-        <div className="max-w-4xl mx-auto">
-          <div className="relative bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 rounded-4xl p-16 text-center text-white shadow-2xl overflow-hidden group">
-            {/* Animated background */}
-            <div className="absolute inset-0 opacity-20">
-              <div className="absolute top-0 left-0 w-32 h-32 bg-white rounded-full filter blur-3xl float"></div>
-              <div className="absolute bottom-0 right-0 w-40 h-40 bg-white rounded-full filter blur-3xl float-slower"></div>
-            </div>
-
-            <div className="relative z-10 slide-up">
-              <div className="text-6xl mb-6 float-faster">🚀</div>
-              <h2 className="text-5xl font-bold mb-4">Ready to Transform Healthcare?</h2>
-              <p className="text-xl text-blue-100 mb-10 max-w-2xl mx-auto">
-                Join thousands of mothers and healthcare workers using MediNest for smarter maternal and child health management
+      {/* CTA Section */}
+      <section className="py-32 px-6 bg-white">
+        <div className="max-w-5xl mx-auto">
+          <div className="relative bg-slate-900 rounded-[4rem] p-20 text-center text-white shadow-[0_50px_100px_-20px_rgba(0,0,0,0.5)] overflow-hidden group">
+            <div className="absolute right-0 top-0 w-96 h-96 bg-blue-600/20 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"></div>
+            <div className="absolute left-0 bottom-0 w-96 h-96 bg-indigo-600/20 rounded-full translate-y-1/2 -translate-x-1/2 blur-3xl"></div>
+            
+            <div className="relative z-10">
+              <div className="text-7xl mb-10 group-hover:scale-125 transition-transform duration-700">🚀</div>
+              <h2 className="text-6xl font-black uppercase tracking-tighter mb-6 leading-[0.9]">{t('readyToTransform')}</h2>
+              <p className="text-blue-400 font-black uppercase tracking-[0.2em] text-xs mb-16">
+                {t('joinThousands')}
               </p>
               
-              <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+              <div className="flex flex-col sm:flex-row gap-6 justify-center mb-16">
                 <button
                   onClick={() => navigate('/signup')}
-                  className="px-8 py-4 bg-white text-blue-600 rounded-xl font-bold hover:scale-105 transition-transform text-lg flex items-center justify-center space-x-2 shadow-lg"
+                  className="px-12 py-6 bg-white text-slate-900 rounded-[2rem] font-black text-sm uppercase tracking-[0.2em] hover:scale-105 transition-all active:scale-95 shadow-2xl"
                 >
-                  <span>✨ Start Free Today</span>
-                  <span>→</span>
+                  {t('startFreeToday')}
                 </button>
                 <button
                   onClick={() => navigate('/login')}
-                  className="px-8 py-4 border-2 border-white text-white rounded-xl font-bold hover:bg-white/10 transition-all duration-200 text-lg"
+                  className="px-12 py-6 border-2 border-white/20 text-white rounded-[2rem] font-black text-sm uppercase tracking-[0.2em] hover:bg-white/10 transition-all active:scale-95"
                 >
-                  Sign In
+                  {t('signIn')}
                 </button>
               </div>
 
-              <div className="flex justify-center gap-6 text-sm text-blue-100 flex-wrap">
-                <span className="flex items-center gap-1"><span>💳</span> No credit card</span>
-                <span className="flex items-center gap-1"><span>🔒</span> 100% secure</span>
-                <span className="flex items-center gap-1"><span>⚡</span> Instant access</span>
+              <div className="flex justify-center gap-10 text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 flex-wrap">
+                <span className="flex items-center gap-3"><span>💳</span> {t('noCreditCard')}</span>
+                <span className="flex items-center gap-3"><span>🔒</span> {t('secure100')}</span>
+                <span className="flex items-center gap-3"><span>⚡</span> {t('instantAccess')}</span>
               </div>
             </div>
           </div>
@@ -373,49 +366,40 @@ export default function LandingPage() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-gray-900 text-gray-400 py-12 px-4 sm:px-6 lg:px-8">
+      <footer className="bg-slate-900 text-slate-500 py-24 px-6 border-t border-white/5">
         <div className="max-w-7xl mx-auto">
-          <div className="grid md:grid-cols-4 gap-8 mb-8">
+          <div className="grid md:grid-cols-4 gap-16 mb-20">
             <div>
-              <div className="flex items-center space-x-2 mb-4">
-                <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center text-white font-bold">
-                  ⚕️
-                </div>
-                <span className="font-bold text-white">MediNest</span>
+              <div className="flex items-center gap-3 mb-8">
+                <div className="w-10 h-10 bg-white/5 rounded-xl flex items-center justify-center text-xl">⚕️</div>
+                <span className="font-black text-white uppercase tracking-tighter text-xl">MediNest</span>
               </div>
-              <p className="text-sm">Intelligent healthcare for maternal and child wellness</p>
+              <p className="text-[10px] font-black uppercase tracking-widest leading-loose">{t('intelligentHealthcare')}</p>
             </div>
             
-            <div>
-              <h4 className="font-semibold text-white mb-4">Product</h4>
-              <ul className="space-y-2 text-sm">
-                <li><button onClick={() => navigate('/login')} className="hover:text-white transition">Features</button></li>
-                <li><button onClick={() => navigate('/signup')} className="hover:text-white transition">Get Started</button></li>
-                <li><a href="#" className="hover:text-white transition">Security</a></li>
-              </ul>
-            </div>
-
-            <div>
-              <h4 className="font-semibold text-white mb-4">Company</h4>
-              <ul className="space-y-2 text-sm">
-                <li><a href="#" className="hover:text-white transition">About</a></li>
-                <li><a href="#" className="hover:text-white transition">Blog</a></li>
-                <li><a href="#" className="hover:text-white transition">Contact</a></li>
-              </ul>
-            </div>
-
-            <div>
-              <h4 className="font-semibold text-white mb-4">Legal</h4>
-              <ul className="space-y-2 text-sm">
-                <li><a href="#" className="hover:text-white transition">Privacy</a></li>
-                <li><a href="#" className="hover:text-white transition">Terms</a></li>
-                <li><a href="#" className="hover:text-white transition">Support</a></li>
-              </ul>
-            </div>
+            {[
+              { title: 'Product', links: ['Features', 'Get Started', 'Security'] },
+              { title: 'Company', links: ['About', 'Blog', 'Contact'] },
+              { title: 'Legal', links: ['Privacy', 'Terms', 'Support'] }
+            ].map((col, i) => (
+              <div key={i}>
+                <h4 className="font-black text-white uppercase tracking-widest text-xs mb-8">{col.title}</h4>
+                <ul className="space-y-4 text-[10px] font-black uppercase tracking-widest">
+                  {col.links.map((link, j) => (
+                    <li key={j}><a href="#" className="hover:text-blue-400 transition-colors">{link}</a></li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
 
-          <div className="border-t border-gray-800 pt-8 text-center text-sm">
-            <p>&copy; 2026 MediNest. Built with ❤️ for maternal and child healthcare</p>
+          <div className="border-t border-white/5 pt-12 flex flex-col md:flex-row justify-between items-center gap-6">
+            <p className="text-[10px] font-black uppercase tracking-widest">&copy; 2026 MediNest. {t('builtWithLove')}</p>
+            <div className="flex gap-8 text-[10px] font-black uppercase tracking-widest">
+              <a href="#" className="hover:text-white transition-colors">Twitter</a>
+              <a href="#" className="hover:text-white transition-colors">LinkedIn</a>
+              <a href="#" className="hover:text-white transition-colors">GitHub</a>
+            </div>
           </div>
         </div>
       </footer>

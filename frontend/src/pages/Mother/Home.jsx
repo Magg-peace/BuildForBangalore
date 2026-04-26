@@ -33,18 +33,17 @@ const MotherHome = ({ user }) => {
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-12">
             <div>
               <p className="text-rose-100 font-bold text-lg mb-2 flex items-center gap-2">
-                <span>👋</span> Hello, {user?.name?.split(' ')[0] || 'Lakshmi'}
+                <span>👋</span> {t('hi')}, {user?.name?.split(' ')[0] || 'Lakshmi'}
               </p>
               <h1 className="text-4xl md:text-5xl font-black tracking-tight leading-tight">
-                You and your baby are <br/>
-                <span className="text-emerald-300">doing well 💚</span>
+                {t('youAndBabyDoingWell')}
               </h1>
               <div className="flex gap-4 mt-4">
                 <span className="bg-white/20 px-4 py-1 rounded-full text-xs font-bold backdrop-blur-sm border border-white/30">
-                  Week {currentWeek} of Pregnancy
+                  {t('week')} {currentWeek} {t('of')} {t('pregnancy')}
                 </span>
                 <span className="bg-white/20 px-4 py-1 rounded-full text-xs font-bold backdrop-blur-sm border border-white/30">
-                  2nd Trimester
+                  {t('trimester2')}
                 </span>
               </div>
             </div>
@@ -58,9 +57,9 @@ const MotherHome = ({ user }) => {
               <div className="flex items-center gap-3">
                 <span className="text-2xl">{riskStatus === 'LOW' ? '🟢' : '🔴'}</span>
                 <div>
-                  <p className="text-[10px] font-black uppercase tracking-[0.2em] opacity-80">Current Status</p>
+                  <p className="text-[10px] font-black uppercase tracking-[0.2em] opacity-80">{t('statusLabel')}</p>
                   <p className="text-xl font-black tracking-tight">
-                    {riskStatus} RISK <span className="text-sm font-medium opacity-70">– {riskStatus === 'LOW' ? 'Keep it up!' : 'Action Needed'}</span>
+                    {riskStatus === 'LOW' ? t('lowRisk') : t('highRisk')} <span className="text-sm font-medium opacity-70">– {riskStatus === 'LOW' ? t('goodPerformance') : t('actionNeeded')}</span>
                   </p>
                 </div>
               </div>
@@ -73,21 +72,21 @@ const MotherHome = ({ user }) => {
               <div className="flex items-center gap-6">
                 <div className="w-16 h-16 bg-rose-50 rounded-2xl flex items-center justify-center text-3xl shadow-inner animate-bounce">🔔</div>
                 <div>
-                  <p className="text-[10px] font-black text-rose-500 uppercase tracking-[0.3em] mb-1">Next Important Task</p>
-                  <h4 className="text-2xl font-black text-slate-900">Antenatal Checkup</h4>
+                  <p className="text-[10px] font-black text-rose-500 uppercase tracking-[0.3em] mb-1">{t('nextImportantTask')}</p>
+                  <h4 className="text-2xl font-black text-slate-900">{t('maternity')} {t('analyze')}</h4>
                   <div className="flex items-center gap-4 mt-1">
                     <p className="text-slate-500 font-bold text-sm flex items-center gap-1">
-                      <span>📅</span> Tomorrow, 10:30 AM
+                      <span>📅</span> {t('tomorrow')}, 10:30 AM
                     </p>
                     <span className="text-indigo-500 font-black text-xs px-2 py-0.5 bg-indigo-50 rounded-lg">
-                      Why? Routine growth monitor
+                      {t('whyReasoning')} {t('routineFollowUp')}
                     </span>
                   </div>
                 </div>
               </div>
               <div className="flex items-center gap-3 w-full md:w-auto">
                  <button className="flex-1 md:flex-none bg-slate-900 text-white px-8 py-4 rounded-2xl font-black text-xs hover:bg-black transition-all shadow-xl hover:scale-105 active:scale-95">
-                  Confirm Visit
+                  {t('confirmVisit')}
                 </button>
                 <button className="p-4 bg-rose-50 text-rose-600 rounded-2xl hover:bg-rose-100 transition-all shadow-md group">
                   <span className="text-xl group-hover:scale-125 transition-transform">📅</span>
@@ -103,9 +102,9 @@ const MotherHome = ({ user }) => {
         {/* 6. HEALTH SUMMARY CARD */}
         <div className="grid grid-cols-3 gap-4">
           {[
-            { label: 'Hb Level', value: '11.2', unit: 'g/dL', status: 'NORMAL', icon: '🩸', color: 'text-emerald-600', bg: 'bg-emerald-50' },
-            { label: 'Blood Pressure', value: '125/82', unit: 'mmHg', status: 'STABLE', icon: '💓', color: 'text-blue-600', bg: 'bg-blue-50' },
-            { label: 'Weight Gain', value: '+4.5', unit: 'kg', status: 'ON TRACK', icon: '⚖️', color: 'text-rose-600', bg: 'bg-rose-50' }
+            { label: t('hbLevel'), value: '11.2', unit: 'g/dL', status: t('normal'), icon: '🩸', color: 'text-emerald-600', bg: 'bg-emerald-50' },
+            { label: t('bloodPressure'), value: '125/82', unit: 'mmHg', status: t('stable'), icon: '💓', color: 'text-blue-600', bg: 'bg-blue-50' },
+            { label: t('weightGain'), value: '+4.5', unit: 'kg', status: t('onTrack'), icon: '⚖️', color: 'text-rose-600', bg: 'bg-rose-50' }
           ].map((metric, i) => (
             <div key={i} className="bg-white p-5 rounded-[2.5rem] shadow-xl border border-slate-50 flex flex-col items-center text-center card-hover-effect">
               <span className="text-xl mb-2">{metric.icon}</span>
@@ -136,14 +135,14 @@ const MotherHome = ({ user }) => {
               <div className="flex items-center gap-2 mb-1">
                 <span className="w-2 h-2 bg-rose-500 rounded-full animate-ping"></span>
                 <p className={`text-[10px] font-black uppercase tracking-[0.2em] ${isRecording ? 'text-rose-100' : 'text-rose-400'}`}>
-                  AI Symptom Tracker
+                  {t('aiHealthChatbot')}
                 </p>
               </div>
               <h3 className={`text-3xl font-black tracking-tight leading-tight ${isRecording ? 'text-white' : 'text-slate-800'}`}>
-                {isRecording ? 'Listening...' : 'Tell us how \nyou feel'}
+                {isRecording ? t('listening') : t('tellUsHowYouFeel')}
               </h3>
               <p className={`font-bold text-sm mt-3 ${isRecording ? 'text-rose-100' : 'text-slate-400'}`}>
-                Speak in Kannada, Hindi or English
+                {t('speakInLanguage')}
               </p>
             </div>
           </button>
@@ -154,9 +153,9 @@ const MotherHome = ({ user }) => {
           >
             <div className="w-20 h-20 bg-indigo-50 text-indigo-500 rounded-[2rem] flex items-center justify-center text-4xl shadow-md group-hover:-translate-y-2 transition-transform">📄</div>
             <div>
-              <p className="text-[10px] font-black text-indigo-400 uppercase tracking-[0.2em] mb-1.5">Smart Scan</p>
-              <h3 className="text-3xl font-black text-slate-800 tracking-tight leading-tight">Upload Health <br/>Report</h3>
-              <p className="text-slate-400 font-bold text-sm mt-3">Instant AI explanation in simple words</p>
+              <p className="text-[10px] font-black text-indigo-400 uppercase tracking-[0.2em] mb-1.5">{t('reportAnalyzer')}</p>
+              <h3 className="text-3xl font-black text-slate-800 tracking-tight leading-tight">{t('uploadReport')}</h3>
+              <p className="text-slate-400 font-bold text-sm mt-3">{t('reportAnalysisDesc')}</p>
             </div>
           </button>
         </div>
@@ -166,10 +165,10 @@ const MotherHome = ({ user }) => {
           <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-10 -mt-10 blur-2xl group-hover:scale-150 transition-transform"></div>
           <div className="w-20 h-20 bg-white/20 rounded-[2rem] flex items-center justify-center text-4xl shadow-inner group-hover:rotate-12 transition-transform">🍎</div>
           <div className="flex-1">
-            <p className="text-[10px] font-black text-emerald-100 uppercase tracking-[0.3em] mb-1">Today's Nutrition Tip</p>
-            <h4 className="text-xl font-black leading-snug">Eat iron-rich foods like spinach and dates to maintain your energy levels</h4>
+            <p className="text-[10px] font-black text-emerald-100 uppercase tracking-[0.3em] mb-1">{t('todaysNutritionTip')}</p>
+            <h4 className="text-xl font-black leading-snug">{t('ironRichFoods')} {t('combinedWithVitaminC')}</h4>
             <button onClick={() => navigate('/mother/nutrition')} className="mt-4 text-[10px] font-black uppercase tracking-widest bg-white/20 px-4 py-2 rounded-xl hover:bg-white/30 transition-all border border-white/20">
-              View My Full Diet Plan →
+              {t('viewDetails')} →
             </button>
           </div>
         </div>
@@ -177,10 +176,10 @@ const MotherHome = ({ user }) => {
         {/* 9. SECONDARY FEATURE GRID */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
           {[
-            { icon: '🏥', label: 'Hospitals', path: '/hospitals', color: 'bg-blue-50 text-blue-500' },
-            { icon: '💰', label: 'Schemes', path: '/schemes', color: 'bg-purple-50 text-purple-500' },
-            { icon: '💬', label: 'Health Chat', path: '/chatbot', color: 'bg-indigo-50 text-indigo-500' },
-            { icon: '💊', label: 'Safety', path: '/medicine-checker', color: 'bg-emerald-50 text-emerald-500' }
+            { icon: '🏥', label: t('hospitalFinder'), path: '/hospitals', color: 'bg-blue-50 text-blue-500' },
+            { icon: '💰', label: t('schemeChecker'), path: '/schemes', color: 'bg-purple-50 text-purple-500' },
+            { icon: '💬', label: t('healthAssistant'), path: '/chatbot', color: 'bg-indigo-50 text-indigo-500' },
+            { icon: '💊', label: t('medicineSafety'), path: '/medicine-checker', color: 'bg-emerald-50 text-emerald-500' }
           ].map((item, i) => (
             <button 
               key={i}
@@ -201,8 +200,8 @@ const MotherHome = ({ user }) => {
           <div className="absolute inset-0 bg-gradient-to-r from-rose-600 to-transparent opacity-0 group-hover:opacity-20 transition-opacity"></div>
           <div className="w-16 h-16 bg-rose-600 rounded-2xl flex items-center justify-center text-4xl animate-pulse group-hover:scale-110 transition-transform shadow-lg shadow-rose-900/50">🚨</div>
           <div className="text-center md:text-left relative z-10">
-            <p className="text-4xl font-black tracking-tight mb-1">EMERGENCY ASSIST</p>
-            <p className="text-slate-400 font-bold text-sm tracking-wide">One-tap help for you and your baby • 24/7 Support</p>
+            <p className="text-4xl font-black tracking-tight mb-1">{t('emergencyAssist')}</p>
+            <p className="text-slate-400 font-bold text-sm tracking-wide">{t('sosSignal')} • {t('timings')}</p>
           </div>
         </button>
       </div>
@@ -214,36 +213,36 @@ const MotherHome = ({ user }) => {
           <div className="bg-white w-full max-w-lg rounded-[3.5rem] shadow-2xl relative overflow-hidden slide-up">
             <div className="bg-rose-600 p-10 text-white text-center">
               <div className="w-24 h-24 bg-white/20 rounded-[2.5rem] flex items-center justify-center text-6xl mx-auto mb-6 animate-pulse">🆘</div>
-              <h2 className="text-4xl font-black tracking-tight">Need Help?</h2>
-              <p className="text-rose-100 font-bold mt-2 text-lg">Emergency services are standing by</p>
+              <h2 className="text-4xl font-black tracking-tight">{t('needHelp')}</h2>
+              <p className="text-rose-100 font-bold mt-2 text-lg">{t('emergencyProtocol')}</p>
             </div>
             <div className="p-8 space-y-4">
               <a href="tel:108" className="flex items-center gap-6 p-8 bg-rose-50 rounded-[2.5rem] border-2 border-rose-100 hover:bg-rose-100 transition-all group shadow-sm hover:shadow-lg">
                 <span className="text-5xl group-hover:scale-110 transition-transform">🚑</span>
                 <div className="text-left">
-                  <p className="text-2xl font-black text-rose-600 leading-tight">Call Ambulance</p>
-                  <p className="text-rose-400 font-bold text-sm mt-1">Dial 108 Emergency Line</p>
+                  <p className="text-2xl font-black text-rose-600 leading-tight">{t('callAmbulance')}</p>
+                  <p className="text-rose-400 font-bold text-sm mt-1">{t('dial108')}</p>
                 </div>
               </a>
               <a href="tel:123" className="flex items-center gap-6 p-8 bg-indigo-50 rounded-[2.5rem] border-2 border-indigo-100 hover:bg-indigo-100 transition-all group shadow-sm hover:shadow-lg">
                 <span className="text-5xl group-hover:scale-110 transition-transform">👩‍⚕️</span>
                 <div className="text-left">
-                  <p className="text-2xl font-black text-indigo-600 leading-tight">Call ASHA Worker</p>
-                  <p className="text-indigo-400 font-bold text-sm mt-1">Immediate health advice</p>
+                  <p className="text-2xl font-black text-indigo-600 leading-tight">{t('callASHAWorker')}</p>
+                  <p className="text-indigo-400 font-bold text-sm mt-1">{t('immediateAdvice')}</p>
                 </div>
               </a>
-              <button onClick={() => alert('📍 Location Shared: 12.9716° N, 77.5946° E. Emergency contacts notified.')} className="w-full flex items-center gap-6 p-8 bg-slate-50 rounded-[2.5rem] border-2 border-slate-100 hover:bg-slate-100 transition-all group shadow-sm hover:shadow-lg">
+              <button onClick={() => alert('📍 Location Shared. Emergency contacts notified.')} className="w-full flex items-center gap-6 p-8 bg-slate-50 rounded-[2.5rem] border-2 border-slate-100 hover:bg-slate-100 transition-all group shadow-sm hover:shadow-lg">
                 <span className="text-5xl group-hover:scale-110 transition-transform">📍</span>
                 <div className="text-left">
-                  <p className="text-2xl font-black text-slate-800 leading-tight">Share Location</p>
-                  <p className="text-slate-400 font-bold text-sm mt-1">Alert family of your position</p>
+                  <p className="text-2xl font-black text-slate-800 leading-tight">{t('shareLocation')}</p>
+                  <p className="text-slate-400 font-bold text-sm mt-1">{t('alertFamily')}</p>
                 </div>
               </button>
               <button 
                 onClick={() => setShowEmergencyModal(false)}
                 className="w-full py-6 text-slate-400 font-black hover:text-slate-800 transition-colors mt-4 uppercase tracking-[0.3em] text-xs"
               >
-                Close Protocol
+                {t('closeProtocol')}
               </button>
             </div>
           </div>

@@ -12,87 +12,43 @@ export default function Chatbot() {
   const [category, setCategory] = useState('all');
   const chatEndRef = useRef(null);
 
-  // Knowledge base for offline responses
-  const knowledgeBase = {
-    pregnancy: {
-      'weight gain': 'Healthy weight gain during pregnancy varies: typically 11-40 lbs total (depending on pre-pregnancy BMI). First trimester: 1-5 lbs, Second & third: about 1 lb per week. Consult your doctor for personalized guidance.',
-      'morning sickness': 'Morning sickness is common in 1st trimester. Try: small frequent meals, ginger tea, vitamin B6 (25mg x3 daily), staying hydrated. Contact doctor if you can\'t keep food down.',
-      'exercise': 'Moderate exercise (30 min daily) is safe during pregnancy if cleared by doctor. Good options: walking, swimming, prenatal yoga, stationary cycling. Avoid contact sports and high-impact activities.',
-      'sleep': 'Sleep problems are common. Tips: left-side sleeping improves blood flow, use pregnancy pillows, avoid caffeine after 2pm, keep room cool. Aim for 8-10 hours nightly.',
-      'travel': 'Safe to fly until 36 weeks (some airlines restrict after 28-32 weeks). Take walks every 2-3 hours, wear compression socks, stay hydrated. Carry copies of medical records.',
-      'pelvic pain': 'Ligament stretching is normal. Relief: pelvic support belt, warm bath, prenatal massage. See doctor if sharp, constant, or one-sided pain.',
-      'swelling': 'Edema common in 3rd trimester. Manage: elevate legs, reduce salt, wear supportive shoes, stay hydrated. Excessive swelling needs medical evaluation.',
-      'heartburn': 'Common due to hormones and enlarged uterus. Relief: small meals, milk, ginger, avoid trigger foods, sleep elevated. Ask doctor about safe antacids.'
-    },
-    nutrition: {
-      'folic acid': 'Need 400-800 mcg daily, essential for neural tube development. Get it from leafy greens, fortified grains, prenatal vitamins. Critical in 1st trimester.',
-      'iron': 'Need 27 mg daily to prevent anemia. Sources: red meat, fortified cereals, legumes. Take with vitamin C for better absorption. May cause constipation.',
-      'calcium': 'Need 1000 mg daily for fetal bone development and maternal health. Sources: milk, yogurt, cheese, leafy greens, fortified products. Separate from iron by 2 hours.',
-      'protein': 'Need 70-100g daily for fetal development. Sources: meat, eggs, dairy, legumes, nuts. Distribute protein throughout the day.',
-      'vitamins': 'Prenatal vitamins contain essential nutrients. Important: vitamins A, C, D, E, B vitamins, DHA, choline. Take daily without skipping.',
-      'food safety': 'Avoid: raw/undercooked meat, unpasteurized dairy, raw eggs, unwashed produce, high-mercury fish. Listeria risk: cured meats, deli meat, soft cheeses.',
-      'caffeine': 'Limit to 200 mg daily (one 12-oz cup of coffee or less). Too much linked to miscarriage. Sources: coffee, tea, chocolate, some sodas.',
-      'hydration': 'Drink 8-10 glasses (64-80 oz) of water daily. More in hot weather or when exercising. Proper hydration aids digestion and prevents UTIs.'
-    },
-    childhealth: {
-      'fever': 'Fever in children: use acetaminophen (by age/weight) or ibuprofen. Dress lightly, encourage fluid intake. Seek medical care if under 3 months old, fever >104°F, or lasts 3+ days.',
-      'cough': 'Viral coughs usually resolve in 1-2 weeks. Honey (age 1+), humidifier, fluids help. Avoid cough syrups under age 4. Doctor visit if difficulty breathing.',
-      'rashes': 'Many rashes are viral and harmless. Monitor for fever, spreading, or discomfort. Contact doctor if: painful, blistering, covers large area, or accompanied by fever.',
-      'teething': 'Symptoms start 3-4 months before first tooth appears. Relief: cold (not frozen) teething ring, rubbing gums, pain meds (acetaminophen). Fever >101°F needs medical eval.',
-      'sleep': 'Newborns: 16-17 hours daily. Infants: 12-15 hours. Creating routine, dark quiet room, white noise helps. SIDS prevention: back-sleeping, firm surface, room-sharing.',
-      'feeding': 'Breast or formula fine - what matters is baby gains weight. Signs of good feeding: 6-8 wet diapers daily, sufficient weight gain. Consult lactation if breastfeeding issues.',
-      'diaper': 'Diaper rash common. Prevention: frequent changes, barrier creams, air time. Treatment: zinc oxide cream. Severe/spreading rash: see doctor for fungal treatment if needed.',
-      'vaccines': 'Follow recommended schedule: Hep B at birth, then 2-month, 4-month, 6-month, 15-month checkups. Vaccines prevent serious diseases. Mild side effects normal.'
-    },
-    wellness: {
-      'stress': 'Pregnancy stress normal but needs management. Try: meditation, prenatal yoga, journaling, support groups, therapy. Chronic stress linked to complications - seek help.',
-      'depression': 'Postpartum depression affects 1 in 7 mothers. Symptoms: persistent sadness, fatigue, difficulty bonding. Treatable with therapy and medication. Talk to doctor immediately.',
-      'anxiety': 'Anxiety common during/after pregnancy. Techniques: deep breathing (4-7-8 method), progressive muscle relaxation, mindfulness. Professional help available.',
-      'posture': 'Good posture prevents back pain. Wear supportive shoes, maintain neutral spine, avoid heavy lifting. Consider prenatal massage, physical therapy.',
-      'skin': 'Pregnancy can cause stretch marks, dark spots, acne. Hydrate skin, use sunscreen (SPF 30+), moisturize regularly. Most fade after delivery.',
-      'mental health': 'Mental health is crucial. Don\'t hesitate to seek therapy, join support groups, or talk to healthcare providers. Numerous resources available.',
-      'work': 'Can work until delivery if healthy pregnancy. Accommodations: frequent bathroom breaks, flexible hours, work from home. Know your maternity leave rights.',
-      'partner support': 'Partner involvement helps. Include them in appointments, classes, discussions. Discuss expectations, division of responsibilities, postpartum support.'
-    }
-  };
-
   // Question suggestions by category
   const questionsByCategory = {
     all: [
-      { text: 'What should I eat during pregnancy?', category: 'nutrition' },
-      { text: 'How can I manage morning sickness?', category: 'pregnancy' },
-      { text: 'Is exercise safe during pregnancy?', category: 'pregnancy' },
-      { text: 'What are important vitamins and minerals?', category: 'nutrition' },
-      { text: 'How do I manage pregnancy stress and anxiety?', category: 'wellness' },
-      { text: 'What should I do if my baby has a fever?', category: 'childhealth' }
+      { text: t('qDiet'), category: 'nutrition' },
+      { text: t('qMorningSickness'), category: 'pregnancy' },
+      { text: t('qExercise'), category: 'pregnancy' },
+      { text: t('qVitamins'), category: 'nutrition' },
+      { text: t('qStress'), category: 'wellness' },
+      { text: t('qFever'), category: 'childhealth' }
     ],
     pregnancy: [
-      { text: 'What is normal weight gain during pregnancy?' },
-      { text: 'How to manage morning sickness?' },
-      { text: 'Is exercise safe during pregnancy?' },
-      { text: 'How much sleep do I need?' },
-      { text: 'What is pelvic pain and how to manage it?' }
+      { text: t('qWeightGain') },
+      { text: t('qMorningSickness') },
+      { text: t('qExercise') },
+      { text: t('qSleep') },
+      { text: t('qPelvicPain') }
     ],
     nutrition: [
-      { text: 'How much folic acid do I need?' },
-      { text: 'What are good sources of protein?' },
-      { text: 'How much calcium is needed?' },
-      { text: 'Is caffeine safe during pregnancy?' },
-      { text: 'What food safety precautions matter?' }
+      { text: t('qFolicAcid') },
+      { text: t('qProtein') },
+      { text: t('qCalcium') },
+      { text: t('qCaffeine') },
+      { text: t('qFoodSafety') }
     ],
     childhealth: [
-      { text: 'How to handle baby fever?' },
-      { text: 'When is a cough serious in children?' },
-      { text: 'What causes diaper rash?' },
-      { text: 'When do babies start teething?' },
-      { text: 'How does the vaccination schedule work?' }
+      { text: t('qFever') },
+      { text: t('qSeriousCough') },
+      { text: t('qDiaperRash') },
+      { text: t('qTeething') },
+      { text: t('qVaccination') }
     ],
     wellness: [
-      { text: 'How to manage stress and anxiety?' },
-      { text: 'What is postpartum depression?' },
-      { text: 'How important is mental health?' },
-      { text: 'How to maintain good posture while pregnant?' },
-      { text: 'How can my partner support me?' }
+      { text: t('qStress') },
+      { text: t('qPostpartum') },
+      { text: t('qMentalHealthImportance') },
+      { text: t('qPosture') },
+      { text: t('qPartnerSupport') }
     ]
   };
 
@@ -101,37 +57,9 @@ export default function Chatbot() {
     chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, loading]);
 
-  // Find answer in knowledge base with better matching
-  const findAnswer = (query) => {
-    const lowerQuery = query.toLowerCase().trim();
-    
-    // First try exact keyword matching
-    for (const [cat, topics] of Object.entries(knowledgeBase)) {
-      for (const [key, answer] of Object.entries(topics)) {
-        if (lowerQuery.includes(key.toLowerCase()) || key.toLowerCase().includes(lowerQuery.split(' ')[0])) {
-          return answer;
-        }
-      }
-    }
-    
-    // If no exact match, try partial word matching
-    const words = lowerQuery.split(' ');
-    for (const [cat, topics] of Object.entries(knowledgeBase)) {
-      for (const [key, answer] of Object.entries(topics)) {
-        const keyWords = key.toLowerCase().split(' ');
-        const matchCount = words.filter(w => keyWords.some(kw => kw.includes(w) || w.includes(kw))).length;
-        if (matchCount > 0) {
-          return answer;
-        }
-      }
-    }
-    
-    return null;
-  };
-
   // Handle sending message with Gemini AI integration
   const sendMessage = async (e) => {
-    e.preventDefault();
+    if (e) e.preventDefault();
     
     if (!input.trim()) return;
 
@@ -149,191 +77,148 @@ export default function Chatbot() {
     setLoading(true);
 
     try {
-      // First try local knowledge base
-      const localAnswer = findAnswer(userQuery);
+      // Use Google Gemini API for real-time response
+      const geminiApiKey = import.meta.env.VITE_GEMINI_API_KEY;
       
-      if (localAnswer) {
-        setTimeout(() => {
-          const botMessage = {
-            id: messagesCopy.length + 1,
-            text: localAnswer,
-            sender: 'bot',
-            timestamp: new Date()
-          };
-          setMessages(prev => [...prev, botMessage]);
-          setLoading(false);
-        }, 500); // Small delay for natural feel
-      } else {
-        // Use Google Gemini API for real-time response
-        try {
-          const geminiApiKey = import.meta.env.VITE_GEMINI_API_KEY;
-          
-          if (!geminiApiKey) {
-            throw new Error('Gemini API key not configured');
-          }
-
-          const response = await axios.post(
-            'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent',
-            {
-              contents: [{
-                parts: [{
-                  text: `You are a friendly healthcare assistant for MediNest. Provide helpful, accurate information about pregnancy, child health, nutrition, and wellness. Keep responses concise and practical. Always encourage consulting healthcare professionals for serious concerns.\n\nUser question: ${userQuery}`
-                }]
-              }]
-            },
-            {
-              params: { key: geminiApiKey },
-              timeout: 10000
-            }
-          );
-
-          let responseText = 'I could not generate a response. Please try again.';
-          
-          if (response.data && response.data.candidates && response.data.candidates[0]) {
-            const candidate = response.data.candidates[0];
-            if (candidate.content && candidate.content.parts && candidate.content.parts[0]) {
-              responseText = candidate.content.parts[0].text;
-            }
-          }
-
-          const botMessage = {
-            id: messagesCopy.length + 1,
-            text: responseText,
-            sender: 'bot',
-            timestamp: new Date()
-          };
-          setMessages(prev => [...prev, botMessage]);
-        } catch (geminiError) {
-          console.error('Gemini API error:', geminiError);
-          
-          // Fallback to helpful message if Gemini unavailable
-          const errorMessage = {
-            id: messagesCopy.length + 1,
-            text: 'I\'m using my knowledge base to answer. Try asking about: pregnancy, nutrition, child health, wellness, or labor. For specific conditions, please consult a healthcare professional.',
-            sender: 'bot',
-            timestamp: new Date()
-          };
-          setMessages(prev => [...prev, errorMessage]);
-        }
-        setLoading(false);
+      if (!geminiApiKey) {
+        throw new Error('Gemini API key not configured');
       }
+
+      const response = await axios.post(
+        'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent',
+        {
+          contents: [{
+            parts: [{
+              text: `You are a friendly healthcare assistant for MediNest. Provide helpful, accurate information about pregnancy, child health, nutrition, and wellness. Keep responses concise and practical. Always encourage consulting healthcare professionals for serious concerns. If the user asks in Kannada, respond in Kannada.\n\nUser question: ${userQuery}`
+            }]
+          }]
+        },
+        {
+          params: { key: geminiApiKey },
+          timeout: 15000
+        }
+      );
+
+      let responseText = language === 'kn' ? 'ನನ್ನಿಂದ ಪ್ರತಿಕ್ರಿಯೆ ನೀಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.' : 'I could not generate a response. Please try again.';
+      
+      if (response.data && response.data.candidates && response.data.candidates[0]) {
+        const candidate = response.data.candidates[0];
+        if (candidate.content && candidate.content.parts && candidate.content.parts[0]) {
+          responseText = candidate.content.parts[0].text;
+        }
+      }
+
+      const botMessage = {
+        id: messagesCopy.length + 1,
+        text: responseText,
+        sender: 'bot',
+        timestamp: new Date()
+      };
+      setMessages(prev => [...prev, botMessage]);
     } catch (error) {
       console.error('Chat error:', error);
       const errorMessage = {
         id: messagesCopy.length + 1,
-        text: 'I\'m having trouble responding right now. Please try rephrasing your question or ask about a specific health topic. For emergencies, call your healthcare provider.',
+        text: language === 'kn' ? 'ಕ್ಷಮಿಸಿ, ಈ ಸಮಯದಲ್ಲಿ ನನಗೆ ಉತ್ತರಿಸಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ. ದಯವಿಟ್ಟು ನಂತರ ಪ್ರಯತ್ನಿಸಿ.' : 'I\'m having trouble responding right now. Please try again later. For emergencies, call your healthcare provider.',
         sender: 'bot',
         timestamp: new Date()
       };
       setMessages(prev => [...prev, errorMessage]);
-      setLoading(false);
     }
+    setLoading(false);
   };
 
   // Handle question click
   const handleQuestionClick = (q) => {
     setInput(q);
+    // Auto-send for quick actions
+    setTimeout(() => {
+      const inputField = document.querySelector('input[type="text"]');
+      if (inputField) {
+        // Trigger manual submission logic
+        const event = new Event('submit', { cancelable: true, bubbles: true });
+        inputField.closest('form').dispatchEvent(event);
+      }
+    }, 100);
   };
 
   const relevantQuestions = questionsByCategory[category] || questionsByCategory.all;
 
   return (
-    <div className="max-w-3xl mx-auto px-4 py-8 h-screen flex flex-col">
+    <div className="max-w-3xl mx-auto px-4 py-8 h-[calc(100vh-120px)] flex flex-col">
       {/* Header */}
       <div className="mb-4">
         <h1 className="text-3xl font-bold text-gray-800 mb-2">🤖 {t('healthAssistant')}</h1>
         <p className="text-gray-600">{t('chatbotSubtitle')}</p>
       </div>
 
-      {/* Category Filter (if not just starting) */}
-      {messages.length > 1 && (
-        <div className="mb-4 flex gap-2 flex-wrap">
-          {['all', 'pregnancy', 'nutrition', 'childhealth', 'wellness'].map(cat => (
-            <button
-              key={cat}
-              onClick={() => setCategory(cat)}
-              className={`px-3 py-1 rounded-full text-sm transition ${
-                category === cat
-                  ? 'bg-blue-500 text-white'
-                  : 'bg-gray-200 text-gray-800 hover:bg-gray-300'
-              }`}
-            >
-              {cat.charAt(0).toUpperCase() + cat.slice(1)}
-            </button>
-          ))}
-        </div>
-      )}
+      {/* Category Filter */}
+      <div className="mb-4 flex gap-2 flex-wrap">
+        {['all', 'pregnancy', 'nutrition', 'childhealth', 'wellness'].map(cat => (
+          <button
+            key={cat}
+            onClick={() => setCategory(cat)}
+            className={`px-3 py-1 rounded-full text-sm transition font-medium ${
+              category === cat
+                ? 'bg-blue-500 text-white shadow-md'
+                : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50'
+            }`}
+          >
+            {t(`cat${cat.charAt(0).toUpperCase() + cat.slice(1)}`)}
+          </button>
+        ))}
+      </div>
 
       {/* Quick Action Buttons (shows only at start) */}
       {messages.length === 1 && (
-        <div className="mb-6 grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div className="mb-6 grid grid-cols-2 md:grid-cols-4 gap-3 animate-fade-in">
           <button
-            onClick={() => handleQuestionClick('What should I eat during pregnancy?')}
-            className="bg-gradient-to-br from-green-400 to-green-600 text-white font-semibold py-3 px-3 rounded-lg hover:shadow-lg transition transform hover:scale-105 text-center"
+            onClick={() => handleQuestionClick(t('qDiet'))}
+            className="bg-white border border-green-100 p-4 rounded-xl hover:shadow-md transition text-center group"
           >
-            🥗 {t('pregnancyDiet')}
+            <div className="text-2xl mb-2 group-hover:scale-110 transition-transform">🥗</div>
+            <div className="text-xs font-bold text-green-700">{t('pregnancyDiet')}</div>
           </button>
           <button
-            onClick={() => handleQuestionClick('Is this medicine safe during pregnancy?')}
-            className="bg-gradient-to-br from-blue-400 to-blue-600 text-white font-semibold py-3 px-3 rounded-lg hover:shadow-lg transition transform hover:scale-105 text-center"
+            onClick={() => handleQuestionClick(t('qExercise'))}
+            className="bg-white border border-purple-100 p-4 rounded-xl hover:shadow-md transition text-center group"
           >
-            💊 {t('safeMedicines')}
+            <div className="text-2xl mb-2 group-hover:scale-110 transition-transform">🏃</div>
+            <div className="text-xs font-bold text-purple-700">{t('safeExercise')}</div>
           </button>
           <button
-            onClick={() => handleQuestionClick('What are the emergency signs during pregnancy?')}
-            className="bg-gradient-to-br from-red-400 to-red-600 text-white font-semibold py-3 px-3 rounded-lg hover:shadow-lg transition transform hover:scale-105 text-center"
+            onClick={() => handleQuestionClick(t('qMorningSickness'))}
+            className="bg-white border border-yellow-100 p-4 rounded-xl hover:shadow-md transition text-center group"
           >
-            🚨 {t('emergencySigns')}
+            <div className="text-2xl mb-2 group-hover:scale-110 transition-transform">🤢</div>
+            <div className="text-xs font-bold text-yellow-700">{t('morningSickness')}</div>
           </button>
           <button
-            onClick={() => handleQuestionClick('How much exercise is safe during pregnancy?')}
-            className="bg-gradient-to-br from-purple-400 to-purple-600 text-white font-semibold py-3 px-3 rounded-lg hover:shadow-lg transition transform hover:scale-105 text-center"
+            onClick={() => handleQuestionClick(t('qFever'))}
+            className="bg-white border border-red-100 p-4 rounded-xl hover:shadow-md transition text-center group"
           >
-            🏃 {t('safeExercise')}
-          </button>
-          <button
-            onClick={() => handleQuestionClick('How do I manage morning sickness?')}
-            className="bg-gradient-to-br from-yellow-400 to-yellow-600 text-white font-semibold py-3 px-3 rounded-lg hover:shadow-lg transition transform hover:scale-105 text-center"
-          >
-            🤢 {t('morningSickness')}
-          </button>
-          <button
-            onClick={() => handleQuestionClick('What is postpartum depression?')}
-            className="bg-gradient-to-br from-pink-400 to-pink-600 text-white font-semibold py-3 px-3 rounded-lg hover:shadow-lg transition transform hover:scale-105 text-center"
-          >
-            💕 {t('mentalHealthLabel')}
-          </button>
-          <button
-            onClick={() => handleQuestionClick('How do I care for my newborn baby?')}
-            className="bg-gradient-to-br from-cyan-400 to-cyan-600 text-white font-semibold py-3 px-3 rounded-lg hover:shadow-lg transition transform hover:scale-105 text-center"
-          >
-            👶 {t('babyCare')}
-          </button>
-          <button
-            onClick={() => handleQuestionClick('What immunizations does my baby need?')}
-            className="bg-gradient-to-br from-indigo-400 to-indigo-600 text-white font-semibold py-3 px-3 rounded-lg hover:shadow-lg transition transform hover:scale-105 text-center"
-          >
-            💉 {t('vaccines')}
+            <div className="text-2xl mb-2 group-hover:scale-110 transition-transform">🚨</div>
+            <div className="text-xs font-bold text-red-700">{t('emergencySigns')}</div>
           </button>
         </div>
       )}
 
       {/* Chat Container */}
-      <div className="flex-1 bg-white rounded-lg shadow-md p-6 overflow-y-auto mb-4 space-y-4">
+      <div className="flex-1 bg-white rounded-2xl shadow-inner border border-gray-100 p-6 overflow-y-auto mb-4 space-y-4">
         {messages.map((msg) => (
           <div
             key={msg.id}
             className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}
           >
             <div
-              className={`max-w-md px-4 py-3 rounded-lg ${
+              className={`max-w-[85%] px-4 py-3 rounded-2xl shadow-sm ${
                 msg.sender === 'user'
-                  ? 'bg-blue-500 text-white rounded-br-none'
+                  ? 'bg-gradient-to-br from-blue-500 to-indigo-600 text-white rounded-br-none'
                   : 'bg-gray-100 text-gray-800 rounded-bl-none'
               }`}
             >
-              <p className="text-sm md:text-base">{msg.text}</p>
-              <p className={`text-xs mt-1 ${msg.sender === 'user' ? 'text-blue-100' : 'text-gray-500'}`}>
+              <p className="text-sm md:text-base leading-relaxed whitespace-pre-wrap">{msg.text}</p>
+              <p className={`text-[10px] mt-1 font-medium ${msg.sender === 'user' ? 'text-blue-100' : 'text-gray-400'}`}>
                 {msg.timestamp?.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
               </p>
             </div>
@@ -341,11 +226,11 @@ export default function Chatbot() {
         ))}
         {loading && (
           <div className="flex justify-start">
-            <div className="bg-gray-100 text-gray-800 px-4 py-3 rounded-lg rounded-bl-none">
-              <div className="flex space-x-2">
+            <div className="bg-gray-100 px-4 py-4 rounded-2xl rounded-bl-none">
+              <div className="flex space-x-1">
                 <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
-                <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
                 <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+                <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.4s' }}></div>
               </div>
             </div>
           </div>
@@ -354,45 +239,49 @@ export default function Chatbot() {
       </div>
 
       {/* Suggested Questions */}
-      {relevantQuestions.length > 0 && (
-        <div className="mb-4">
-          <p className="text-sm text-gray-600 mb-3 font-semibold">💡 Suggested questions:</p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-            {relevantQuestions.slice(0, 4).map((q, i) => (
-              <button
-                key={i}
-                onClick={() => handleQuestionClick(q.text || q)}
-                className="text-left px-3 py-2 bg-blue-50 border border-blue-200 text-blue-700 rounded-lg hover:bg-blue-100 transition text-sm font-medium"
-              >
-                {q.text || q}
-              </button>
-            ))}
-          </div>
+      <div className="mb-4">
+        <div className="flex items-center gap-2 mb-2">
+          <span className="text-sm font-bold text-gray-700">{t('suggestedQuestionsLabel')}</span>
         </div>
-      )}
+        <div className="flex gap-2 overflow-x-auto pb-2 no-scrollbar">
+          {relevantQuestions.slice(0, 5).map((q, i) => (
+            <button
+              key={i}
+              onClick={() => handleQuestionClick(q.text || q)}
+              className="whitespace-nowrap px-4 py-2 bg-white border border-blue-200 text-blue-700 rounded-full hover:bg-blue-50 transition text-sm font-medium shadow-sm"
+            >
+              {q.text || q}
+            </button>
+          ))}
+        </div>
+      </div>
 
       {/* Input Form */}
-      <form onSubmit={sendMessage} className="flex gap-2">
+      <form onSubmit={sendMessage} className="flex gap-2 bg-white p-2 rounded-2xl shadow-lg border border-gray-100">
         <input
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder={t('askHealthQuestion')}
-          className="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="flex-1 px-4 py-3 focus:outline-none text-gray-700"
           disabled={loading}
         />
         <button
           type="submit"
           disabled={loading || !input.trim()}
-          className="px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 disabled:opacity-50 transition font-semibold"
+          className="px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl hover:shadow-lg disabled:opacity-50 transition-all font-bold flex items-center justify-center"
         >
-          {loading ? '...' : t('send')}
+          {loading ? (
+            <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+          ) : (
+            <span>{t('send')}</span>
+          )}
         </button>
       </form>
 
       {/* Footer Note */}
-      <p className="text-xs text-gray-500 mt-3 text-center">
-        💬 {t('chatbotDisclaimer')}
+      <p className="text-[10px] text-gray-400 mt-4 text-center px-4 leading-tight">
+        {t('chatbotDisclaimer')}
       </p>
     </div>
   );

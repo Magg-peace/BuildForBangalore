@@ -24,10 +24,8 @@ export default function UserProfile({ user, setUser }) {
     if (user) {
       setProfile(user);
       setFormData(user);
-      // Load additional profile data
       loadProfileData();
     }
-    // Load persisted data from localStorage
     const savedMedicalHistory = localStorage.getItem(`medicalHistory_${user?.id}`);
     const savedFamilyMembers = localStorage.getItem(`familyMembers_${user?.id}`);
     const savedEmergencyContacts = localStorage.getItem(`emergencyContacts_${user?.id}`);
@@ -49,17 +47,13 @@ export default function UserProfile({ user, setUser }) {
         setEmergencyContacts(response.data.emergencyContacts || []);
       }
     } catch (err) {
-      // Silently fail if endpoint doesn't exist
       console.log('Profile data endpoint not available');
     }
   };
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
+    setFormData(prev => ({ ...prev, [name]: value }));
   };
 
   const handleSaveProfile = async (e) => {
@@ -79,7 +73,7 @@ export default function UserProfile({ user, setUser }) {
         setProfile(response.data.user);
         setUser(response.data.user);
         localStorage.setItem('user', JSON.stringify(response.data.user));
-        setSuccess('✅ Profile updated successfully!');
+        setSuccess(`✅ ${t('profileUpdated') || 'Profile updated!'}`);
         setEditing(false);
         setTimeout(() => setSuccess(''), 3000);
       }
@@ -95,12 +89,7 @@ export default function UserProfile({ user, setUser }) {
     setSuccess('');
 
     if (passwordData.newPassword !== passwordData.confirmPassword) {
-      setError('❌ New passwords do not match');
-      return;
-    }
-
-    if (passwordData.newPassword.length < 6) {
-      setError('❌ New password must be at least 6 characters');
+      setError('❌ Passwords do not match');
       return;
     }
 
@@ -108,15 +97,12 @@ export default function UserProfile({ user, setUser }) {
     try {
       const response = await axios.post(
         `${import.meta.env.VITE_API_BASE_URL}/api/auth/change-password`,
-        {
-          currentPassword: passwordData.currentPassword,
-          newPassword: passwordData.newPassword
-        },
+        { currentPassword: passwordData.currentPassword, newPassword: passwordData.newPassword },
         { headers: { Authorization: `Bearer ${localStorage.getItem('token')}` } }
       );
 
       if (response.data.success) {
-        setSuccess('✅ Password changed successfully!');
+        setSuccess('✅ Password changed!');
         setPasswordData({ currentPassword: '', newPassword: '', confirmPassword: '' });
         setShowPasswordChange(false);
         setTimeout(() => setSuccess(''), 3000);
@@ -129,537 +115,230 @@ export default function UserProfile({ user, setUser }) {
 
   const addMedicalEntry = () => {
     if (newMedicalEntry.trim()) {
-      const entry = {
-        id: Date.now(),
-        text: newMedicalEntry,
-        date: new Date().toLocaleDateString()
-      };
-      const updatedHistory = [...medicalHistory, entry];
-      setMedicalHistory(updatedHistory);
-      // Save to localStorage
-      localStorage.setItem(`medicalHistory_${profile.id}`, JSON.stringify(updatedHistory));
+      const entry = { id: Date.now(), text: newMedicalEntry, date: new Date().toLocaleDateString() };
+      const updated = [...medicalHistory, entry];
+      setMedicalHistory(updated);
+      localStorage.setItem(`medicalHistory_${profile.id}`, JSON.stringify(updated));
       setNewMedicalEntry('');
-      setSuccess('✅ Medical history entry added');
-      setTimeout(() => setSuccess(''), 2000);
     }
-  };
-
-  const removeMedicalEntry = (id) => {
-    const updatedHistory = medicalHistory.filter(entry => entry.id !== id);
-    setMedicalHistory(updatedHistory);
-    // Save to localStorage
-    localStorage.setItem(`medicalHistory_${profile.id}`, JSON.stringify(updatedHistory));
   };
 
   const addFamilyMember = () => {
     if (newFamilyMember.name && newFamilyMember.relation) {
-      const member = {
-        id: Date.now(),
-        ...newFamilyMember
-      };
-      const updatedMembers = [...familyMembers, member];
-      setFamilyMembers(updatedMembers);
-      // Save to localStorage
-      localStorage.setItem(`familyMembers_${profile.id}`, JSON.stringify(updatedMembers));
+      const member = { id: Date.now(), ...newFamilyMember };
+      const updated = [...familyMembers, member];
+      setFamilyMembers(updated);
+      localStorage.setItem(`familyMembers_${profile.id}`, JSON.stringify(updated));
       setNewFamilyMember({ name: '', relation: '', age: '', health_notes: '' });
-      setSuccess('✅ Family member added');
-      setTimeout(() => setSuccess(''), 2000);
     }
-  };
-
-  const removeFamilyMember = (id) => {
-    const updatedMembers = familyMembers.filter(member => member.id !== id);
-    setFamilyMembers(updatedMembers);
-    // Save to localStorage
-    localStorage.setItem(`familyMembers_${profile.id}`, JSON.stringify(updatedMembers));
   };
 
   const addEmergencyContact = () => {
     if (newEmergencyContact.name && newEmergencyContact.phone) {
-      const contact = {
-        id: Date.now(),
-        ...newEmergencyContact
-      };
-      const updatedContacts = [...emergencyContacts, contact];
-      setEmergencyContacts(updatedContacts);
-      // Save to localStorage
-      localStorage.setItem(`emergencyContacts_${profile.id}`, JSON.stringify(updatedContacts));
+      const contact = { id: Date.now(), ...newEmergencyContact };
+      const updated = [...emergencyContacts, contact];
+      setEmergencyContacts(updated);
+      localStorage.setItem(`emergencyContacts_${profile.id}`, JSON.stringify(updated));
       setNewEmergencyContact({ name: '', relationship: '', phone: '' });
-      setSuccess('✅ Emergency contact added');
-      setTimeout(() => setSuccess(''), 2000);
     }
   };
 
-  const removeEmergencyContact = (id) => {
-    const updatedContacts = emergencyContacts.filter(contact => contact.id !== id);
-    setEmergencyContacts(updatedContacts);
-    // Save to localStorage
-    localStorage.setItem(`emergencyContacts_${profile.id}`, JSON.stringify(updatedContacts));
-  };
-
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-8">
-      <div className="max-w-5xl mx-auto px-4">
-        {/* Header Card */}
-        <div className="bg-white rounded-xl shadow-lg p-8 mb-6">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-6">
-              <div className="w-20 h-20 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-full flex items-center justify-center text-white text-4xl shadow-lg">
-                👤
-              </div>
-              <div>
-                <h1 className="text-3xl font-bold text-gray-800">{profile.name || 'User'}</h1>
-                <p className="text-gray-600 mt-1">📧 {profile.email}</p>
-                <p className="text-sm text-gray-500 mt-2">Member since {profile.created_at ? new Date(profile.created_at).toLocaleDateString() : 'Unknown'}</p>
+    <div className="max-w-7xl mx-auto px-6 py-12 bg-slate-50 min-h-screen font-sans">
+      {/* Header Card */}
+      <div className="bg-white rounded-[3rem] shadow-2xl p-12 mb-12 border-2 border-slate-50 animate-slide-down">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-10">
+          <div className="flex flex-col md:flex-row items-center gap-10">
+            <div className="w-28 h-28 bg-gradient-to-br from-blue-600 to-indigo-700 rounded-[2.5rem] flex items-center justify-center text-white text-5xl shadow-2xl group hover:rotate-12 transition-all">
+              👤
+            </div>
+            <div className="text-center md:text-left">
+              <h1 className="text-4xl font-black text-slate-900 uppercase tracking-tighter mb-2">{profile.name || 'User'}</h1>
+              <p className="text-slate-400 font-bold uppercase tracking-widest text-[10px] mb-4">📧 {profile.email}</p>
+              <div className="inline-block px-4 py-1.5 bg-blue-50 text-blue-600 rounded-full text-[10px] font-black uppercase tracking-widest">
+                {t('memberSince')} {profile.created_at ? new Date(profile.created_at).toLocaleDateString() : '2025'}
               </div>
             </div>
-            <button
-              onClick={() => setEditing(!editing)}
-              className="px-6 py-3 bg-blue-500 text-white rounded-lg font-semibold hover:bg-blue-600 transition shadow-md"
-            >
-              {editing ? '❌ ' + t('cancel') : '✏️ ' + t('editProfile')}
-            </button>
           </div>
+          <button
+            onClick={() => setEditing(!editing)}
+            className="px-10 py-5 bg-slate-900 text-white rounded-[2rem] font-black text-[10px] uppercase tracking-[0.2em] shadow-2xl hover:bg-black hover:scale-105 active:scale-95 transition-all"
+          >
+            {editing ? '✕ ' + t('cancel') : '✏️ ' + t('editProfile')}
+          </button>
+        </div>
+      </div>
+
+      {/* Main Content */}
+      <div className="bg-white rounded-[4rem] shadow-2xl overflow-hidden border-2 border-slate-50 animate-slide-up">
+        {/* Tabs Bar */}
+        <div className="flex flex-wrap bg-slate-900 p-4">
+          {[
+            { id: 'basic', label: t('basicInfo'), icon: '👤' },
+            { id: 'medical', label: t('medical'), icon: '🏥' },
+            { id: 'family', label: t('family'), icon: '👨‍👩‍👧' },
+            { id: 'emergency', label: t('emergency'), icon: '🚨' },
+            { id: 'settings', label: t('settings'), icon: '⚙️' }
+          ].map(tab => (
+            <button
+              key={tab.id}
+              onClick={() => { setActiveTab(tab.id); setEditing(false); }}
+              className={`flex-1 min-w-[120px] px-6 py-4 rounded-2xl font-black text-[10px] uppercase tracking-widest transition-all flex items-center justify-center gap-3 ${
+                activeTab === tab.id 
+                  ? 'bg-white text-slate-900 shadow-xl scale-105' 
+                  : 'text-slate-400 hover:text-white hover:bg-white/10'
+              }`}
+            >
+              <span className="text-xl">{tab.icon}</span> {tab.label}
+            </button>
+          ))}
         </div>
 
-        {/* Alerts */}
-        {error && (
-          <div className="mb-4 p-4 bg-red-100 border-l-4 border-red-500 text-red-700 rounded-lg flex items-start">
-            <span className="mr-3">⚠️</span>
-            <span>{error}</span>
-          </div>
-        )}
-        {success && (
-          <div className="mb-4 p-4 bg-green-100 border-l-4 border-green-500 text-green-700 rounded-lg flex items-start">
-            <span className="mr-3">✓</span>
-            <span>{success}</span>
-          </div>
-        )}
-
-        {/* Tabs */}
-        <div className="bg-white rounded-xl shadow-lg overflow-hidden">
-          <div className="flex flex-wrap border-b">
-            <button
-              onClick={() => { setActiveTab('basic'); setEditing(false); }}
-              className={`flex-1 px-6 py-4 font-semibold transition text-center ${
-                activeTab === 'basic' 
-                  ? 'bg-blue-500 text-white' 
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-              }`}
-            >
-              👤 {t('basicInfo')}
-            </button>
-            <button
-              onClick={() => { setActiveTab('medical'); setEditing(false); }}
-              className={`flex-1 px-6 py-4 font-semibold transition text-center ${
-                activeTab === 'medical' 
-                  ? 'bg-blue-500 text-white' 
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-              }`}
-            >
-              🏥 {t('medical')}
-            </button>
-            <button
-              onClick={() => { setActiveTab('family'); setEditing(false); }}
-              className={`flex-1 px-6 py-4 font-semibold transition text-center ${
-                activeTab === 'family' 
-                  ? 'bg-blue-500 text-white' 
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-              }`}
-            >
-              👨‍👩‍👧 {t('family')}
-            </button>
-            <button
-              onClick={() => { setActiveTab('emergency'); setEditing(false); }}
-              className={`flex-1 px-6 py-4 font-semibold transition text-center ${
-                activeTab === 'emergency' 
-                  ? 'bg-blue-500 text-white' 
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-              }`}
-            >
-              🚨 {t('emergency')}
-            </button>
-            <button
-              onClick={() => { setActiveTab('settings'); setEditing(false); }}
-              className={`flex-1 px-6 py-4 font-semibold transition text-center ${
-                activeTab === 'settings' 
-                  ? 'bg-blue-500 text-white' 
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-              }`}
-            >
-              ⚙️ {t('settings')}
-            </button>
-          </div>
-
-          {/* Tab Content */}
-          <div className="p-8">
-            {/* Basic Info Tab */}
-            {activeTab === 'basic' && (
-              <>
-                {!editing ? (
-                  <div className="space-y-6">
-                    <div className="grid md:grid-cols-2 gap-6">
-                      <div>
-                        <label className="block text-sm font-semibold text-gray-700 mb-2">{t('fullName')}</label>
-                        <p className="text-gray-600 p-3 bg-gray-50 rounded-lg">{profile.name || '-'}</p>
-                      </div>
-                      <div>
-                        <label className="block text-sm font-semibold text-gray-700 mb-2">{t('email')}</label>
-                        <p className="text-gray-600 p-3 bg-gray-50 rounded-lg">{profile.email || '-'}</p>
-                      </div>
-                      <div>
-                        <label className="block text-sm font-semibold text-gray-700 mb-2">{t('phone')}</label>
-                        <p className="text-gray-600 p-3 bg-gray-50 rounded-lg">{profile.phone || t('noData')}</p>
-                      </div>
-                      <div>
-                        <label className="block text-sm font-semibold text-gray-700 mb-2">{t('bloodGroup')}</label>
-                        <p className="text-gray-600 p-3 bg-gray-50 rounded-lg capitalize">
-                          {profile.user_type?.charAt(0).toUpperCase() + profile.user_type?.slice(1) || '-'}
-                        </p>
-                      </div>
+        <div className="p-12 lg:p-16">
+          {activeTab === 'basic' && (
+            <div className="max-w-3xl mx-auto">
+              {!editing ? (
+                <div className="grid md:grid-cols-2 gap-10">
+                  {[
+                    { label: t('fullName'), value: profile.name },
+                    { label: t('email'), value: profile.email },
+                    { label: t('phone'), value: profile.phone || t('noData') },
+                    { label: t('bloodGroup'), value: profile.user_type }
+                  ].map((field, i) => (
+                    <div key={i} className="bg-slate-50 p-8 rounded-[2rem] border-2 border-slate-100 shadow-inner">
+                      <label className="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3">{field.label}</label>
+                      <p className="text-xl font-black text-slate-900 uppercase tracking-tight">{field.value || '-'}</p>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <form onSubmit={handleSaveProfile} className="space-y-8">
+                  <div className="grid md:grid-cols-2 gap-8">
+                    <div>
+                      <label className="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-4">{t('fullName')} *</label>
+                      <input type="text" name="name" value={formData.name || ''} onChange={handleInputChange} className="w-full px-6 py-4 bg-slate-50 rounded-2xl border-2 border-slate-100 focus:border-blue-500 font-black uppercase text-sm tracking-tight outline-none shadow-inner" required />
+                    </div>
+                    <div>
+                      <label className="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-4">{t('email')} *</label>
+                      <input type="email" name="email" value={formData.email || ''} onChange={handleInputChange} className="w-full px-6 py-4 bg-slate-50 rounded-2xl border-2 border-slate-100 focus:border-blue-500 font-black uppercase text-sm tracking-tight outline-none shadow-inner" required />
+                    </div>
+                    <div>
+                      <label className="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-4">{t('phone')}</label>
+                      <input type="tel" name="phone" value={formData.phone || ''} onChange={handleInputChange} className="w-full px-6 py-4 bg-slate-50 rounded-2xl border-2 border-slate-100 focus:border-blue-500 font-black uppercase text-sm tracking-tight outline-none shadow-inner" />
+                    </div>
+                    <div>
+                      <label className="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-4">{t('bloodGroup')}</label>
+                      <select name="user_type" value={formData.user_type || 'mother'} onChange={handleInputChange} className="w-full px-6 py-4 bg-slate-50 rounded-2xl border-2 border-slate-100 focus:border-blue-500 font-black uppercase text-sm tracking-tight outline-none shadow-inner">
+                        <option value="mother">{t('expectingMother')}</option>
+                        <option value="parent">{t('parentGuardian')}</option>
+                        <option value="healthworker">{t('healthWorker')}</option>
+                        <option value="doctor">{t('doctorProvider')}</option>
+                      </select>
                     </div>
                   </div>
-                ) : (
-                  <form onSubmit={handleSaveProfile} className="space-y-6">
-                    <div className="grid md:grid-cols-2 gap-6">
-                      <div>
-                        <label className="block text-sm font-semibold text-gray-700 mb-2">{t('fullName')} *</label>
-                        <input
-                          type="text"
-                          name="name"
-                          value={formData.name || ''}
-                          onChange={handleInputChange}
-                          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                          required
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-sm font-semibold text-gray-700 mb-2">{t('email')} *</label>
-                        <input
-                          type="email"
-                          name="email"
-                          value={formData.email || ''}
-                          onChange={handleInputChange}
-                          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                          required
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-sm font-semibold text-gray-700 mb-2">{t('phone')}</label>
-                        <input
-                          type="tel"
-                          name="phone"
-                          value={formData.phone || ''}
-                          onChange={handleInputChange}
-                          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                          placeholder="10-digit mobile number"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-sm font-semibold text-gray-700 mb-2">{t('bloodGroup')}</label>
-                        <select
-                          name="user_type"
-                          value={formData.user_type || 'mother'}
-                          onChange={handleInputChange}
-                          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        >
-                          <option value="mother">{t('expectingMother')}</option>
-                          <option value="parent">{t('parentGuardian')}</option>
-                          <option value="healthworker">{t('healthWorker')}</option>
-                          <option value="doctor">{t('doctorProvider')}</option>
-                          <option value="other">Other</option>
-                        </select>
-                      </div>
+                  <button type="submit" disabled={loading} className="w-full py-6 bg-blue-600 text-white rounded-[2rem] font-black text-sm uppercase tracking-[0.2em] shadow-2xl hover:bg-blue-700 transition-all active:scale-95">{loading ? t('savingProfile') : t('saveChanges')}</button>
+                </form>
+              )}
+            </div>
+          )}
+
+          {activeTab === 'medical' && (
+            <div className="max-w-3xl mx-auto space-y-10">
+              <h3 className="text-3xl font-black text-slate-900 uppercase tracking-tighter mb-8 flex items-center gap-6">
+                <div className="w-12 h-12 bg-emerald-50 rounded-2xl flex items-center justify-center text-2xl shadow-inner">📋</div>
+                {t('medicalHistory')}
+              </h3>
+              <div className="flex gap-4">
+                <input type="text" value={newMedicalEntry} onChange={(e) => setNewMedicalEntry(e.target.value)} placeholder="E.g., Vaccination, Checkup..." className="flex-1 px-8 py-5 bg-slate-50 rounded-2xl border-2 border-slate-100 focus:border-emerald-500 font-black uppercase text-xs tracking-widest outline-none shadow-inner" />
+                <button onClick={addMedicalEntry} className="px-10 py-5 bg-emerald-600 text-white rounded-2xl font-black text-[10px] uppercase tracking-[0.2em] shadow-xl hover:bg-emerald-700 active:scale-95 transition-all">{t('add')}</button>
+              </div>
+              <div className="space-y-4">
+                {medicalHistory.length > 0 ? medicalHistory.map(entry => (
+                  <div key={entry.id} className="flex justify-between items-center p-6 bg-slate-50 rounded-[2rem] border-2 border-slate-100 group hover:border-emerald-200 transition-all">
+                    <div>
+                      <p className="font-black text-slate-900 uppercase tracking-tight text-lg">{entry.text}</p>
+                      <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-1">📅 {entry.date}</p>
                     </div>
-                    <button
-                      type="submit"
-                      disabled={loading}
-                      className="w-full bg-blue-500 text-white font-semibold py-3 rounded-lg hover:bg-blue-600 disabled:opacity-50 transition"
-                    >
-                      {loading ? '💾 ' + t('savingProfile') : '💾 ' + t('saveChanges')}
-                    </button>
+                    <button onClick={() => removeMedicalEntry(entry.id)} className="w-12 h-12 bg-white text-rose-600 rounded-2xl shadow-sm border border-slate-100 hover:bg-rose-600 hover:text-white transition-all">🗑️</button>
+                  </div>
+                )) : <div className="text-center py-12 text-slate-400 font-black uppercase tracking-widest text-[10px] bg-slate-50 rounded-[3rem] border-2 border-dashed border-slate-100">{t('noData')}</div>}
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'emergency' && (
+            <div className="max-w-3xl mx-auto space-y-10">
+              <h3 className="text-3xl font-black text-slate-900 uppercase tracking-tighter mb-8 flex items-center gap-6">
+                <div className="w-12 h-12 bg-rose-50 rounded-2xl flex items-center justify-center text-2xl shadow-inner">🚨</div>
+                {t('emergencyContacts')}
+              </h3>
+              <div className="grid md:grid-cols-3 gap-6 p-10 bg-slate-50 rounded-[3rem] border-2 border-slate-100 shadow-inner">
+                <input type="text" value={newEmergencyContact.name} onChange={(e) => setNewEmergencyContact({...newEmergencyContact, name: e.target.value})} placeholder="NAME" className="px-6 py-4 bg-white rounded-2xl border-2 border-slate-100 focus:border-rose-500 font-black uppercase text-[10px] tracking-widest outline-none shadow-sm" />
+                <input type="text" value={newEmergencyContact.relationship} onChange={(e) => setNewEmergencyContact({...newEmergencyContact, relationship: e.target.value})} placeholder="RELATION" className="px-6 py-4 bg-white rounded-2xl border-2 border-slate-100 focus:border-rose-500 font-black uppercase text-[10px] tracking-widest outline-none shadow-sm" />
+                <input type="tel" value={newEmergencyContact.phone} onChange={(e) => setNewEmergencyContact({...newEmergencyContact, phone: e.target.value})} placeholder="PHONE" className="px-6 py-4 bg-white rounded-2xl border-2 border-slate-100 focus:border-rose-500 font-black uppercase text-[10px] tracking-widest outline-none shadow-sm" />
+                <button onClick={addEmergencyContact} className="md:col-span-3 py-5 bg-rose-600 text-white rounded-2xl font-black text-[10px] uppercase tracking-[0.2em] shadow-xl hover:bg-rose-700 active:scale-95 transition-all">➕ {t('add')}</button>
+              </div>
+              <div className="space-y-4">
+                {emergencyContacts.map(contact => (
+                  <div key={contact.id} className="flex justify-between items-center p-8 bg-white rounded-[2.5rem] border-2 border-rose-50 shadow-xl shadow-rose-50 hover:scale-[1.02] transition-all">
+                    <div>
+                      <p className="text-2xl font-black text-slate-900 uppercase tracking-tighter">{contact.name}</p>
+                      <p className="text-[10px] font-black text-rose-600 uppercase tracking-widest mt-1">{contact.relationship} • 📞 {contact.phone}</p>
+                    </div>
+                    <div className="flex gap-4">
+                      <a href={`tel:${contact.phone}`} className="w-14 h-14 bg-indigo-600 text-white rounded-2xl flex items-center justify-center text-xl shadow-lg hover:bg-indigo-700 active:scale-95 transition-all">📞</a>
+                      <button onClick={() => removeEmergencyContact(contact.id)} className="w-14 h-14 bg-white text-rose-600 rounded-2xl border-2 border-rose-50 shadow-sm hover:bg-rose-600 hover:text-white transition-all">🗑️</button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'settings' && (
+            <div className="max-w-3xl mx-auto space-y-12">
+              <div className="p-10 bg-indigo-50 rounded-[3.5rem] border-4 border-indigo-100">
+                <h3 className="text-2xl font-black text-indigo-900 uppercase tracking-tight mb-8 flex items-center gap-4">🔑 {t('changePassword')}</h3>
+                {!showPasswordChange ? (
+                  <button onClick={() => setShowPasswordChange(true)} className="px-10 py-5 bg-indigo-600 text-white rounded-2xl font-black text-[10px] uppercase tracking-[0.2em] shadow-xl hover:bg-indigo-700 active:scale-95 transition-all">{t('changePassword')}</button>
+                ) : (
+                  <form onSubmit={handlePasswordChange} className="space-y-6 animate-slide-up">
+                    <input type="password" placeholder="CURRENT PASSWORD" value={passwordData.currentPassword} onChange={(e) => setPasswordData({...passwordData, currentPassword: e.target.value})} className="w-full px-6 py-4 bg-white rounded-2xl border-2 border-indigo-100 focus:border-indigo-500 font-black uppercase text-[10px] tracking-widest outline-none shadow-sm" required />
+                    <input type="password" placeholder="NEW PASSWORD" value={passwordData.newPassword} onChange={(e) => setPasswordData({...passwordData, newPassword: e.target.value})} className="w-full px-6 py-4 bg-white rounded-2xl border-2 border-indigo-100 focus:border-indigo-500 font-black uppercase text-[10px] tracking-widest outline-none shadow-sm" required />
+                    <input type="password" placeholder="CONFIRM PASSWORD" value={passwordData.confirmPassword} onChange={(e) => setPasswordData({...passwordData, confirmPassword: e.target.value})} className="w-full px-6 py-4 bg-white rounded-2xl border-2 border-indigo-100 focus:border-indigo-500 font-black uppercase text-[10px] tracking-widest outline-none shadow-sm" required />
+                    <div className="flex gap-4">
+                      <button type="submit" disabled={loading} className="flex-1 py-5 bg-emerald-600 text-white rounded-2xl font-black text-[10px] uppercase tracking-[0.2em] shadow-xl hover:bg-emerald-700 active:scale-95 transition-all">✓ {t('saveChanges')}</button>
+                      <button type="button" onClick={() => setShowPasswordChange(false)} className="px-10 py-5 bg-slate-900 text-white rounded-2xl font-black text-[10px] uppercase tracking-[0.2em] shadow-xl hover:bg-black active:scale-95 transition-all">{t('cancel')}</button>
+                    </div>
                   </form>
                 )}
-              </>
-            )}
-
-            {/* Medical History Tab */}
-            {activeTab === 'medical' && (
-              <div className="space-y-6">
-                <div>
-                  <h3 className="text-xl font-bold text-gray-800 mb-4">📋 {t('medicalHistory')}</h3>
-                  <div className="flex gap-2 mb-4">
-                    <input
-                      type="text"
-                      value={newMedicalEntry}
-                      onChange={(e) => setNewMedicalEntry(e.target.value)}
-                      placeholder="E.g., Vaccination, Checkup, Condition..."
-                      className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                      onKeyPress={(e) => e.key === 'Enter' && addMedicalEntry()}
-                    />
-                    <button
-                      onClick={addMedicalEntry}
-                      className="px-6 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 font-semibold transition"
-                    >
-                      ➡️ {t('add')}
-                    </button>
-                  </div>
-
-                  {medicalHistory.length > 0 ? (
-                    <div className="space-y-3">
-                      {medicalHistory.map(entry => (
-                        <div key={entry.id} className="flex justify-between items-center p-4 bg-gray-50 rounded-lg border border-gray-200">
-                          <div>
-                            <p className="text-gray-800 font-semibold">{entry.text}</p>
-                            <p className="text-sm text-gray-500">📅 {entry.date}</p>
-                          </div>
-                          <button
-                            onClick={() => removeMedicalEntry(entry.id)}
-                            className="px-3 py-1 bg-red-500 text-white rounded hover:bg-red-600 transition text-sm"
-                          >
-                            🗑️ {t('delete')}
-                          </button>
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <p className="text-gray-500 text-center py-6">{t('noData')}</p>
-                  )}
-                </div>
               </div>
-            )}
 
-            {/* Family Members Tab */}
-            {activeTab === 'family' && (
-              <div className="space-y-6">
-                <div>
-                  <h3 className="text-xl font-bold text-gray-800 mb-4">👨‍👩‍👧 Family Members</h3>
-                  <div className="grid md:grid-cols-2 gap-4 mb-6 p-4 bg-gray-50 rounded-lg">
-                    <input
-                      type="text"
-                      value={newFamilyMember.name}
-                      onChange={(e) => setNewFamilyMember({...newFamilyMember, name: e.target.value})}
-                      placeholder="Name"
-                      className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    />
-                    <select
-                      value={newFamilyMember.relation}
-                      onChange={(e) => setNewFamilyMember({...newFamilyMember, relation: e.target.value})}
-                      className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    >
-                      <option value="">Select Relation</option>
-                      <option value="spouse">Spouse</option>
-                      <option value="child">Child</option>
-                      <option value="parent">Parent</option>
-                      <option value="sibling">Sibling</option>
-                      <option value="grandparent">Grandparent</option>
-                      <option value="other">Other</option>
-                    </select>
-                    <input
-                      type="number"
-                      value={newFamilyMember.age}
-                      onChange={(e) => setNewFamilyMember({...newFamilyMember, age: e.target.value})}
-                      placeholder="Age"
-                      className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    />
-                    <button
-                      onClick={addFamilyMember}
-                      className="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 font-semibold transition"
-                    >
-                      ➕ Add Member
-                    </button>
-                  </div>
-                  <textarea
-                    value={newFamilyMember.health_notes}
-                    onChange={(e) => setNewFamilyMember({...newFamilyMember, health_notes: e.target.value})}
-                    placeholder="Health notes (optional)"
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 mb-4"
-                    rows="2"
-                  />
-
-                  {familyMembers.length > 0 ? (
-                    <div className="grid md:grid-cols-2 gap-4">
-                      {familyMembers.map(member => (
-                        <div key={member.id} className="p-4 bg-gray-50 rounded-lg border border-gray-200">
-                          <div className="flex justify-between items-start mb-2">
-                            <h4 className="text-lg font-bold text-gray-800">{member.name}</h4>
-                            <button
-                              onClick={() => removeFamilyMember(member.id)}
-                              className="text-red-500 hover:text-red-700 text-xl"
-                            >
-                              ✕
-                            </button>
-                          </div>
-                          <p className="text-sm text-gray-600">🔗 {member.relation} {member.age && `| Age: ${member.age}`}</p>
-                          {member.health_notes && <p className="text-sm text-gray-700 mt-2">📝 {member.health_notes}</p>}
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <p className="text-gray-500 text-center py-6">{t('noData')}</p>
-                  )}
-                </div>
-              </div>
-            )}
-
-            {/* Emergency Contacts Tab */}
-            {activeTab === 'emergency' && (
-              <div className="space-y-6">
-                <div>
-                  <h3 className="text-xl font-bold text-gray-800 mb-4">🚨 {t('emergencyContacts')}</h3>
-                  <div className="grid md:grid-cols-3 gap-4 mb-6 p-4 bg-gray-50 rounded-lg">
-                    <input
-                      type="text"
-                      value={newEmergencyContact.name}
-                      onChange={(e) => setNewEmergencyContact({...newEmergencyContact, name: e.target.value})}
-                      placeholder="Name"
-                      className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    />
-                    <input
-                      type="text"
-                      value={newEmergencyContact.relationship}
-                      onChange={(e) => setNewEmergencyContact({...newEmergencyContact, relationship: e.target.value})}
-                      placeholder="Relationship"
-                      className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    />
-                    <input
-                      type="tel"
-                      value={newEmergencyContact.phone}
-                      onChange={(e) => setNewEmergencyContact({...newEmergencyContact, phone: e.target.value})}
-                      placeholder="Phone"
-                      className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    />
-                  </div>
-                  <button
-                    onClick={addEmergencyContact}
-                    className="w-full px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 font-semibold transition mb-4"
-                  >
-                    ➕ Add Emergency Contact
-                  </button>
-
-                  {emergencyContacts.length > 0 ? (
-                    <div className="space-y-3">
-                      {emergencyContacts.map(contact => (
-                        <div key={contact.id} className="flex justify-between items-center p-4 bg-red-50 rounded-lg border border-red-200">
-                          <div>
-                            <p className="text-lg font-bold text-red-800">{contact.name}</p>
-                            <p className="text-sm text-red-700">{contact.relationship} | 📞 {contact.phone}</p>
-                          </div>
-                          <div className="flex gap-2">
-                            <a
-                              href={`tel:${contact.phone}`}
-                              className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 font-semibold transition"
-                            >
-                              📞 Call
-                            </a>
-                            <button
-                              onClick={() => removeEmergencyContact(contact.id)}
-                              className="px-3 py-2 bg-red-500 text-white rounded hover:bg-red-600 transition"
-                            >
-                              🗑️
-                            </button>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <p className="text-gray-500 text-center py-6">No emergency contacts added yet</p>
-                  )}
-                </div>
-              </div>
-            )}
-
-            {/* Settings Tab */}
-            {activeTab === 'settings' && (
-              <div className="space-y-6">
-                <div className="p-6 bg-blue-50 rounded-lg border border-blue-200">
-                  <h3 className="text-lg font-bold text-blue-900 mb-4">🔐 {t('changePassword')}</h3>
-                  {!showPasswordChange ? (
-                    <button
-                      onClick={() => setShowPasswordChange(true)}
-                      className="px-6 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 font-semibold transition"
-                    >
-                      🔑 Change Password
-                    </button>
-                  ) : (
-                    <form onSubmit={handlePasswordChange} className="space-y-4">
-                      <input
-                        type="password"
-                        placeholder="Current Password"
-                        value={passwordData.currentPassword}
-                        onChange={(e) => setPasswordData({...passwordData, currentPassword: e.target.value})}
-                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        required
-                      />
-                      <input
-                        type="password"
-                        placeholder="New Password"
-                        value={passwordData.newPassword}
-                        onChange={(e) => setPasswordData({...passwordData, newPassword: e.target.value})}
-                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        required
-                      />
-                      <input
-                        type="password"
-                        placeholder="Confirm New Password"
-                        value={passwordData.confirmPassword}
-                        onChange={(e) => setPasswordData({...passwordData, confirmPassword: e.target.value})}
-                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        required
-                      />
-                      <div className="flex gap-3">
-                        <button
-                          type="submit"
-                          disabled={loading}
-                          className="flex-1 px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 disabled:opacity-50 font-semibold transition"
-                        >
-                          {loading ? '⏳ Updating...' : '✓ Update Password'}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setShowPasswordChange(false);
-                            setPasswordData({ currentPassword: '', newPassword: '', confirmPassword: '' });
-                          }}
-                          className="flex-1 px-4 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600 font-semibold transition"
-                        >
-                          ✕ Cancel
-                        </button>
-                      </div>
-                    </form>
-                  )}
-                </div>
-
-                <div className="p-6 bg-yellow-50 rounded-lg border border-yellow-200">
-                  <h3 className="text-lg font-bold text-yellow-900 mb-4">⚠️ {t('accountPreferences')}</h3>
-                  <div className="space-y-3">
-                    <label className="flex items-center gap-3 cursor-pointer">
-                      <input type="checkbox" className="w-5 h-5" defaultChecked />
-                      <span>🔔 {t('receiveHealthNotifications')}</span>
+              <div className="p-10 bg-amber-50 rounded-[3.5rem] border-4 border-amber-100">
+                <h3 className="text-2xl font-black text-amber-900 uppercase tracking-tight mb-8 flex items-center gap-4">⚙️ {t('accountPreferences')}</h3>
+                <div className="space-y-6">
+                  {[
+                    { id: 'health_notif', label: t('receiveHealthNotifications'), icon: '🔔' },
+                    { id: 'email_remind', label: t('emailRemindersAppointments'), icon: '📧' },
+                    { id: 'sms_notif', label: t('smsNotifications'), icon: '📱' }
+                  ].map(pref => (
+                    <label key={pref.id} className="flex items-center justify-between p-6 bg-white rounded-2xl border-2 border-amber-100 cursor-pointer hover:border-amber-400 transition-all group">
+                      <span className="text-[10px] font-black text-slate-700 uppercase tracking-widest flex items-center gap-4">
+                        <span className="text-2xl group-hover:rotate-12 transition-transform">{pref.icon}</span> {pref.label}
+                      </span>
+                      <input type="checkbox" className="w-6 h-6 rounded-lg border-2 border-slate-200 text-amber-600 focus:ring-amber-500" defaultChecked />
                     </label>
-                    <label className="flex items-center gap-3 cursor-pointer">
-                      <input type="checkbox" className="w-5 h-5" defaultChecked />
-                      <span>📧 {t('emailRemindersAppointments')}</span>
-                    </label>
-                    <label className="flex items-center gap-3 cursor-pointer">
-                      <input type="checkbox" className="w-5 h-5" />
-                      <span>📱 {t('smsNotifications')}</span>
-                    </label>
-                  </div>
-                </div>
-
-                <div className="p-6 bg-red-50 rounded-lg border border-red-200">
-                  <h3 className="text-lg font-bold text-red-900 mb-4">🗑️ {t('dangerZone')}</h3>
-                  <p className="text-red-800 mb-4">{t('deleteAccountWarning')}</p>
-                  <button
-                    className="px-6 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 font-semibold transition"
-                  >
-                    🗑️ {t('deleteAccount')}
-                  </button>
+                  ))}
                 </div>
               </div>
-            )}
-          </div>
+
+              <div className="p-10 bg-rose-50 rounded-[3.5rem] border-4 border-rose-100">
+                <h3 className="text-2xl font-black text-rose-900 uppercase tracking-tight mb-4 flex items-center gap-4">🗑️ {t('dangerZone')}</h3>
+                <p className="text-[10px] font-black text-rose-800 uppercase tracking-widest leading-loose mb-8">{t('deleteAccountWarning')}</p>
+                <button className="px-10 py-5 bg-rose-600 text-white rounded-2xl font-black text-[10px] uppercase tracking-[0.2em] shadow-xl hover:bg-rose-700 active:scale-95 transition-all">🗑️ {t('deleteAccount')}</button>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </div>
