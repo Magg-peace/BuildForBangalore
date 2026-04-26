@@ -21,10 +21,10 @@ const MotherHome = ({ user }) => {
   };
 
   return (
-    <div className="min-h-screen bg-premium-gradient pb-24 animate-in fade-in duration-700">
+    <div className="min-h-screen bg-gradient-to-br from-rose-400 via-rose-500 to-indigo-600 pb-24 animate-in fade-in duration-700">
       
       {/* 1. EMOTIONAL HERO SECTION */}
-      <div className="bg-gradient-to-br from-rose-500 via-rose-600 to-indigo-700 text-white pt-16 pb-32 px-6 rounded-b-[4.5rem] shadow-2xl relative overflow-hidden">
+      <div className="text-white pt-16 pb-32 px-6 relative overflow-hidden">
         {/* Animated background shapes */}
         <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full -mr-20 -mt-20 blur-3xl animate-pulse"></div>
         <div className="absolute bottom-0 left-0 w-64 h-64 bg-indigo-400/20 rounded-full -ml-20 -mb-20 blur-3xl animate-float"></div>

@@ -46,13 +46,13 @@ export default function Navbar({ user, setUser }) {
             <div className="flex bg-slate-50 p-1 rounded-2xl mr-6 border-2 border-slate-100 shadow-inner">
               <button 
                 onClick={() => navigate('/asha/dashboard')}
-                className={`px-4 py-2 rounded-xl text-[10px] font-black transition-all uppercase tracking-widest ${location.pathname.includes('/asha') ? 'bg-slate-900 text-white shadow-lg' : 'text-slate-400 hover:text-slate-600'}`}
+                className={`px-4 py-2 rounded-xl text-[13px] font-black transition-all uppercase tracking-widest ${location.pathname.includes('/asha') ? 'bg-slate-900 text-white shadow-lg' : 'text-slate-400 hover:text-slate-600'}`}
               >
                 {t('ashaRole')}
               </button>
               <button 
                 onClick={() => navigate('/mother/home')}
-                className={`px-4 py-2 rounded-xl text-[10px] font-black transition-all uppercase tracking-widest ${location.pathname.includes('/mother') ? 'bg-rose-600 text-white shadow-lg' : 'text-slate-400 hover:text-slate-600'}`}
+                className={`px-4 py-2 rounded-xl text-[13px] font-black transition-all uppercase tracking-widest ${location.pathname.includes('/mother') ? 'bg-rose-600 text-white shadow-lg' : 'text-slate-400 hover:text-slate-600'}`}
               >
                 {t('motherRole')}
               </button>
@@ -95,7 +95,7 @@ export default function Navbar({ user, setUser }) {
             {user && (
               <Link
                 to="/profile"
-                className="text-[10px] font-black text-slate-900 uppercase tracking-widest hover:text-blue-600 transition-all flex items-center gap-3 px-4 py-2.5 bg-slate-50 rounded-2xl border-2 border-slate-100 hover:border-blue-200"
+                className="text-[13px] font-black text-slate-900 uppercase tracking-widest hover:text-blue-600 transition-all flex items-center gap-3 px-4 py-2.5 bg-slate-50 rounded-2xl border-2 border-slate-100 hover:border-blue-200"
               >
                 {typeof user.name === 'string' ? user.name : typeof user.email === 'string' ? user.email : 'User'}
               </Link>
@@ -104,7 +104,7 @@ export default function Navbar({ user, setUser }) {
             {user ? (
               <button
                 onClick={handleLogout}
-                className="px-6 py-3 bg-slate-900 text-white rounded-2xl hover:bg-black hover:shadow-2xl hover:scale-105 transition-all duration-300 font-black text-[10px] uppercase tracking-widest flex items-center gap-3 shadow-xl active:scale-95"
+                className="px-6 py-3 bg-slate-900 text-white rounded-2xl hover:bg-black hover:shadow-2xl hover:scale-105 transition-all duration-300 font-black text-[13px] uppercase tracking-widest flex items-center gap-3 shadow-xl active:scale-95"
               >
                 {t('logout')}
               </button>
@@ -128,7 +128,7 @@ function NavLink({ to, label }) {
   return (
     <Link
       to={to}
-      className="px-4 py-2 text-slate-900 font-black text-[10px] uppercase tracking-widest hover:text-blue-600 transition-all flex items-center gap-2 group relative"
+      className="px-4 py-2 text-slate-900 font-black text-[13px] uppercase tracking-widest hover:text-blue-600 transition-all flex items-center gap-2 group relative"
     >
       <span className="group-hover:translate-x-1 transition-all">{label}</span>
       <div className="absolute bottom-0 left-4 right-4 h-1 bg-blue-600 scale-x-0 group-hover:scale-x-100 transition-transform origin-left rounded-full"></div>
