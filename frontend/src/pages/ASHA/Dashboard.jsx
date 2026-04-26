@@ -6,12 +6,13 @@ import { getRiskBadgeClass } from '../../utils/riskEngine';
 const ASHADashboard = () => {
   const { t } = useLanguage();
   const navigate = useNavigate();
+  const [selectedReport, setSelectedReport] = useState(null);
   const [patients, setPatients] = useState([
-    { id: 1, name: 'Lakshmi Devi', age: 24, riskLevel: 'HIGH', hb: 8.5, bp: '150/95', lastVisit: '2025-04-20', address: 'BTM Layout, Bangalore', reason: 'Severe anemia (Hb < 9) + High BP' },
-    { id: 2, name: 'Reena K.', age: 28, riskLevel: 'MEDIUM', hb: 10.2, bp: '130/85', lastVisit: '2025-04-18', address: 'HSR Layout, Bangalore', reason: 'Borderline Hb levels; monitoring required' },
-    { id: 3, name: 'Asha Singh', age: 22, riskLevel: 'HIGH', hb: 7.8, bp: '145/90', lastVisit: '2025-04-22', address: 'Electronic City, Bangalore', reason: 'Critical Hemoglobin level; immediate visit' },
-    { id: 4, name: 'Meera Bai', age: 30, riskLevel: 'LOW', hb: 12.1, bp: '120/80', lastVisit: '2025-04-15', address: 'Koramangala, Bangalore', reason: 'Stable progress' },
-    { id: 5, name: 'Priya R.', age: 19, riskLevel: 'MEDIUM', hb: 10.5, bp: '125/82', lastVisit: '2025-04-21', address: 'Indiranagar, Bangalore', reason: 'Young age pregnancy; blood pressure check' },
+    { id: 1, name: 'Lakshmi Devi', age: 24, riskLevel: 'HIGH', hb: 8.5, bp: '150/95', glucose: 110, weight: 62, lastVisit: '2025-04-20', address: 'BTM Layout, Bangalore', reason: 'Severe anemia (Hb < 9) + High BP', status: 'Pending' },
+    { id: 2, name: 'Reena K.', age: 28, riskLevel: 'MEDIUM', hb: 10.2, bp: '130/85', glucose: 95, weight: 65, lastVisit: '2025-04-18', address: 'HSR Layout, Bangalore', reason: 'Borderline Hb levels; monitoring required', status: 'Pending' },
+    { id: 3, name: 'Asha Singh', age: 22, riskLevel: 'HIGH', hb: 7.8, bp: '145/90', glucose: 105, weight: 58, lastVisit: '2025-04-22', address: 'Electronic City, Bangalore', reason: 'Critical Hemoglobin level; immediate visit', status: 'Pending' },
+    { id: 4, name: 'Meera Bai', age: 30, riskLevel: 'LOW', hb: 12.1, bp: '120/80', glucose: 90, weight: 70, lastVisit: '2025-04-15', address: 'Koramangala, Bangalore', reason: 'Stable progress', status: 'Resolved' },
+    { id: 5, name: 'Priya R.', age: 19, riskLevel: 'MEDIUM', hb: 10.5, bp: '125/82', glucose: 98, weight: 60, lastVisit: '2025-04-21', address: 'Indiranagar, Bangalore', reason: 'Young age pregnancy; blood pressure check', status: 'Pending' },
   ]);
 
   const highRiskCount = patients.filter(p => p.riskLevel === 'HIGH').length;
@@ -23,8 +24,104 @@ const ASHADashboard = () => {
     navigate('/asha/plan');
   };
 
+  const handleOpenMap = (address) => {
+    // Using Directions API to show routing from current location to patient address
+    const url = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}&travelmode=driving`;
+    window.open(url, '_blank');
+  };
+
+  const toggleStatus = (id) => {
+    setPatients(prev => prev.map(p => 
+      p.id === id ? { ...p, status: p.status === 'Pending' ? 'Resolved' : 'Pending' } : p
+    ));
+  };
+
   return (
     <div className="min-h-screen bg-[#f8fafc] pb-12 animate-in fade-in duration-500">
+      {/* Enhanced Report Modal */}
+      {selectedReport && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/70 backdrop-blur-md animate-in fade-in zoom-in duration-300" onClick={() => setSelectedReport(null)}>
+          <div className="bg-white rounded-[3rem] max-w-2xl w-full shadow-2xl relative overflow-hidden border-8 border-white" onClick={e => e.stopPropagation()}>
+            {/* Header */}
+            <div className="bg-gradient-to-r from-blue-600 to-indigo-700 p-8 text-white">
+              <div className="flex justify-between items-start">
+                <div>
+                  <h3 className="text-3xl font-black">{selectedReport.name}</h3>
+                  <p className="text-blue-100 font-bold opacity-80 uppercase tracking-widest text-xs mt-1">Patient ID: MN-2025-{selectedReport.id} • {selectedReport.age} Years</p>
+                </div>
+                <button onClick={() => setSelectedReport(null)} className="w-10 h-10 bg-white/20 hover:bg-white/40 rounded-full flex items-center justify-center transition-colors">✕</button>
+              </div>
+            </div>
+
+            <div className="p-10 space-y-8 max-h-[70vh] overflow-y-auto">
+              {/* Summary */}
+              <div className="flex items-center gap-6 p-6 bg-slate-50 rounded-[2rem] border border-slate-100">
+                <div className="w-20 h-20 bg-white shadow-xl rounded-3xl flex items-center justify-center text-4xl">🩺</div>
+                <div>
+                  <h4 className="text-lg font-black text-slate-800 uppercase tracking-tight">Clinical Overview</h4>
+                  <p className="text-slate-500 font-medium text-sm leading-relaxed">System-generated analysis based on last field visit on {selectedReport.lastVisit}.</p>
+                </div>
+              </div>
+
+              {/* Main Metrics Grid */}
+              <div className="grid grid-cols-2 gap-6">
+                <div className={`p-6 rounded-[2rem] border-2 ${selectedReport.hb < 9 ? 'bg-rose-50 border-rose-100' : 'bg-green-50 border-green-100'}`}>
+                  <span className="block text-[10px] uppercase font-black text-rose-500 tracking-widest mb-1">Hemoglobin</span>
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-4xl font-black text-rose-700">{selectedReport.hb}</span>
+                    <span className="text-sm font-bold text-rose-500">g/dL</span>
+                  </div>
+                  <p className="text-[10px] font-bold mt-2 text-rose-400">{selectedReport.hb < 9 ? '⚠️ CRITICAL ANEMIA' : '✅ NORMAL'}</p>
+                </div>
+
+                <div className="bg-blue-50 p-6 rounded-[2rem] border-2 border-blue-100">
+                  <span className="block text-[10px] uppercase font-black text-blue-500 tracking-widest mb-1">Blood Pressure</span>
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-4xl font-black text-blue-700">{selectedReport.bp}</span>
+                    <span className="text-sm font-bold text-blue-500">syst/diast</span>
+                  </div>
+                </div>
+
+                <div className="bg-amber-50 p-6 rounded-[2rem] border-2 border-amber-100">
+                  <span className="block text-[10px] uppercase font-black text-amber-600 tracking-widest mb-1">Glucose Level</span>
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-4xl font-black text-amber-700">{selectedReport.glucose}</span>
+                    <span className="text-sm font-bold text-amber-600">mg/dL</span>
+                  </div>
+                </div>
+
+                <div className="bg-indigo-50 p-6 rounded-[2rem] border-2 border-indigo-100">
+                  <span className="block text-[10px] uppercase font-black text-indigo-500 tracking-widest mb-1">Current Weight</span>
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-4xl font-black text-indigo-700">{selectedReport.weight}</span>
+                    <span className="text-sm font-bold text-indigo-500">kg</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* AI Recommendation */}
+              <div className="bg-slate-900 text-white p-8 rounded-[2.5rem] relative overflow-hidden shadow-2xl">
+                <div className="absolute top-0 right-0 p-4 opacity-20 text-6xl">🤖</div>
+                <h4 className="text-xl font-black text-blue-400 mb-2 uppercase tracking-tighter">AI Advisory</h4>
+                <p className="text-sm text-slate-300 leading-relaxed font-medium">"{selectedReport.reason}. Patient requires iron-rich supplements and immediate follow-up by the ANM."</p>
+              </div>
+            </div>
+            
+            {/* Footer Actions */}
+            <div className="p-8 border-t border-slate-100 bg-slate-50/50 flex justify-end gap-4">
+              <button onClick={() => setSelectedReport(null)} className="px-8 py-3 bg-white border border-slate-200 rounded-2xl font-black text-slate-500 hover:bg-slate-100 transition-all text-sm">Close Record</button>
+              <button 
+                onClick={() => { handleOpenMap(selectedReport.address); setSelectedReport(null); }}
+                className="px-8 py-3 bg-indigo-600 text-white rounded-2xl font-black shadow-lg shadow-indigo-100 hover:scale-105 transition-all text-sm flex items-center gap-2"
+              >
+                <span>Navigate to Patient</span>
+                <span>➔</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Critical Alert Bar - Upgraded */}
       {highRiskCount > 0 && (
         <div className="sticky top-0 z-50 bg-red-600 text-white py-4 px-6 shadow-2xl flex justify-between items-center animate-pulse border-b-4 border-red-800">
@@ -75,7 +172,6 @@ const ASHADashboard = () => {
             </div>
             <h3 className="text-5xl font-black text-slate-900 mb-2">{highRiskCount}</h3>
             <p className="text-slate-500 font-bold mb-4">High Risk Patients</p>
-            {/* Progress Bar */}
             <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
               <div className="bg-red-500 h-full transition-all duration-1000" style={{ width: `${(highRiskCount / totalCount) * 100}%` }}></div>
             </div>
@@ -182,23 +278,30 @@ const ASHADashboard = () => {
                     <td className="px-10 py-8">
                       <div className="flex items-center justify-center gap-3">
                         <button 
-                          title="View Route"
-                          onClick={() => navigate('/asha/route')}
-                          className="p-3 bg-white text-slate-400 hover:text-indigo-600 border border-slate-100 rounded-2xl hover:shadow-xl hover:shadow-indigo-50 transition-all group/btn"
+                          title="View on Google Maps"
+                          onClick={() => handleOpenMap(p.address)}
+                          className="p-3 bg-white text-slate-400 hover:text-rose-500 border border-slate-100 rounded-2xl hover:shadow-xl hover:shadow-rose-50 transition-all group/btn"
                         >
                           <span className="text-xl group-hover/btn:scale-125 transition-transform inline-block">📍</span>
                         </button>
                         <button 
-                          title="View Reports"
+                          title="View Medical Report"
+                          onClick={() => setSelectedReport(p)}
                           className="p-3 bg-white text-slate-400 hover:text-indigo-600 border border-slate-100 rounded-2xl hover:shadow-xl hover:shadow-indigo-50 transition-all group/btn"
                         >
                           <span className="text-xl group-hover/btn:scale-125 transition-transform inline-block">📄</span>
                         </button>
                         <button 
-                          onClick={() => navigate(`/asha/patient/${p.id}`)}
-                          className="p-3 bg-indigo-600 text-white rounded-2xl shadow-lg shadow-indigo-100 hover:scale-110 transition-all active:scale-95"
+                          title={p.status === 'Resolved' ? 'Mark as Pending' : 'Mark as Resolved'}
+                          onClick={() => toggleStatus(p.id)}
+                          className={`p-3 rounded-2xl transition-all active:scale-95 flex flex-col items-center min-w-[70px] ${
+                            p.status === 'Resolved' 
+                                ? 'bg-emerald-100 text-emerald-700 border-2 border-emerald-200' 
+                                : 'bg-indigo-600 text-white shadow-lg shadow-indigo-100'
+                          }`}
                         >
-                          <span className="text-xl font-bold">➔</span>
+                          <span className="text-lg font-black">{p.status === 'Resolved' ? '✓' : '➔'}</span>
+                          <span className="text-[8px] font-black uppercase mt-1 leading-none">{p.status}</span>
                         </button>
                       </div>
                     </td>
