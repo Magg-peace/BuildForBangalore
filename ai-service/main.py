@@ -98,10 +98,10 @@ async def make_call(request: CallRequest):
             return {"success": True, "message": "Demo mode active"}
 
         client = Client(api_key)
-        # Use the existing agent ID found in your dashboard
-        agent_id = 151784
+        # Use the agent ID from environment variables
+        agent_id = os.getenv("OMNIDIMENSION_AGENT_ID", "151784")
         try:
-            dispatch = client.call.dispatch_call(agent_id=agent_id, to_number=phone)
+            dispatch = client.call.dispatch_call(agent_id=int(agent_id), to_number=phone)
             return {"success": True, "call_id": str(getattr(dispatch, 'id', 'sent'))}
         except Exception as api_err:
             if "Balance is low" in str(api_err):
