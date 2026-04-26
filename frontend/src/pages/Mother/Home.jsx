@@ -224,7 +224,7 @@ const MotherHome = ({ user }) => {
                   <p className="text-rose-400 font-bold text-sm mt-1">{t('dial108')}</p>
                 </div>
               </a>
-              <a href="tel:123" className="flex items-center gap-6 p-8 bg-indigo-50 rounded-[2.5rem] border-2 border-indigo-100 hover:bg-indigo-100 transition-all group shadow-sm hover:shadow-lg">
+              <a href="tel:7019882423" className="flex items-center gap-6 p-8 bg-indigo-50 rounded-[2.5rem] border-2 border-indigo-100 hover:bg-indigo-100 transition-all group shadow-sm hover:shadow-lg">
                 <span className="text-5xl group-hover:scale-110 transition-transform">👩‍⚕️</span>
                 <div className="text-left">
                   <p className="text-2xl font-black text-indigo-600 leading-tight">{t('callASHAWorker')}</p>

@@ -541,16 +541,24 @@ router.put('/profile', verifyToken, async (req, res) => {
     }
 
     // Update user profile
-    // Frontend sends 'userType' but we can also accept 'user_type'
-    const finalUserType = req.body.userType || user_type || 'mother';
+    const { medical_history, family_members, emergency_contacts } = req.body;
     await connection.execute(
-      'UPDATE users SET name = ?, email = ?, phone = ?, user_type = ? WHERE id = ?',
-      [name, email, phone || null, finalUserType, userId]
+      'UPDATE users SET name = ?, email = ?, phone = ?, user_type = ?, medical_history = ?, family_members = ?, emergency_contacts = ? WHERE id = ?',
+      [
+        name, 
+        email, 
+        phone || null, 
+        req.body.userType || user_type || 'mother',
+        medical_history ? JSON.stringify(medical_history) : null,
+        family_members ? JSON.stringify(family_members) : null,
+        emergency_contacts ? JSON.stringify(emergency_contacts) : null,
+        userId
+      ]
     );
 
     // Get updated user
     const [users] = await connection.execute(
-      'SELECT id, name, email, phone, user_type, created_at FROM users WHERE id = ?',
+      'SELECT id, name, email, phone, user_type, medical_history, family_members, emergency_contacts, created_at FROM users WHERE id = ?',
       [userId]
     );
 
@@ -566,7 +574,10 @@ router.put('/profile', verifyToken, async (req, res) => {
         name: user.name,
         email: user.email,
         phone: user.phone || '',
-        userType: user.user_type, // Fixed to camelCase
+        userType: user.user_type,
+        medicalHistory: user.medical_history ? JSON.parse(user.medical_history) : [],
+        familyMembers: user.family_members ? JSON.parse(user.family_members) : [],
+        emergencyContacts: user.emergency_contacts ? JSON.parse(user.emergency_contacts) : [],
         created_at: user.created_at
       }
     });
@@ -664,18 +675,57 @@ router.post('/change-password', verifyToken, async (req, res) => {
 router.get('/profile-data', verifyToken, async (req, res) => {
   try {
     const userId = req.userId;
+    const connection = await pool.getConnection();
+    const [users] = await connection.execute(
+      'SELECT medical_history, family_members, emergency_contacts FROM users WHERE id = ?',
+      [userId]
+    );
+    connection.release();
 
-    // Return empty arrays for now - can be extended with database tables later
+    if (users.length === 0) {
+      return res.status(404).json({ success: false, message: 'User not found' });
+    }
+
+    const user = users[0];
     res.json({
       success: true,
-      medicalHistory: [],
-      familyMembers: [],
-      emergencyContacts: []
+      medicalHistory: user.medical_history ? JSON.parse(user.medical_history) : [],
+      familyMembers: user.family_members ? JSON.parse(user.family_members) : [],
+      emergencyContacts: user.emergency_contacts ? JSON.parse(user.emergency_contacts) : []
     });
   } catch (err) {
     res.status(500).json({
       success: false,
       message: 'Failed to fetch profile data',
+      error: err.message
+    });
+  }
+});
+
+// Save Extra Profile Data (Medical, Family, Emergency)
+router.post('/save-extra', verifyToken, async (req, res) => {
+  try {
+    const userId = req.userId;
+    const { type, data } = req.body; // type: 'medical', 'family', 'emergency'
+    
+    let column;
+    if (type === 'medical') column = 'medical_history';
+    else if (type === 'family') column = 'family_members';
+    else if (type === 'emergency') column = 'emergency_contacts';
+    else return res.status(400).json({ success: false, message: 'Invalid data type' });
+
+    const connection = await pool.getConnection();
+    await connection.execute(
+      `UPDATE users SET ${column} = ? WHERE id = ?`,
+      [JSON.stringify(data), userId]
+    );
+    connection.release();
+
+    res.json({ success: true, message: 'Data saved successfully' });
+  } catch (err) {
+    res.status(500).json({
+      success: false,
+      message: 'Failed to save profile data',
       error: err.message
     });
   }
