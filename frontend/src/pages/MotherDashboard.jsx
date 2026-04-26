@@ -166,6 +166,34 @@ export default function MotherDashboard() {
                 </div>
              </div>
           </div>
+        {/* 4. PREMIUM ACTION BOX (From Image 1) */}
+        <div className="mt-16 bg-[#1a1c3d] rounded-[3.5rem] p-8 lg:p-12 shadow-2xl relative overflow-hidden group">
+           {/* Background subtle glow */}
+           <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl -mr-32 -mt-32"></div>
+           
+           <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-10">
+              <div className="flex items-center gap-8">
+                 <div className="w-24 h-24 bg-white/5 rounded-[2rem] border border-white/10 flex items-center justify-center p-4">
+                    <img src="https://cdn-icons-png.flaticon.com/512/854/854878.png" className="w-full grayscale brightness-200 opacity-80" alt="map" />
+                 </div>
+                 <div>
+                    <p className="text-indigo-400 font-black text-[10px] uppercase tracking-[0.4em] mb-2">{t('dailyGoal')}</p>
+                    <h3 className="text-5xl lg:text-6xl font-black text-white tracking-tighter leading-none mb-2">
+                       4 Hours <span className="text-indigo-500">30 Mins</span>
+                    </h3>
+                    <p className="text-white/40 font-black text-[10px] uppercase tracking-widest">{t('distance')}: 11.6 KM</p>
+                 </div>
+              </div>
+
+              <div className="flex flex-wrap justify-center gap-4">
+                 <button className="bg-white text-[#1a1c3d] px-10 py-6 rounded-[2rem] font-black text-sm uppercase tracking-widest flex items-center gap-3 shadow-xl hover:scale-105 transition-all active:scale-95">
+                    📅 {t('bookAppointment')}
+                 </button>
+                 <button className="bg-indigo-600/20 text-indigo-400 border border-indigo-500/30 px-10 py-6 rounded-[2rem] font-black text-sm uppercase tracking-widest hover:bg-indigo-600/30 transition-all">
+                    {t('liveDecisionNavigator')}
+                 </button>
+              </div>
+           </div>
         </div>
       </div>
     </div>

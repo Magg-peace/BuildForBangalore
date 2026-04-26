@@ -16,6 +16,15 @@ export const translations = {
     about: 'About',
     voiceRegister: 'Voice Register',
     medicine: 'Medicine',
+    bookAppointment: 'Book Appointment',
+    dailyGoal: 'Daily Goal',
+    distance: 'Distance',
+    liveVisitSchedule: 'Live Visit Schedule',
+    registrationLog: 'Registration Log',
+    clinicalSummary: 'Clinical Summary',
+    noneReported: 'None Reported',
+    verified: 'Verified',
+    loadingPatientData: 'Loading patient data...',
 
     // Landing Page
     welcome: 'Welcome to MediNest',
@@ -1525,6 +1534,15 @@ export const translations = {
     about: 'ನಾವು ಯಾರು',
     voiceRegister: 'ಧ್ವನಿ ನೋಂದಣಿ',
     medicine: 'ಔಷಧ',
+    bookAppointment: 'ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಬುಕ್ ಮಾಡಿ',
+    dailyGoal: 'ದೈನಂದಿನ ಗುರಿ',
+    distance: 'ದೂರ',
+    liveVisitSchedule: 'ನೇರ ಭೇಟಿ ವೇಳಾಪಟ್ಟಿ',
+    registrationLog: 'ನೋಂದಣಿ ಲಾಗ್',
+    clinicalSummary: 'ಕ್ಲಿನಿಕಲ್ ಸಾರಾಂಶ',
+    noneReported: 'ಏನೂ ವರದಿಯಾಗಿಲ್ಲ',
+    verified: 'ಪರಿಶೀಲಿಸಲಾಗಿದೆ',
+    loadingPatientData: 'ರೋಗಿಯ ಡೇಟಾವನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ...',
 
     // Landing Page
     welcome: 'MediNest ಗೆ ಸ್ವಾಗತ',
@@ -1808,20 +1826,8 @@ export const translations = {
     // Health Timeline
     milestones: 'ಮೈಲಿಫಲಕಗಳು',
 
-    // Maternal Hub (Kannada)
-    maternalHub: 'ತಾಯಿಯ ಕೇಂದ್ರ (Maternal Hub)',
-    yourHealthSummary: 'ನಿಮ್ಮ ಆರೋಗ್ಯದ ಸಾರಾಂಶ',
-    pregnancyRiskLevel: 'ಗರ್ಭಾವಸ್ಥೆಯ ಅಪಾಯದ ಮಟ್ಟ',
-    automatedRegistration: 'ಸ್ವಯಂಚಾಲಿತ ನೋಂದಣಿ',
-    registerViaAI: 'ನಿಮ್ಮ ಆದ್ಯತೆಯ ಭಾಷೆಯಲ್ಲಿ ಎಐ (AI) ಧ್ವನಿ ಸಹಾಯಕನ ಮೂಲಕ ನೋಂದಾಯಿಸಿ',
-    phoneNumber: 'ಫೋನ್ ಸಂಖ್ಯೆ',
-    registerViaCall: 'ಕರೆ ಮೂಲಕ ನೋಂದಾಯಿಸಿ',
-    receiveCallShortly: 'ನೀವು ಶೀಘ್ರದಲ್ಲೇ ಕರೆಯನ್ನು ಸ್ವೀಕರಿಸುತ್ತೀರಿ. ದಯವಿಟ್ಟು ಫೋನ್ ಹತ್ತಿರ ಇರಿ.',
-    aiAssistantAvailable: 'AI ಸಹಾಯಕ ಇಂಗ್ಲಿಷ್ ಮತ್ತು ಕನ್ನಡದಲ್ಲಿ ಲಭ್ಯವಿದೆ',
-    enterPhoneNumber: 'ದಯವಿಟ್ಟು ಫೋನ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ',
-    callFailedMsg: 'ಕರೆ ಪ್ರಾರಂಭಿಸಲು ವಿಫಲವಾಗಿದೆ. AI ಸೇವೆ ಪೋರ್ಟ್ 8000 ನಲ್ಲಿ ಚಾಲನೆಯಲ್ಲಿದೆ ಎಂದು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.',
-    processing: 'ಪ್ರಕ್ರಿಯೆಯಲ್ಲಿದೆ...',
-  },
+
+
     week: 'ವಾರ',
     month: 'ತಿಂಗಳು',
     trimester1: '1ನೇ ತ್ರೈಮಾಸಿಕ',
@@ -3022,6 +3028,7 @@ export const translations = {
     processing: 'ಪ್ರಕ್ರಿಯೆಯಲ್ಲಿದೆ...',
   }
 };
+
 
 export const getTranslation = (key, language = 'en') => {
   const keys = key.split('.');
