@@ -28,7 +28,8 @@ app.add_middleware(
 
 # Initialize Gemini
 genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
-model = genai.GenerativeModel('gemini-1.5-flash')
+# Using gemini-pro for better compatibility across API versions
+model = genai.GenerativeModel('gemini-pro')
 
 # Database Connection
 def get_db_connection():
@@ -60,6 +61,18 @@ class PatientData(BaseModel):
     name: str = ""
     pregnancy_months: str = ""
     symptoms: str = ""
+
+# --- RULES & KNOWLEDGE BASE ---
+MEDINEST_RULES = """
+CORE RULES FOR MEDINEST HEALTH ASSISTANT:
+1. FOCUS: Maternal health, pregnancy, postpartum, and child healthcare (0-5 years).
+2. TONE: Supportive, empowering, cultural, and professional.
+3. LANGUAGE: Primary English/Kannada. Respect local customs and traditional healthy practices (like specific nutritious foods like Ragi, milk, etc.).
+4. SAFETY FIRST: If a user reports severe pain, heavy bleeding, or high fever, immediately advise visiting a doctor or hospital.
+5. NO PRESCRIPTIONS: Never prescribe specific medications (like 'take 500mg Paracetamol'). Only suggest general concepts like 'hydration', 'rest', or 'consulting a doctor for a prescription'.
+6. NUTRITION: Focus on iron-rich, protein-rich, and calcium-rich foods.
+7. VACCINATION: Encourage following the national immunization schedule.
+"""
 
 # --- ENDPOINTS ---
 
@@ -98,7 +111,6 @@ async def make_call(request: CallRequest):
             return {"success": True, "message": "Demo mode active"}
 
         client = Client(api_key)
-        # Use the agent ID from environment variables
         agent_id = os.getenv("OMNIDIMENSION_AGENT_ID", "151784")
         try:
             dispatch = client.call.dispatch_call(agent_id=int(agent_id), to_number=phone)
@@ -133,18 +145,12 @@ class ChatRequest(BaseModel):
 @app.post("/chat")
 async def chat(request: ChatRequest):
     try:
-        # Define the personality and knowledge base for the AI
-        system_prompt = (
-            "You are a friendly and professional healthcare assistant for MediNest. "
-            "Provide helpful, accurate information about pregnancy, child health, nutrition, and wellness. "
-            "Keep responses concise, reassuring, and practical. "
-            "Always encourage consulting healthcare professionals for serious medical concerns. "
-            "If the user asks in Kannada, respond in Kannada. "
-            "Current context: You are chatting with a mother or caregiver on the MediNest platform."
-        )
+        # Combined system instructions and rules
+        system_instruction = (
+            f"You are the MediNest Health Assistant. Follow these rules strictly:\n{MEDINEST_RULES}\n"
+            "Respond to the user with these rules in mind. Be concise and helpful."
+        )        
         
-        # Configure safety settings to be more permissive for medical topics 
-        # (while still being safe) to avoid false positives in filtering.
         safety_settings = [
             {"category": "HARM_CATEGORY_HARASSMENT", "threshold": "BLOCK_NONE"},
             {"category": "HARM_CATEGORY_HATE_SPEECH", "threshold": "BLOCK_NONE"},
@@ -152,8 +158,7 @@ async def chat(request: ChatRequest):
             {"category": "HARM_CATEGORY_DANGEROUS_CONTENT", "threshold": "BLOCK_NONE"},
         ]
         
-        # Build prompt with history if needed, but for now simple system + message
-        prompt_parts = [system_prompt, f"User Question: {request.message}"]
+        prompt_parts = [system_instruction, f"User Question: {request.message}"]
         
         response = model.generate_content(
             prompt_parts,
