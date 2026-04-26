@@ -51,8 +51,8 @@ const MotherHome = ({ user }) => {
             {/* 2. STRONGER RISK STATUS */}
             <div className={`group px-8 py-4 rounded-[2.5rem] border-4 transition-all duration-500 scale-110 md:scale-125 ${
               riskStatus === 'LOW' 
-              ? 'bg-emerald-500/20 border-emerald-400 text-emerald-50 status-badge-glow-green' 
-              : 'bg-rose-900/40 border-rose-400 text-rose-50 status-badge-glow-red animate-pulse'
+              ? 'bg-emerald-500/20 border-emerald-600 text-emerald-900 status-badge-glow-green' 
+              : 'bg-rose-500/20 border-rose-600 text-rose-900 status-badge-glow-red animate-pulse'
             }`}>
               <div className="flex items-center gap-3">
                 <span className="text-2xl">{riskStatus === 'LOW' ? '🟢' : '🔴'}</span>
