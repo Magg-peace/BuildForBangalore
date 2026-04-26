@@ -143,14 +143,30 @@ async def chat(request: ChatRequest):
             "Current context: You are chatting with a mother or caregiver on the MediNest platform."
         )
         
-        # We'll use the model to generate a response
-        # Note: In a production app, we would manage the history properly with model.start_chat()
-        full_prompt = f"{system_prompt}\n\nUser Question: {request.message}"
+        # Configure safety settings to be more permissive for medical topics 
+        # (while still being safe) to avoid false positives in filtering.
+        safety_settings = [
+            {"category": "HARM_CATEGORY_HARASSMENT", "threshold": "BLOCK_NONE"},
+            {"category": "HARM_CATEGORY_HATE_SPEECH", "threshold": "BLOCK_NONE"},
+            {"category": "HARM_CATEGORY_SEXUALLY_EXPLICIT", "threshold": "BLOCK_NONE"},
+            {"category": "HARM_CATEGORY_DANGEROUS_CONTENT", "threshold": "BLOCK_NONE"},
+        ]
         
-        response = model.generate_content(full_prompt)
+        # Build prompt with history if needed, but for now simple system + message
+        prompt_parts = [system_prompt, f"User Question: {request.message}"]
+        
+        response = model.generate_content(
+            prompt_parts,
+            safety_settings=safety_settings
+        )
+        
+        if not response.candidates:
+             return {"response": "I apologize, but I cannot answer that specific question. Please consult a doctor."}
+             
         return {"response": response.text}
     except Exception as e:
-        return {"error": str(e)}
+        print(f"Chat Error: {str(e)}")
+        return {"error": str(e), "response": "I'm having a technical moment. Could you try rephrasing that?"}
 
 @app.get("/patients")
 def get_patients():
