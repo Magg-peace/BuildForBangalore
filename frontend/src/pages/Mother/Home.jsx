@@ -21,7 +21,7 @@ const MotherHome = ({ user }) => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-rose-400 via-rose-500 to-indigo-600 pb-24 animate-in fade-in duration-700">
+    <div className="min-h-screen bg-gradient-to-br from-rose-50 via-white to-blue-50 pb-24 animate-in fade-in duration-700">
       
       {/* 1. EMOTIONAL HERO SECTION */}
       <div className="text-white pt-16 pb-32 px-6 relative overflow-hidden">
@@ -32,17 +32,17 @@ const MotherHome = ({ user }) => {
         <div className="max-w-4xl mx-auto relative z-10">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-12">
             <div>
-              <p className="text-rose-100 font-bold text-lg mb-2 flex items-center gap-2">
-                <span>👋</span> {t('hi')}, {user?.name?.split(' ')[0] || 'Lakshmi'}
+              <p className="text-rose-500 font-bold text-lg mb-2 flex items-center gap-2">
+                <span>👋</span> {t('hi')}, {user?.name?.split(' ')[0] || 'User'}
               </p>
-              <h1 className="text-4xl md:text-5xl font-black tracking-tight leading-tight">
+              <h1 className="text-4xl md:text-5xl font-black tracking-tight leading-tight text-slate-900">
                 {t('youAndBabyDoingWell')}
               </h1>
               <div className="flex gap-4 mt-4">
-                <span className="bg-white/20 px-4 py-1 rounded-full text-xs font-bold backdrop-blur-sm border border-white/30">
+                <span className="bg-rose-500/10 px-4 py-1 rounded-full text-xs font-bold backdrop-blur-sm border border-rose-200 text-rose-600">
                   {t('week')} {currentWeek} {t('of')} {t('pregnancy')}
                 </span>
-                <span className="bg-white/20 px-4 py-1 rounded-full text-xs font-bold backdrop-blur-sm border border-white/30">
+                <span className="bg-rose-500/10 px-4 py-1 rounded-full text-xs font-bold backdrop-blur-sm border border-rose-200 text-rose-600">
                   {t('trimester2')}
                 </span>
               </div>

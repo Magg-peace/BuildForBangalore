@@ -114,7 +114,7 @@ function App() {
                 <Route path="/asha-voice-dashboard" element={<ProtectedRoute isAuthenticated={!!user}><ASHAVoiceDashboard /></ProtectedRoute>} />
 
                 {/* MOTHER APP (CORE) */}
-                <Route path="/mother/home" element={<ProtectedRoute isAuthenticated={!!user}><MotherHome /></ProtectedRoute>} />
+                <Route path="/mother/home" element={<ProtectedRoute isAuthenticated={!!user}><MotherHome user={user} /></ProtectedRoute>} />
                 <Route path="/mother/nutrition" element={<ProtectedRoute isAuthenticated={!!user}><MotherNutrition /></ProtectedRoute>} />
                 <Route path="/mother/analyze" element={<ProtectedRoute isAuthenticated={!!user}><MotherReportAnalyzer /></ProtectedRoute>} />
                 <Route path="/mother-dashboard" element={<ProtectedRoute isAuthenticated={!!user}><MotherDashboard /></ProtectedRoute>} />
@@ -127,21 +127,6 @@ function App() {
                 <Route path="/chatbot" element={<ProtectedRoute isAuthenticated={!!user}><Chatbot /></ProtectedRoute>} />
                 <Route path="/medicine-checker" element={<ProtectedRoute isAuthenticated={!!user}><MedicineChecker /></ProtectedRoute>} />
                 <Route path="/report-analyzer" element={<ProtectedRoute isAuthenticated={!!user}><ReportAnalyzer /></ProtectedRoute>} />
-                <Route path="/asha-worker" element={<ProtectedRoute isAuthenticated={!!user}><ASHAWorker /></ProtectedRoute>} />
-                
-                {/* MOTHER PORTAL (CORE) */}
-                <Route path="/mother/home" element={<ProtectedRoute isAuthenticated={!!user}><MotherHome user={user} /></ProtectedRoute>} />
-                <Route path="/mother/analyze" element={<ProtectedRoute isAuthenticated={!!user}><MotherReportAnalyzer /></ProtectedRoute>} />
-                <Route path="/mother/nutrition" element={<ProtectedRoute isAuthenticated={!!user}><MotherNutrition /></ProtectedRoute>} />
-
-                {/* SUPPORT LAYER (OLD ROUTES) */}
-                <Route path="/dashboard" element={<ProtectedRoute isAuthenticated={!!user}><Dashboard /></ProtectedRoute>} />
-                <Route path="/profile" element={<ProtectedRoute isAuthenticated={!!user}><UserProfile user={user} setUser={setUser} /></ProtectedRoute>} />
-                <Route path="/report-analyzer" element={<ProtectedRoute isAuthenticated={!!user}><ReportAnalyzer /></ProtectedRoute>} />
-                <Route path="/hospitals" element={<ProtectedRoute isAuthenticated={!!user}><HospitalFinder /></ProtectedRoute>} />
-                <Route path="/schemes" element={<ProtectedRoute isAuthenticated={!!user}><SchemeChecker /></ProtectedRoute>} />
-                <Route path="/chatbot" element={<ProtectedRoute isAuthenticated={!!user}><Chatbot /></ProtectedRoute>} />
-                <Route path="/medicine-checker" element={<ProtectedRoute isAuthenticated={!!user}><MedicineChecker /></ProtectedRoute>} />
                 <Route path="/asha-worker" element={<ProtectedRoute isAuthenticated={!!user}><ASHAWorker /></ProtectedRoute>} />
 
                 <Route path="*" element={<Navigate to={user ? "/asha/dashboard" : "/"} />} />
