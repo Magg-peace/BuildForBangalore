@@ -77,35 +77,20 @@ export default function Chatbot() {
     setLoading(true);
 
     try {
-      // Use Google Gemini API for real-time response
-      const geminiApiKey = import.meta.env.VITE_GEMINI_API_KEY;
-      
-      if (!geminiApiKey) {
-        throw new Error('Gemini API key not configured');
-      }
-
+      // Use the MediNest AI Service (Backend Proxy) for security and model persistence
       const response = await axios.post(
-        'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent',
-        {
-          contents: [{
-            parts: [{
-              text: `You are a friendly healthcare assistant for MediNest. Provide helpful, accurate information about pregnancy, child health, nutrition, and wellness. Keep responses concise and practical. Always encourage consulting healthcare professionals for serious concerns. If the user asks in Kannada, respond in Kannada.\n\nUser question: ${userQuery}`
-            }]
-          }]
+        'http://127.0.0.1:8000/chat',
+        { 
+          message: userQuery,
+          history: messages.slice(-5).map(m => ({ role: m.sender === 'user' ? 'user' : 'model', parts: [{ text: m.text }] }))
         },
-        {
-          params: { key: geminiApiKey },
-          timeout: 15000
-        }
+        { timeout: 30000 }
       );
 
       let responseText = language === 'kn' ? 'ನನ್ನಿಂದ ಪ್ರತಿಕ್ರಿಯೆ ನೀಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.' : 'I could not generate a response. Please try again.';
       
-      if (response.data && response.data.candidates && response.data.candidates[0]) {
-        const candidate = response.data.candidates[0];
-        if (candidate.content && candidate.content.parts && candidate.content.parts[0]) {
-          responseText = candidate.content.parts[0].text;
-        }
+      if (response.data && response.data.response) {
+        responseText = response.data.response;
       }
 
       const botMessage = {

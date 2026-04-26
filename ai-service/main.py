@@ -126,6 +126,32 @@ async def receive_data(data: PatientData):
     except Exception as e:
         return {"success": False, "detail": str(e)}
 
+class ChatRequest(BaseModel):
+    message: str
+    history: list = []
+
+@app.post("/chat")
+async def chat(request: ChatRequest):
+    try:
+        # Define the personality and knowledge base for the AI
+        system_prompt = (
+            "You are a friendly and professional healthcare assistant for MediNest. "
+            "Provide helpful, accurate information about pregnancy, child health, nutrition, and wellness. "
+            "Keep responses concise, reassuring, and practical. "
+            "Always encourage consulting healthcare professionals for serious medical concerns. "
+            "If the user asks in Kannada, respond in Kannada. "
+            "Current context: You are chatting with a mother or caregiver on the MediNest platform."
+        )
+        
+        # We'll use the model to generate a response
+        # Note: In a production app, we would manage the history properly with model.start_chat()
+        full_prompt = f"{system_prompt}\n\nUser Question: {request.message}"
+        
+        response = model.generate_content(full_prompt)
+        return {"response": response.text}
+    except Exception as e:
+        return {"error": str(e)}
+
 @app.get("/patients")
 def get_patients():
     try:
