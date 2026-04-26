@@ -149,7 +149,7 @@ async def chat(request: ChatRequest):
         
         # 1. Rules & System Instructions
         system_instruction = (
-            f"You are the MediNest Health Assistant. Follow these rules strictly:\n{MEDINEST_RULES}\n"
+            f"You are the MediNest Health Assistant. Follow these rules and knowledge base strictly:\n{MEDINEST_RULES}\n"
             "Respond to the user with these rules in mind. Be concise and helpful."
         )        
         
@@ -161,12 +161,19 @@ async def chat(request: ChatRequest):
             {"category": "HARM_CATEGORY_DANGEROUS_CONTENT", "threshold": "BLOCK_NONE"},
         ]
         
-        # 3. Simple AI Logic Fallback (SAFE OPTIONAL)
-        # If Gemini fails or for common topics, provide a solid base response
+        # 3. Simple AI Logic Fallback (EXPANDED)
         fallback_replies = {
             "pregnancy": "During pregnancy, it is important to eat a balanced diet, stay hydrated, and consult your doctor regularly.",
             "diet": "A healthy pregnancy diet includes plenty of leafy greens, lentils, milk, and iron-rich foods like Ragi.",
-            "emergency": "If you are experiencing severe pain or bleeding, please visit the emergency room immediately."
+            "protein": "Good sources of protein for pregnancy include pulses, sprouts, beans, eggs, nuts, and dairy products like paneer.",
+            "calcium": "Ragi, milk, yogurt, and green leafy vegetables are excellent sources of calcium for you and your baby.",
+            "iron": "To boost your iron, eat plenty of green leafy vegetables (Palak), dates, jaggery, and pulses.",
+            "folic": "Folic acid is found in green leafy vegetables, citrus fruits, and beans. It's essential in early pregnancy.",
+            "emergency": "If you are experiencing severe pain, heavy bleeding, or high fever, please visit the emergency room immediately.",
+            "sickness": "For morning sickness, try eating small frequent meals, ginger tea, and avoiding spicy or oily foods.",
+            "baby": "Breast milk is the best food for your baby's first 6 months. It provides all necessary nutrients and immunity.",
+            "vaccination": "Ensure your child receives all vaccinations according to the official immunization schedule.",
+            "ragi": "Ragi is a superfood for mothers in India. It is extremely rich in calcium and iron."
         }
         
         try:
@@ -183,11 +190,11 @@ async def chat(request: ChatRequest):
             if key in user_msg:
                 return {"reply": fallback_replies[key]}
                 
-        return {"reply": "I'm here to help with maternal and child health questions. Could you please specify your concern?"}
+        return {"reply": "I'm here to help with maternal and child health. You can ask me about diet, protein, iron, or newborn care. What would you like to know?"}
 
     except Exception as e:
         print(f"Chat System Error: {str(e)}")
-        return {"reply": "Sorry, something went wrong. Please try again or consult a health professional if it's urgent."}
+        return {"reply": "Sorry, I'm experiencing a technical issue. Please try again or consult a doctor if it's urgent."}
 
 @app.get("/patients")
 def get_patients():
