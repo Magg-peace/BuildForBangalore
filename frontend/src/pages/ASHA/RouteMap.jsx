@@ -68,19 +68,19 @@ const RouteMap = () => {
   }, []);
 
   return (
-    <div className="h-screen w-full relative bg-slate-900 overflow-hidden font-sans">
+    <div className="h-screen w-full relative bg-slate-50 overflow-hidden font-sans">
       {/* 1. PREMIUM HUD HEADER */}
       <div className="absolute top-0 left-0 right-0 z-[1000] p-6">
-        <div className="max-w-7xl mx-auto flex justify-between items-center bg-slate-900/80 backdrop-blur-xl border border-white/10 p-6 rounded-[2.5rem] shadow-2xl">
+        <div className="max-w-7xl mx-auto flex justify-between items-center bg-white/80 backdrop-blur-xl border border-slate-200 p-6 rounded-[2.5rem] shadow-2xl">
           <div className="flex items-center gap-6">
             <button 
               onClick={() => navigate('/asha/dashboard')}
-              className="w-12 h-12 flex items-center justify-center bg-white/5 hover:bg-white/10 rounded-full border border-white/10 transition-all text-white font-bold"
+              className="w-12 h-12 flex items-center justify-center bg-slate-100 hover:bg-slate-200 rounded-full border border-slate-200 transition-all text-slate-900 font-bold"
             >
               ←
             </button>
             <div>
-              <h1 className="text-2xl font-black text-white tracking-tight">{t('liveDecisionNavigator')}</h1>
+              <h1 className="text-2xl font-black text-slate-900 tracking-tight">{t('liveDecisionNavigator')}</h1>
               <div className="flex items-center gap-4 mt-1">
                 <span className="flex items-center gap-1.5 text-emerald-400 text-[10px] font-black uppercase tracking-widest bg-emerald-400/10 px-3 py-1 rounded-full border border-emerald-400/20">
                   <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-ping"></span>
@@ -94,13 +94,13 @@ const RouteMap = () => {
           </div>
           
           <div className="flex items-center gap-3">
-             <div className="flex -space-x-2">
+              <div className="flex -space-x-2">
                 {[1, 2, 3].map(i => (
-                  <div key={i} className="w-8 h-8 rounded-full border-2 border-slate-900 bg-slate-700 flex items-center justify-center text-[10px] text-white font-bold">
+                  <div key={i} className="w-8 h-8 rounded-full border-2 border-white bg-slate-100 flex items-center justify-center text-[10px] text-slate-900 font-bold">
                     {i === 1 ? 'L' : i === 2 ? 'S' : 'M'}
                   </div>
                 ))}
-             </div>
+              </div>
              <span className="text-slate-400 text-xs font-bold ml-2">3 {t('priorityPatients')}</span>
           </div>
         </div>
@@ -115,7 +115,7 @@ const RouteMap = () => {
       >
         <ChangeView center={currentPos} />
         <TileLayer
-          url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+          url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         />
         

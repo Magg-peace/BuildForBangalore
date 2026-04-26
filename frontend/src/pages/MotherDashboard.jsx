@@ -17,7 +17,9 @@ export default function MotherDashboard() {
     try {
       const response = await axios.post('http://127.0.0.1:8000/make-call', { phone });
       if (response.data.success) {
-        setMessage(`📞 ${t('receiveCallShortly')}`);
+        setMessage(response.data.message || `📞 ${t('receiveCallShortly')}`);
+      } else {
+        alert(`${t('error')}: ${response.data.detail || 'Failed to initiate call'}`);
       }
     } catch (error) {
       console.error('Call Error:', error);
@@ -166,6 +168,7 @@ export default function MotherDashboard() {
                 </div>
              </div>
           </div>
+        </div>
         {/* 4. PREMIUM ACTION BOX (From Image 1) */}
         <div className="mt-16 bg-[#1a1c3d] rounded-[3.5rem] p-8 lg:p-12 shadow-2xl relative overflow-hidden group">
            {/* Background subtle glow */}

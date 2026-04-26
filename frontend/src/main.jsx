@@ -8,17 +8,25 @@ if (typeof window !== 'undefined') {
   const originalError = console.error;
   const originalWarn = console.warn;
   
+    const suppressedMessages = [
+      'Cannot read properties',
+      '@react-refresh',
+      'gsi InternalRuntime',
+      'Cross-Origin-Opener-Policy',
+      'Failed to load resource',
+      'chat widget'
+    ];
+
     console.error = function(...args) {
       try {
-        const firstArg = args[0];
-        if (firstArg && typeof firstArg === 'string') {
-          if (firstArg.includes('Cannot read properties') || 
-              firstArg.includes('@react-refresh') || 
-              firstArg.includes('gsi InternalRuntime') ||
-              firstArg.includes('Cross-Origin-Opener-Policy') ||
-              firstArg.includes('Failed to load resource')) {
-            return;
-          }
+        const checkArg = (arg) => {
+          if (!arg) return false;
+          const msg = typeof arg === 'string' ? arg : (arg.message || String(arg));
+          return suppressedMessages.some(m => msg.includes(m));
+        };
+        
+        if (checkArg(args[0]) || (args[1] && checkArg(args[1]))) {
+          return;
         }
       } catch (e) {}
       
