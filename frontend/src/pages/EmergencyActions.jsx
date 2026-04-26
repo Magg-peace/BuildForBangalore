@@ -24,6 +24,7 @@ export default function EmergencyActions() {
       // Default emergency contacts
       setEmergencyContacts([
         { name: 'Emergency Services', phone: '108', type: 'emergency' },
+        { name: 'ASHA Worker', phone: '7019882423', type: 'asha' },
         { name: 'Police Help', phone: '100', type: 'emergency' },
         { name: 'Women Helpline', phone: '1091', type: 'emergency' }
       ]);

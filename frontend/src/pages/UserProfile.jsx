@@ -113,34 +113,82 @@ export default function UserProfile({ user, setUser }) {
     setLoading(false);
   };
 
-  const addMedicalEntry = () => {
+  const addMedicalEntry = async () => {
     if (newMedicalEntry.trim()) {
       const entry = { id: Date.now(), text: newMedicalEntry, date: new Date().toLocaleDateString() };
       const updated = [...medicalHistory, entry];
       setMedicalHistory(updated);
-      localStorage.setItem(`medicalHistory_${profile.id}`, JSON.stringify(updated));
       setNewMedicalEntry('');
+      try {
+        await axios.post(`${import.meta.env.VITE_API_BASE_URL}/api/auth/save-extra`, 
+          { type: 'medical', data: updated },
+          { headers: { Authorization: `Bearer ${localStorage.getItem('token')}` } }
+        );
+      } catch (err) { console.error('Failed to save medical history'); }
     }
   };
 
-  const addFamilyMember = () => {
+  const removeMedicalEntry = async (id) => {
+    const updated = medicalHistory.filter(e => e.id !== id);
+    setMedicalHistory(updated);
+    try {
+      await axios.post(`${import.meta.env.VITE_API_BASE_URL}/api/auth/save-extra`, 
+        { type: 'medical', data: updated },
+        { headers: { Authorization: `Bearer ${localStorage.getItem('token')}` } }
+      );
+    } catch (err) { console.error('Failed to update medical history'); }
+  };
+
+  const addFamilyMember = async () => {
     if (newFamilyMember.name && newFamilyMember.relation) {
       const member = { id: Date.now(), ...newFamilyMember };
       const updated = [...familyMembers, member];
       setFamilyMembers(updated);
-      localStorage.setItem(`familyMembers_${profile.id}`, JSON.stringify(updated));
       setNewFamilyMember({ name: '', relation: '', age: '', health_notes: '' });
+      try {
+        await axios.post(`${import.meta.env.VITE_API_BASE_URL}/api/auth/save-extra`, 
+          { type: 'family', data: updated },
+          { headers: { Authorization: `Bearer ${localStorage.getItem('token')}` } }
+        );
+      } catch (err) { console.error('Failed to save family members'); }
     }
   };
 
-  const addEmergencyContact = () => {
+  const removeFamilyMember = async (id) => {
+    const updated = familyMembers.filter(m => m.id !== id);
+    setFamilyMembers(updated);
+    try {
+      await axios.post(`${import.meta.env.VITE_API_BASE_URL}/api/auth/save-extra`, 
+        { type: 'family', data: updated },
+        { headers: { Authorization: `Bearer ${localStorage.getItem('token')}` } }
+      );
+    } catch (err) { console.error('Failed to update family members'); }
+  };
+
+  const addEmergencyContact = async () => {
     if (newEmergencyContact.name && newEmergencyContact.phone) {
       const contact = { id: Date.now(), ...newEmergencyContact };
       const updated = [...emergencyContacts, contact];
       setEmergencyContacts(updated);
-      localStorage.setItem(`emergencyContacts_${profile.id}`, JSON.stringify(updated));
       setNewEmergencyContact({ name: '', relationship: '', phone: '' });
+      try {
+        await axios.post(`${import.meta.env.VITE_API_BASE_URL}/api/auth/save-extra`, 
+          { type: 'emergency', data: updated },
+          { headers: { Authorization: `Bearer ${localStorage.getItem('token')}` } }
+        );
+      } catch (err) { console.error('Failed to save emergency contacts'); }
     }
+  };
+
+  const removeEmergencyContact = async (id) => {
+    const updated = emergencyContacts.filter(c => c.id !== id);
+    setEmergencyContacts(updated);
+    try {
+      await axios.post(`${import.meta.env.VITE_API_BASE_URL}/api/auth/save-extra`, 
+        { type: 'emergency', data: updated },
+        { headers: { Authorization: `Bearer ${localStorage.getItem('token')}` } }
+      );
+    } catch (err) { console.error('Failed to update emergency contacts'); }
   };
 
   return (
@@ -260,6 +308,32 @@ export default function UserProfile({ user, setUser }) {
                       <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-1">📅 {entry.date}</p>
                     </div>
                     <button onClick={() => removeMedicalEntry(entry.id)} className="w-12 h-12 bg-white text-rose-600 rounded-2xl shadow-sm border border-slate-100 hover:bg-rose-600 hover:text-white transition-all">🗑️</button>
+                  </div>
+                )) : <div className="text-center py-12 text-slate-400 font-black uppercase tracking-widest text-[10px] bg-slate-50 rounded-[3rem] border-2 border-dashed border-slate-100">{t('noData')}</div>}
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'family' && (
+            <div className="max-w-3xl mx-auto space-y-10">
+              <h3 className="text-3xl font-black text-slate-900 uppercase tracking-tighter mb-8 flex items-center gap-6">
+                <div className="w-12 h-12 bg-blue-50 rounded-2xl flex items-center justify-center text-2xl shadow-inner">👨‍👩‍👧</div>
+                {t('familyMembers')}
+              </h3>
+              <div className="grid md:grid-cols-2 gap-6 p-10 bg-slate-50 rounded-[3rem] border-2 border-slate-100 shadow-inner">
+                <input type="text" value={newFamilyMember.name} onChange={(e) => setNewFamilyMember({...newFamilyMember, name: e.target.value})} placeholder="NAME" className="px-6 py-4 bg-white rounded-2xl border-2 border-slate-100 focus:border-blue-500 font-black uppercase text-[10px] tracking-widest outline-none shadow-sm" />
+                <input type="text" value={newFamilyMember.relation} onChange={(e) => setNewFamilyMember({...newFamilyMember, relation: e.target.value})} placeholder="RELATION" className="px-6 py-4 bg-white rounded-2xl border-2 border-slate-100 focus:border-blue-500 font-black uppercase text-[10px] tracking-widest outline-none shadow-sm" />
+                <input type="number" value={newFamilyMember.age} onChange={(e) => setNewFamilyMember({...newFamilyMember, age: e.target.value})} placeholder="AGE" className="px-6 py-4 bg-white rounded-2xl border-2 border-slate-100 focus:border-blue-500 font-black uppercase text-[10px] tracking-widest outline-none shadow-sm" />
+                <button onClick={addFamilyMember} className="md:col-span-2 py-5 bg-blue-600 text-white rounded-2xl font-black text-[10px] uppercase tracking-[0.2em] shadow-xl hover:bg-blue-700 active:scale-95 transition-all">➕ {t('add')}</button>
+              </div>
+              <div className="space-y-4">
+                {familyMembers.length > 0 ? familyMembers.map(member => (
+                  <div key={member.id} className="flex justify-between items-center p-6 bg-slate-50 rounded-[2rem] border-2 border-slate-100 group hover:border-blue-200 transition-all">
+                    <div>
+                      <p className="font-black text-slate-900 uppercase tracking-tight text-lg">{member.name}</p>
+                      <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-1">👤 {member.relation} • {member.age} Yrs</p>
+                    </div>
+                    <button onClick={() => removeFamilyMember(member.id)} className="w-12 h-12 bg-white text-rose-600 rounded-2xl shadow-sm border border-slate-100 hover:bg-rose-600 hover:text-white transition-all">🗑️</button>
                   </div>
                 )) : <div className="text-center py-12 text-slate-400 font-black uppercase tracking-widest text-[10px] bg-slate-50 rounded-[3rem] border-2 border-dashed border-slate-100">{t('noData')}</div>}
               </div>
