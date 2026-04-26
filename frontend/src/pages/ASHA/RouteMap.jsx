@@ -119,9 +119,16 @@ const RouteMap = () => {
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         />
         
-        {/* Real-time Path */}
+        {/* Real-time Path (Optimized by proximity) */}
         <Polyline 
-          positions={[currentPos, ...patients.map(p => p.pos)]} 
+          positions={[
+            currentPos, 
+            ...[...patients].sort((a, b) => {
+              const distA = Math.sqrt(Math.pow(a.pos[0] - currentPos[0], 2) + Math.pow(a.pos[1] - currentPos[1], 2));
+              const distB = Math.sqrt(Math.pow(b.pos[0] - currentPos[0], 2) + Math.pow(b.pos[1] - currentPos[1], 2));
+              return distA - distB;
+            }).map(p => p.pos)
+          ]} 
           color="#4f46e5" 
           weight={6}
           opacity={0.6}

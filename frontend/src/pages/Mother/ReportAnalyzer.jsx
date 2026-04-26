@@ -20,8 +20,8 @@ const MotherReportAnalyzer = () => {
     setTimeout(() => {
       setResult({
         riskLevel: 'HIGH',
-        explanation: 'Your Hemoglobin (Hb) is 8.5 g/dL, which is below the safe limit of 11.0 g/dL. This indicates severe anemia.',
-        action: 'Your ASHA worker has been notified and will visit you today.',
+        explanation: t('severeAnemiaDetected'),
+        action: t('ashaNotified'),
         vitals: [
           { name: 'Hb', value: '8.5 g/dL', status: 'LOW' },
           { name: 'BP', value: '145/95', status: 'HIGH' }
@@ -34,8 +34,15 @@ const MotherReportAnalyzer = () => {
   return (
     <div className="min-h-screen bg-pink-50/30 pb-12">
       <div className="max-w-2xl mx-auto px-4 pt-12">
-        <h1 className="text-3xl font-bold text-slate-800 mb-2">Upload Your Health Report</h1>
-        <p className="text-slate-500 mb-8">Our AI will analyze your report and explain your risk level in simple terms.</p>
+        <div className="flex items-center gap-4 mb-8">
+          <button onClick={() => navigate('/mother/home')} className="p-3 bg-white shadow-sm border border-slate-100 rounded-2xl hover:bg-slate-50 transition-all">
+            <span className="text-xl">←</span>
+          </button>
+          <div>
+            <h1 className="text-3xl font-bold text-slate-800 mb-2">{t('uploadYourHealthReport')}</h1>
+            <p className="text-slate-500">{t('aiAnalyzeExplanation')}</p>
+          </div>
+        </div>
 
         {!result ? (
           <div className="bg-white p-8 rounded-[2rem] shadow-xl shadow-pink-100 border border-pink-100 animate-slide-up">
@@ -47,8 +54,8 @@ const MotherReportAnalyzer = () => {
                   className="absolute inset-0 opacity-0 cursor-pointer"
                 />
                 <div className="text-6xl mb-4 group-hover:scale-110 transition-transform">📄</div>
-                <p className="text-xl font-bold text-slate-700">{file ? file.name : 'Tap to select your report'}</p>
-                <p className="text-slate-400 mt-2 text-sm">PDF or Image (Max 5MB)</p>
+                <p className="text-xl font-bold text-slate-700">{file ? file.name : t('tapToSelectReport')}</p>
+                <p className="text-slate-400 mt-2 text-sm">{t('pdfOrImageMax5MB')}</p>
               </div>
 
               <button 
@@ -59,9 +66,9 @@ const MotherReportAnalyzer = () => {
                 {loading ? (
                   <div className="flex items-center justify-center gap-3">
                     <div className="w-6 h-6 border-4 border-white border-t-transparent rounded-full animate-spin"></div>
-                    <span>AI is Analyzing...</span>
+                    <span>{t('aiIsAnalyzing')}</span>
                   </div>
-                ) : 'Analyze My Report'}
+                ) : t('analyzeMyReport')}
               </button>
             </form>
           </div>
@@ -73,21 +80,21 @@ const MotherReportAnalyzer = () => {
             }`}>
               <div className="flex justify-between items-start mb-6">
                 <div>
-                  <p className="text-slate-500 font-bold uppercase tracking-wider text-sm mb-1">Your Risk Level</p>
+                  <p className="text-slate-500 font-bold uppercase tracking-wider text-sm mb-1">{t('yourRiskLevel')}</p>
                   <h2 className={`text-4xl font-black ${result.riskLevel === 'HIGH' ? 'text-red-600' : 'text-green-600'}`}>
-                    {result.riskLevel} RISK
+                    {result.riskLevel === 'HIGH' ? t('highRisk') : t('lowRisk')}
                   </h2>
                 </div>
                 <div className="text-5xl">{result.riskLevel === 'HIGH' ? '🚨' : '✅'}</div>
               </div>
               
               <div className="bg-white/60 backdrop-blur-md p-6 rounded-2xl mb-6">
-                <p className="text-slate-800 font-bold text-lg mb-2">Why this level?</p>
+                <p className="text-slate-800 font-bold text-lg mb-2">{t('whyThisLevel')}</p>
                 <p className="text-slate-600 leading-relaxed">{result.explanation}</p>
               </div>
 
               <div className="bg-white/60 backdrop-blur-md p-6 rounded-2xl">
-                <p className="text-slate-800 font-bold text-lg mb-2">Next Step</p>
+                <p className="text-slate-800 font-bold text-lg mb-2">{t('nextStep')}</p>
                 <p className="text-slate-600 font-medium">{result.action}</p>
               </div>
             </div>
@@ -103,7 +110,7 @@ const MotherReportAnalyzer = () => {
                   <span className={`text-[10px] font-black px-2 py-0.5 rounded-full ${
                     v.status === 'NORMAL' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'
                   }`}>
-                    {v.status}
+                    {v.status === 'NORMAL' ? t('normal') : v.status}
                   </span>
                 </div>
               ))}
@@ -113,7 +120,7 @@ const MotherReportAnalyzer = () => {
               onClick={() => setResult(null)}
               className="w-full py-4 text-slate-500 font-bold hover:text-slate-800 transition-colors"
             >
-              Upload Another Report
+              {t('uploadAnotherReport')}
             </button>
 
             {/* Emergency Button */}
@@ -122,7 +129,7 @@ const MotherReportAnalyzer = () => {
               className="flex items-center justify-center gap-3 bg-red-600 text-white py-5 rounded-2xl font-black text-xl shadow-xl hover:bg-red-700 transition-all"
             >
               <span>🚨</span>
-              <span>EMERGENCY CALL (108)</span>
+              <span>{t('emergencyCall108')}</span>
             </a>
           </div>
         )}

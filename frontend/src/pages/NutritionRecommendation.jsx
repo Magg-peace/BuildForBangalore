@@ -17,7 +17,7 @@ export default function NutritionRecommendation() {
     try {
       const token = localStorage.getItem('token');
       try {
-        const res = await axios.get('http://localhost:5000/api/health-metrics', {
+        const res = await axios.get(`${import.meta.env.VITE_API_BASE_URL}/api/health-metrics`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         const metrics = res.data;
