@@ -267,13 +267,22 @@ export default function MedicineChecker() {
 
     // If not found locally, try AI service
     try {
-      const response = await axios.post('http://localhost:8000/check-medicine', {
-        medicine_name: medicineName,
+      const response = await axios.post(`${import.meta.env.VITE_API_BASE_URL}/api/medicine/check`, {
+        medicineName: medicineName,
         dosage: dosage || 'Not specified',
-        pregnancy_trimester: parseInt(trimester),
+        trimester: parseInt(trimester),
         allergies: allergies ? allergies.split(',').map(a => a.trim()) : []
       });
-      setResult(response.data);
+      
+      if (response.data.success) {
+        setResult({
+          ...response.data.safetyCheck,
+          trimester: getTrimesterName(trimester),
+          source: 'AI Assistant'
+        });
+      } else {
+        setError(response.data.error || t('unableToDetermineSafety'));
+      }
     } catch (err) {
       setError(`${medicineName} ${t('medicineNotFoundMsg')}`);
     }

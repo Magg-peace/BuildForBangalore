@@ -36,9 +36,10 @@ export function LanguageProvider({ children }) {
         }
       }
       
-      // Safety check: ensure we always return a string to prevent React "Objects are not valid as a React child" errors
+      // Safety check: allow arrays (for .map()), otherwise return strings to prevent React errors
       if (typeof value === 'string') return value;
       if (typeof value === 'number') return String(value);
+      if (Array.isArray(value)) return value;
       return key;
     } catch (err) {
       return String(key || '');
